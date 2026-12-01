@@ -166,6 +166,6 @@ eventos pelo telefone em código. De 17 a 18/11: 45 leads (antes eram 140 conver
 Bloco "Tratamentos" logo depois do "Funil comercial": quantas sessões cada paciente faz, no global. Tratamento = sessões do
 mesmo paciente na mesma unidade sem pausa maior que 10 dias, pela tabela BMH_financeiro_paciente (bate com os atendimentos do
 iGut mês a mês, diferença de até 2%). Convênio = alguma sessão pelo plano; particular = todas particulares; "Todos" inclui
-cortesia e voucher. Mostra: média de sessões e quantos chegaram a 5 e a 10 sessões (resumo dos 3 meses fechados mais
+cortesia e voucher. Mostra: média de sessões e a divisão em faixas fechadas, 1 a 4, 5 a 9 e 10 ou mais sessões (Jorge, 01/12/2026; resumo dos 3 meses fechados mais
 recentes; tabela por mês de início, últimos 6 meses), e "Da avaliação à 1ª sessão" no período escolhido (BMH_conversoes,
 desde 20/10/2026, particular ou convênio pelo convênio da avaliação). Não depende do filtro de anúncio; só contagens na página.
