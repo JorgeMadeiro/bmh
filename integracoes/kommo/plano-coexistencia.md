@@ -508,3 +508,12 @@ uma semana sem falha, desligar o aparelho que confirma hoje.
   por fluxo temporário (654 de 656 linhas; leitura de volta: nenhuma outra coluna mudou, nenhuma chave duplicada). Atenção: no
   iniciou vale o pagamento da 1ª sessão; 33 pacientes avaliados pelo convênio fizeram a 1ª sessão particular.
   Cópias antes: `dados/n8n-copias/{ANTADSXOLtNNdIwR,YSJaUQMQffVcfmra,JPeyXTZTqTgq5Unz}-antes-pagamento-20261201.json`.
+- **Limpeza do Kommo** (01/12/2026, "pode fazer os 4"; sem abrir tarefa): as 236 conversas da entrada não triada foram
+  resolvidas (3 juntadas à ficha aberta na unidade; 66 pacientes da casa aceitos e levados ao funil da unidade, 63 em
+  "Em tratamento" e 3 em "Concluiu"; 28 que marcaram ou fizeram avaliação como "Avaliação Agendada"; 17 ativas em "Em
+  qualificação"; 78 paradas de 4 a 10 dias em "Follow-up"; 44 paradas há mais de 10 dias em Perdido, "Só dúvida / agora
+  não"). Remarcar: 6 com horário novo no iGut devolvidos. Em qualificação: 18 parados há mais de 7 dias para Follow-up e 1
+  que já marcou avaliação para "Avaliação Agendada". 261 de 261 feitos; leitura de volta: entrada zerada e 258 fichas na etapa
+  planejada. Nenhuma conversa duplicada encontrada. Lista do que mudou (para desfazer): `dados/kommo-limpeza/` (fora do git).
+  Lição da API: no link da entrada (`/leads/unsorted/{uid}/link`), `entity_id` vai como número, apesar de a documentação
+  dizer texto.
