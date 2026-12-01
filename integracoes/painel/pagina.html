@@ -401,6 +401,7 @@ function desenhar() {
 
 
     ${d.bmh ? blocoFunil(d.funil) : ''}
+    ${d.bmh ? blocoTratamentos(d.tratamentos, d.avaliacao_inicio) : ''}
 
     ${secaoMetricas({ ads, adsA, pagos, pagosA, gasto, gastoA, contatos, contatosA, ag, agA, cp, cpA, M, MA, dias, naLacuna: naLacuna || lacunaAnt || !cobre('origem'), num, d })}
 
@@ -740,6 +741,31 @@ function blocoFunil(F) {
     <section class="bloco"><h3>Por unidade</h3><div class="sub fino">dos leads do período</div>
         <div class="rolagem"><table class="tabela-funil"><thead><tr><th>Unidade</th><th>Avaliação agendada</th><th>Avaliaram</th><th>Iniciaram</th></tr></thead>
       <tbody>${A.unidades.length ? A.unidades.sort((x, y) => x.unidade.localeCompare(y.unidade)).map((u) => `<tr><td>${esc(u.unidade)}</td><td>${int(u.ag)}</td><td>${int(u.av)}</td><td>${int(u.ini)}</td></tr>`).join('') : '<tr><td colspan="4">Nenhuma avaliação agendada ainda.</td></tr>'}</tbody></table></div></section>
+  </section>`;
+}
+// Tratamentos da BMH (01/12/2026, pedido do Jorge): quantas sessões cada paciente faz, no global, por mês de início e por
+// particular ou convênio; e da avaliação à 1ª sessão no período. Dados em d.tratamentos e d.avaliacao_inicio (monta-os-dados.js).
+function blocoTratamentos(T, AI) {
+  if (!T || !T.meses || !T.meses.length) return '';
+  const um = (v) => v == null || !isFinite(v) ? '-' : v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nomeMes = (m) => MESES[Number(m.slice(5, 7)) - 1].slice(0, 3) + '/' + m.slice(2, 4);
+  const TIPOS = [['convenio', 'Convênio'], ['particular', 'Particular'], ['total', 'Todos']];
+  // resumo: os 3 meses mais recentes já fechados e com o mês seguinte também fechado (tratamentos quase todos terminados)
+  const corte = (() => { const d = new Date(T.ate + 'T12:00:00'); d.setMonth(d.getMonth() - 1); return d.toISOString().slice(0, 7); })();
+  const fechados = T.meses.filter((m) => m.mes < corte).slice(0, 3);
+  const soma = (k) => fechados.reduce((t, m) => { const o = m[k] || {}; return { n: t.n + (o.n || 0), c5: t.c5 + (o.c5 || 0), c10: t.c10 + (o.c10 || 0), s: t.s + (o.sessoes || 0) }; }, { n: 0, c5: 0, c10: 0, s: 0 });
+  const per = fechados.length ? nomeMes(fechados[fechados.length - 1].mes) + ' a ' + nomeMes(fechados[0].mes) : '';
+  const caixa = (k, rot) => { const o = soma(k); return `<div class="num"><div class="rot">${rot}: sessões por tratamento</div><div class="val">${um(div(o.s, o.n))}</div><div class="det">média de ${int(o.n)} tratamentos iniciados de ${per} · ${pct(div(o.c5, o.n))} chegaram a 5 sessões · ${pct(div(o.c10, o.n))} chegaram a 10</div></div>`; };
+  const linhaMes = (m) => TIPOS.map(([k, nome], i) => { const o = m[k]; if (!o) return ''; return `<tr${k === 'total' ? ' style="font-weight:600"' : ''}><td>${i === 0 ? nomeMes(m.mes) : ''}</td><td>${nome}</td><td>${int(o.n)}</td><td>${int(o.c5)} (${pct(div(o.c5, o.n))})</td><td>${int(o.c10)} (${pct(div(o.c10, o.n))})</td><td>${um(div(o.sessoes, o.n))}</td><td>${int(o.andamento)}</td></tr>`; }).join('');
+  const aiLinha = ([k, nome]) => { const o = AI && AI[k]; if (!o) return ''; return `<tr${k === 'total' ? ' style="font-weight:600"' : ''}><td>${nome}</td><td>${int(o.av)}</td><td>${int(o.ini)} (${pct(div(o.ini, o.av))})</td><td>${int(o.mesmo)}</td><td>${int(o.ate3)}</td><td>${int(o.depois)}</td></tr>`; };
+  return `<section class="grupo"><div class="cab"><h2>Tratamentos</h2><span class="sub fino">quantas sessões cada paciente faz · tratamento = sessões na mesma unidade sem pausa maior que 10 dias · pelo iGut, até ${br(T.ate)}</span></div>
+    ${fechados.length ? `<div class="nums">${caixa('convenio', 'Convênio')}${caixa('particular', 'Particular')}${caixa('total', 'Todos')}</div>` : ''}
+    ${AI ? `<section class="bloco"><h3>Da avaliação à 1ª sessão</h3><div class="sub fino">pacientes que avaliaram no período (medido desde ${br(AI.desde)}) e quantos fizeram a 1ª sessão em até 60 dias · particular ou convênio pelo convênio da avaliação</div>
+      <div class="rolagem"><table class="tabela-funil"><thead><tr><th>Tipo</th><th>Avaliaram</th><th>Fizeram a 1ª sessão</th><th>No mesmo dia</th><th>Em 1 a 3 dias</th><th>Depois de 3 dias</th></tr></thead>
+      <tbody>${TIPOS.map(aiLinha).join('')}</tbody></table></div></section>` : ''}
+    <section class="bloco"><h3>Por mês de início</h3><div class="sub fino">convênio = alguma sessão pelo plano (quem faz a 1ª particular enquanto o plano autoriza conta aqui) · "Todos" inclui cortesia e voucher · nos meses recentes, quem ainda está em andamento faz a média subir com o tempo</div>
+      <div class="rolagem"><table class="tabela-funil"><thead><tr><th>Mês de início</th><th>Tipo</th><th>Tratamentos</th><th>Chegaram a 5 sessões</th><th>Chegaram a 10 sessões</th><th>Média de sessões</th><th>Ainda em andamento</th></tr></thead>
+      <tbody>${T.meses.map(linhaMes).join('')}</tbody></table></div></section>
   </section>`;
 }
 function mapaHoras(h) {

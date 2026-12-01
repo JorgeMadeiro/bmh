@@ -119,6 +119,33 @@ const kommoDe = (a, b) => { const dias = {}; let entraram = 0; for (const x of c
 const comFunil = chegadas.length > 0 || conversas.length > 0;
 const gradeConversas = (a, b) => { const g = Array.from({ length: 7 }, () => Array(24).fill(0)); let t = 0; for (const x of chegadas) { if (!entre(x.d0, a, b)) continue; g[x.t.weekday - 1][x.t.hour]++; t++; } return { grade: g, total: t }; };
 const funil = comFunil ? { desde: FUNIL_DESDE, atual: { ...funilDe(P.inicio, P.fim), horas: gradeConversas(P.inicio, P.fim) }, anterior: { ...funilDe(P.ant.inicio, P.ant.fim) }, inicio_medido: P.inicio < FUNIL_DESDE } : null;
+// ---------- tratamentos (01/12/2026, pedido do Jorge: "iniciou vai ser fez a primeira sessão, aí fez até 5 sessões, fez mais
+// que 10 sessões... para saber quantas sessões cada paciente está fazendo, mais no global") ----------
+// Tratamento = sessões do mesmo paciente na mesma unidade sem pausa maior que 10 dias (a regra do NPS), pela tabela de
+// pacientes do iGut (BMH_financeiro_paciente, que bate com os atendimentos do iGut). Tipo: convênio se alguma sessão foi pelo
+// convênio (quem faz a 1ª particular enquanto o plano autoriza conta como convênio); particular se todas foram particulares;
+// "outro" = cortesia, voucher ou sem convênio. Por mês de início, últimos 6 meses fechados e o atual. Só contagens na saída.
+const tipoPag = (c) => { const n = String(c || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); return !n.trim() || /cortesia|voucher/.test(n) ? 'outro' : /particular/.test(n) ? 'particular' : 'convenio'; };
+let pacs = []; try { pacs = linhas('Pacientes (tabela)'); } catch (e) {}
+const tratamentos = (() => { if (!pacs.length) return null;
+  const hojeT = DateTime.fromISO(P.hoje), mesIni = hojeT.minus({ months: 6 }).startOf('month').toISODate().slice(0, 7), mesMin = hojeT.minus({ months: 8 }).toISODate().slice(0, 7);
+  const dias = {}; for (const r of pacs) { if (!r.mes || r.mes < mesMin || !r.paciente_id) continue; const k = r.paciente_id + '|' + r.unidade, t = tipoPag(r.convenio);
+    for (const d of String(r.dias || '').split(',').map(Number).filter(Boolean)) { const dd = r.mes + '-' + String(d).padStart(2, '0'); ((dias[k] ||= {})[dd] ||= new Set()).add(t); } }
+  const seqs = []; for (const m of Object.values(dias)) { let cur = null; for (const d of Object.keys(m).sort()) {
+    if (cur && DateTime.fromISO(d).diff(DateTime.fromISO(cur.fim), 'days').days <= 10) { cur.fim = d; cur.n++; m[d].forEach((t) => cur.t.add(t)); }
+    else { cur = { ini: d, fim: d, n: 1, t: new Set(m[d]) }; seqs.push(cur); } } }
+  const ultimo = Object.values(dias).flatMap((m) => Object.keys(m)).sort().pop() || P.hoje;
+  const meses = {}; for (const s of seqs) { const mes = s.ini.slice(0, 7); if (mes < mesIni) continue; const tipo = s.t.has('convenio') ? 'convenio' : s.t.has('particular') ? 'particular' : 'outro';
+    for (const k of [tipo, 'total']) { const o = ((meses[mes] ||= {})[k] ||= { n: 0, c5: 0, c10: 0, sessoes: 0, andamento: 0 }); o.n++; o.sessoes += s.n; if (s.n >= 5) o.c5++; if (s.n >= 10) o.c10++;
+      if (DateTime.fromISO(ultimo).diff(DateTime.fromISO(s.fim), 'days').days <= 10) o.andamento++; } }
+  return { meses: Object.entries(meses).sort((a, b) => b[0].localeCompare(a[0])).map(([mes, v]) => ({ mes, ...v })), ate: ultimo }; })();
+// avaliação → 1ª sessão no período (desde 20/10/2026, quando os eventos do iGut começaram), pelo convênio da avaliação
+const avaliacaoInicio = (() => { const av = eventos.filter((e) => e.evento === 'avaliou' && entre(e.dia, P.inicio, P.fim)).sort((a, b) => a.dia.localeCompare(b.dia)); if (!av.length) return null;
+  const ini = {}; for (const e of eventos) if (e.evento === 'iniciou') (ini[e.paciente_id] ||= []).push(e.dia);
+  const vistos = new Set(), r = {}; for (const e of av) { if (vistos.has(e.paciente_id)) continue; vistos.add(e.paciente_id); const t = e.pagamento === 'particular' ? 'particular' : e.pagamento === 'convênio' ? 'convenio' : 'outro';
+    const lim = DateTime.fromISO(e.dia).plus({ days: 60 }).toISODate(), d = (ini[e.paciente_id] || []).filter((x) => x >= e.dia && x <= lim).sort()[0];
+    for (const k of [t, 'total']) { const o = (r[k] ||= { av: 0, ini: 0, mesmo: 0, ate3: 0, depois: 0 }); o.av++; if (!d) continue; o.ini++; const g = DateTime.fromISO(d).diff(DateTime.fromISO(e.dia), 'days').days; if (g === 0) o.mesmo++; else if (g <= 3) o.ate3++; else o.depois++; } }
+  return { ...r, desde: '2026-10-20' }; })();
 return [{ json: {
   ok: true, gerado_em: $now.toISO(), inicio: P.inicio, fim: P.fim, conta: { id: 'bmh', nome: 'BMH · Brasília Medicina Hiperbárica' }, contas: [{ id: 'bmh', nome: 'BMH · Brasília Medicina Hiperbárica' }],
   anuncios, anuncios_ant, origens, origens_ant, atendidos_total: igutEntre(P.inicio, P.fim), atendidos_total_ant: igutEntre(P.ant.inicio, P.ant.fim), produzido_total: produzidoEntre(P.inicio, P.fim), produzido_total_ant: produzidoEntre(P.ant.inicio, P.ant.fim), geral: comFunil ? { atual: geralDe(P.inicio, P.fim), anterior: geralDe(P.ant.inicio, P.ant.fim) } : null,
@@ -130,7 +157,7 @@ return [{ json: {
   guardiao: { modo: cfg.guardiao_modo_teto === 'real' || cfg.guardiao_modo_pausa === 'real' ? 'real' : 'simulacao', acoes: linhas('Guardião (tabela)').filter(r => r.data >= desde3 && r.data <= gFim).sort((a, b) => b.data.localeCompare(a.data))
     .map(r => ({ data: r.data, regra: r.regra, plataforma: r.plataforma, alvo: r.alvo, acao: r.acao, valor_antes: r.valor_antes, valor_novo: r.valor_novo, modo: r.modo, resultado: r.resultado, detalhe: r.detalhe })) }, horas: comFunil ? gradeConversas(P.inicio, P.fim) : { grade, total: totalH }, organico: orgLinhas(P.inicio, P.fim, origens), organico_ant: orgLinhas(P.ant.inicio, P.ant.fim, origens_ant), organico_tot,
   meta_alcance: [], google_parcela, avisos, anuncios_atualizado: ultimaGravacao,
-  funil, avaliacoes, bmh: true, mede_agendamento: cfg.mede_agendamento === 'sim', mede_atendimento: cfg.mede_atendimento === 'sim',
+  funil, avaliacoes, tratamentos, avaliacao_inicio: avaliacaoInicio, bmh: true, mede_agendamento: cfg.mede_agendamento === 'sim', mede_atendimento: cfg.mede_atendimento === 'sim',
   site: { visitas: visitas(TA), visitas_ant: visitas(TB), rotas: rotas.atual, rotas_ant: rotas.anterior },
   avisos_fontes: [
     'Botões por caso e por lugar (evento clique_whatsapp) medidos desde 08/10/2026; o painel conta o clique do Analytics, que tem histórico.',

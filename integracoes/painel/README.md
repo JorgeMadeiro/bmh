@@ -160,3 +160,12 @@ desde a conexão (17/11, 18h20): os aceitos e os da entrada não triada (o conta
 escreve no lead da unidade e não conta; os importados ficam de fora pela data. O fluxo da página lê o Kommo a cada abertura
 (nós "Kommo · leads da triagem", "Kommo · não triados" e "Kommo · contatos", lidos como texto) e liga cada lead à conversa e aos
 eventos pelo telefone em código. De 17 a 18/11: 45 leads (antes eram 140 conversas, cerca de 40% pacientes já em tratamento).
+
+## Tratamentos (01/12/2026, pedido do Jorge)
+
+Bloco "Tratamentos" logo depois do "Funil comercial": quantas sessões cada paciente faz, no global. Tratamento = sessões do
+mesmo paciente na mesma unidade sem pausa maior que 10 dias, pela tabela BMH_financeiro_paciente (bate com os atendimentos do
+iGut mês a mês, diferença de até 2%). Convênio = alguma sessão pelo plano; particular = todas particulares; "Todos" inclui
+cortesia e voucher. Mostra: média de sessões e quantos chegaram a 5 e a 10 sessões (resumo dos 3 meses fechados mais
+recentes; tabela por mês de início, últimos 6 meses), e "Da avaliação à 1ª sessão" no período escolhido (BMH_conversoes,
+desde 20/10/2026, particular ou convênio pelo convênio da avaliação). Não depende do filtro de anúncio; só contagens na página.
