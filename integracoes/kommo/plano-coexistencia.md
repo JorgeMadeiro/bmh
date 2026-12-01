@@ -531,3 +531,10 @@ uma semana sem falha, desligar o aparelho que confirma hoje.
   leads reais e 1 caso real em modo real (lead 5612106, ganho às 11h57 sem lead na unidade: lead 5811228 criado na Asa Sul,
   conferido no Kommo). Cópia antes: `dados/n8n-copias/YSJaUQMQffVcfmra-antes-agendou-kommo-20261201.json`.
   Obs.: das 7h11 às 8h41 de 01/12 o Kommo recusou a passagem com 402 (pagamento); voltou sozinho depois.
+- **Os 9 ganhos da limpeza sem unidade abertos na unidade** (01/12/2026, "pode abrir os 9 leads na unidade"): casados pelo
+  celular com BMH_conversoes e a agenda do iGut (30 dias atrás a 60 à frente): 4 avaliados em "Avaliou · pedido a enviar",
+  1 em "Em tratamento" (sessões até 05/12) e 4 que desmarcaram ou faltaram, sem horário novo, em "Remarcar" para a recepção
+  retomar. Lead novo na unidade com código do iGut, unidade e pagamento; a triagem continua ganha e ganhou unidade e código.
+  9 de 9 conferidos no Kommo. Lista para desfazer: `dados/kommo-limpeza/abre9-20261201.json` (fora do git).
+- **POP REC01 versão 1.1** (01/12/2026): itens 1.10, 8.1 (e 8.1.1), 10.2 (Unidade obrigatória), 11.3, fluxograma, tabela de
+  situações (ficha não apareceu; unidade errada) e etiqueta "agendou pelo Kommo". Artifact versão 7; PDF em `dados/pop/`.
