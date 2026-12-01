@@ -501,3 +501,10 @@ uma semana sem falha, desligar o aparelho que confirma hoje.
   dos últimos 10 dias, todos com lead na unidade (nenhuma tarefa à toa). Rodada real às 16h: sem erro. POP REC01 e fluxograma
   atualizados. Cópia antes: `dados/n8n-copias/YSJaUQMQffVcfmra-antes-ganho-recepcao-20261126.json`.
   Venda por atendente só é medível com um usuário do Kommo por atendente (hoje 1).
+- **Particular ou convênio nas conversões** (01/12/2026, decisão do Jorge: dividir o iniciou; nos anúncios segue só a avaliação,
+  sem evento novo na Meta nem no Google): coluna `pagamento` em BMH_conversoes (criada pela tela do n8n; a API não cria coluna),
+  preenchida pela agenda do iGut no evento (avaliou e iniciou: o convênio do agendamento do dia; agendou: o da avaliação), com a
+  mesma regra da passagem (PARTICULAR = particular; cortesia, voucher e vazio = em branco). Histórico de 20/10 a 30/11 preenchido
+  por fluxo temporário (654 de 656 linhas; leitura de volta: nenhuma outra coluna mudou, nenhuma chave duplicada). Atenção: no
+  iniciou vale o pagamento da 1ª sessão; 33 pacientes avaliados pelo convênio fizeram a 1ª sessão particular.
+  Cópias antes: `dados/n8n-copias/{ANTADSXOLtNNdIwR,YSJaUQMQffVcfmra,JPeyXTZTqTgq5Unz}-antes-pagamento-20261201.json`.

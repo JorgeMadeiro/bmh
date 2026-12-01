@@ -10,6 +10,9 @@
 /*__SHA256__*/
 const AGENDAS = { 111: 'sessao', 112: 'sessao', 121: 'sessao', 113: 'consulta', 120: 'consulta' }, UNI = { 111: 'Asa Sul', 112: 'Asa Sul', 113: 'Asa Sul', 120: 'Taguatinga', 121: 'Taguatinga' };
 const NAO_VEIO = ['faltou', 'desmarcado', 'desistiu'];
+// particular ou convênio pela agenda (01/12/2026, Jorge: dividir o iniciou em particular e convênio; nos anúncios segue só a
+// avaliação): "PARTICULAR" = particular; cortesia, voucher e vazio = em branco; o resto = convênio (mesma regra da passagem)
+const pagamentoDe = (c) => { const n = String(c || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); return !n.trim() || /cortesia|voucher/.test(n) ? '' : /particular/.test(n) ? 'particular' : 'convênio'; };
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 const dia = $('Ontem').first().json.dia, mes = dia.slice(0, 7), dd = Number(dia.slice(8)), agora = $now.toISO();
 const lista = $('Agenda de ontem').first().json.data;
@@ -30,6 +33,6 @@ for (const x of lista) {
   if (!evento) continue;
   const chave = evento + '|' + pid + '|' + dia; if (out[chave]) continue;
   const [t1, t2] = tel(x.Paciente?.celular), email = String(x.Paciente?.email || '').trim().toLowerCase();
-  out[chave] = { chave, evento, dia, paciente_id: pid, unidade: UNI[id], telefone_hash: t1 ? sha256(t1) : '', telefone_hash_sem9: t2 ? sha256(t2) : '', telefone_hash_google: t1 ? sha256('+' + t1) : '', email_hash: /@/.test(email) ? sha256(email) : '', enviado_meta: '', enviado_google: '', modo: 'ensaio', criado_em: agora };
+  out[chave] = { chave, evento, dia, paciente_id: pid, unidade: UNI[id], pagamento: pagamentoDe(x.Convenio?.nome), telefone_hash: t1 ? sha256(t1) : '', telefone_hash_sem9: t2 ? sha256(t2) : '', telefone_hash_google: t1 ? sha256('+' + t1) : '', email_hash: /@/.test(email) ? sha256(email) : '', enviado_meta: '', enviado_google: '', modo: 'ensaio', criado_em: agora };
 }
 return Object.values(out).map((json) => ({ json }));
