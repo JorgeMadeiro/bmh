@@ -35,6 +35,12 @@ const leadsDo = {}; for (const l of leads) for (const c of (l._embedded?.contact
 const aberto = (l) => l.status_id !== 142 && l.status_id !== 143;
 const agoraS = Math.floor(Date.now() / 1000), GANHO_DIAS = 10;
 const ganhoRecente = (l) => l.status_id === 142 && l.closed_at && agoraS - l.closed_at <= GANHO_DIAS * 86400;
+// Lead aberto na unidade pela recepção (01/12/2026, decisão do Jorge): ao marcar "Avaliação Agendada" na triagem, o fluxo
+// "BMH · Kommo · agendou → unidade" abre o lead na hora, com a etiqueta abaixo e sem o código do iGut. Aqui a passagem completa
+// esse lead (código, particular ou convênio, contato) em vez de pular, e o move se a unidade escolhida não for a da agenda.
+const TAG_KOMMO = 'agendou pelo Kommo';
+const temCod = (l) => !!(l.custom_fields_values || []).find((f) => f.field_id === ID_IGUT)?.values?.[0]?.value;
+const doKommo = (l) => (l._embedded?.tags || []).some((t) => t.name === TAG_KOMMO);
 const copia = (l) => (l.custom_fields_values || []).filter((f) => COPIAR.includes(f.field_id))
   .map((f) => ({ field_id: f.field_id, values: (f.values || []).map((v) => (v.enum_id ? { enum_id: v.enum_id } : { value: v.value })) }));
 const out = [];
@@ -42,38 +48,51 @@ for (const a of AV) {
   const ids = [...(porFone[chaveFone(a.fone)] || [])];
   const doContato = ids.flatMap((id) => (leadsDo[id] || []).map((l) => ({ l, contato: id })));
   const naUnidade = doContato.find((x) => x.l.pipeline_id === FUNIL[a.unidade] && aberto(x.l));
+  // completar: lead da unidade certa ainda sem código, em Avaliação agendada; corrigir: aberto pelo Kommo na outra unidade
+  const completa = naUnidade && !temCod(naUnidade.l) && naUnidade.l.status_id === ETAPA[a.unidade] ? naUnidade : null;
+  const outraUn = !naUnidade ? doContato.find((x) => x.l.pipeline_id !== FUNIL.triagem && x.l.pipeline_id !== FUNIL[a.unidade] && aberto(x.l) && !temCod(x.l) && doKommo(x.l)) : null;
+  const ajustar = completa || outraUn;
   // a recepção pode marcar o ganho na hora em que fecha a avaliação (26/11/2026, decisão do Jorge): vale o lead aberto ou,
   // se não houver, o ganho na triagem dos últimos 10 dias; nesse caso o robô só abre o lead na unidade e não mexe no ganho
   const triAberto = doContato.filter((x) => x.l.pipeline_id === FUNIL.triagem && aberto(x.l)).sort((p, q) => q.l.updated_at - p.l.updated_at)[0];
   const triGanho = doContato.filter((x) => x.l.pipeline_id === FUNIL.triagem && ganhoRecente(x.l)).sort((p, q) => q.l.closed_at - p.l.closed_at)[0];
   const tri = triAberto || triGanho, jaGanho = !triAberto && !!triGanho;
-  const acao = !ids.length ? 'sem contato no Kommo' : naUnidade ? 'já no funil da unidade' : !tri ? 'sem lead aberto na triagem' : 'passar';
+  const acao = !ids.length ? 'sem contato no Kommo' : outraUn ? 'corrigir unidade' : completa ? 'completar lead da unidade' : naUnidade ? 'já no funil da unidade' : !tri ? 'sem lead aberto na triagem' : 'passar';
   const r = { chave: a.chave, paciente_id: a.pid, unidade: a.unidade, avaliacao_dia: a.dia, avaliacao_hora: a.hora, telefone_hash: a.telefone_hash,
-    contato_id: String(tri?.contato || naUnidade?.contato || ids[0] || ''), lead_triagem: String(tri?.l.id || ''), lead_unidade: String(naUnidade?.l.id || ''),
-    acao, modo, status: acao !== 'passar' ? 'nada a fazer' : modo === 'real' ? 'a fazer' : 'ensaio', detalhe: ids.length > 1 ? ids.length + ' contatos com o mesmo celular' : '', atualizado_em: agora };
+    contato_id: String(tri?.contato || ajustar?.contato || naUnidade?.contato || ids[0] || ''), lead_triagem: String(tri?.l.id || ''), lead_unidade: String((ajustar || naUnidade)?.l.id || ''),
+    acao, modo, status: !['passar', 'completar lead da unidade', 'corrigir unidade'].includes(acao) ? 'nada a fazer' : acao !== 'passar' ? (modo === 'real' ? 'feito' : 'ensaio') : modo === 'real' ? 'a fazer' : 'ensaio',
+    detalhe: ids.length > 1 ? ids.length + ' contatos com o mesmo celular' : '', atualizado_em: agora };
+  const pg = pagamento(a.convenio), retorno = jaFez.has(a.pid);
+  const doIgut = [{ field_id: UNIDADE.campo, values: [{ enum_id: UNIDADE[a.unidade] }] }, { field_id: ID_IGUT, values: [{ value: a.pid }] },
+    ...(pg ? [{ field_id: PAG.campo, values: [{ enum_id: PAG[pg] }] }] : [])];
+  const novas = [pg === 'Particular' ? 'particular' : pg === 'Convênio' ? 'convênio' : '', retorno ? 'retorno' : ''].filter(Boolean).map((name) => ({ name }));
+  // contato com nome completo, código do iGut, e-mail, CPF e nascimento (só se vazios), como na Nexo; nunca em contato de OUTRO paciente
+  const patchContato = (cid) => { const c = contatos[cid] || {}, cod = String((c.custom_fields_values || []).find((f) => f.field_id === 662778)?.values?.[0]?.value || '');
+    if (cod && cod !== a.pid) { r.detalhe = [r.detalhe, 'contato com outro código do iGut: nome não trocado'].filter(Boolean).join(' · '); return; }
+    if (!a.nome) return; const tem = (id) => (c.custom_fields_values || []).some((f) => f.field_id === id);   // e-mail 624502, CPF 663106, nascimento 663108: só se vazios
+    r.contato_patch = { id: cid, name: a.nome, custom_fields_values: [{ field_id: 662778, values: [{ value: a.pid }] },
+      ...(a.email && !tem(624502) ? [{ field_id: 624502, values: [{ value: a.email, enum_code: 'WORK' }] }] : []),
+      ...(a.cpf && !tem(663106) ? [{ field_id: 663106, values: [{ value: a.cpf }] }] : []),
+      ...(a.nasc && !tem(663108) ? [{ field_id: 663108, values: [{ value: a.nasc }] }] : [])] }; };
+  if (ajustar) {
+    r.detalhe = [pg === 'Convênio' && a.convenio ? 'Convênio: ' + a.convenio : pg || 'sem pagamento na agenda', retorno ? 'retorno' : '', outraUn ? 'unidade escolhida no Kommo diferente da agenda: lead movido' : 'lead aberto pelo Kommo completado', r.detalhe].filter(Boolean).join(' · ');
+    patchContato(ajustar.contato);
+    // código, unidade e pagamento no lead da unidade (e a etapa, se estava na outra unidade); etiquetas só acrescentadas
+    r.ajustes = [{ id: ajustar.l.id, custom_fields_values: doIgut, ...(novas.length ? { tags_to_add: novas } : {}), ...(outraUn ? { pipeline_id: FUNIL[a.unidade], status_id: ETAPA[a.unidade] } : {}) },
+      ...(jaGanho ? [{ id: tri.l.id, custom_fields_values: doIgut }] : [])];
+  }
   if (acao === 'passar') {
-    const pg = pagamento(a.convenio), retorno = jaFez.has(a.pid);
-    const doIgut = [{ field_id: UNIDADE.campo, values: [{ enum_id: UNIDADE[a.unidade] }] }, { field_id: ID_IGUT, values: [{ value: a.pid }] },
-      ...(pg ? [{ field_id: PAG.campo, values: [{ enum_id: PAG[pg] }] }] : [])];
-    const novas = [pg === 'Particular' ? 'particular' : pg === 'Convênio' ? 'convênio' : '', retorno ? 'retorno' : ''].filter(Boolean).map((name) => ({ name }));
     const ids_ = new Set(doIgut.map((f) => f.field_id));
     const campos = [...copia(tri.l).filter((f) => !ids_.has(f.field_id)), ...doIgut];
     r.detalhe = [pg === 'Convênio' && a.convenio ? 'Convênio: ' + a.convenio : pg || 'sem pagamento na agenda', retorno ? 'retorno' : '', r.detalhe].filter(Boolean).join(' · ');
-    // contato com nome completo, código do iGut, e-mail, CPF e nascimento (só se vazios), como na Nexo; nunca em contato de OUTRO paciente
-    const c = contatos[tri.contato] || {}, cod = String((c.custom_fields_values || []).find((f) => f.field_id === 662778)?.values?.[0]?.value || '');
-    if (cod && cod !== a.pid) r.detalhe = [r.detalhe, 'contato com outro código do iGut: nome não trocado'].filter(Boolean).join(' · ');
-    else if (a.nome) { const tem = (id) => (c.custom_fields_values || []).some((f) => f.field_id === id);   // e-mail 624502, CPF 663106, nascimento 663108: só se vazios
-      r.contato_patch = { id: tri.contato, name: a.nome, custom_fields_values: [{ field_id: 662778, values: [{ value: a.pid }] },
-        ...(a.email && !tem(624502) ? [{ field_id: 624502, values: [{ value: a.email, enum_code: 'WORK' }] }] : []),
-        ...(a.cpf && !tem(663106) ? [{ field_id: 663106, values: [{ value: a.cpf }] }] : []),
-        ...(a.nasc && !tem(663108) ? [{ field_id: 663108, values: [{ value: a.nasc }] }] : [])] }; }
+    patchContato(tri.contato);
     r.novo = { name: a.nome || tri.l.name || 'Avaliação ' + a.unidade, pipeline_id: FUNIL[a.unidade], status_id: ETAPA[a.unidade], custom_fields_values: campos,
       _embedded: { contacts: [{ id: tri.contato }], tags: [...(tri.l._embedded?.tags || []).map((t) => ({ id: t.id })), ...novas] } };
     // ganho já marcado pela recepção: o PATCH só grava unidade e código do iGut, sem mudar a etapa
     r.ganha = jaGanho ? { id: tri.l.id, custom_fields_values: doIgut } : { id: tri.l.id, pipeline_id: FUNIL.triagem, status_id: 142, custom_fields_values: doIgut };
     if (jaGanho) r.detalhe = [r.detalhe, 'ganho marcado pela recepção'].filter(Boolean).join(' · ');
   }
-  if (acao !== 'passar') r.detalhe = [pagamento(a.convenio) || 'sem pagamento na agenda', jaFez.has(a.pid) ? 'retorno' : '', r.detalhe].filter(Boolean).join(' · ');
+  if (acao !== 'passar' && !ajustar) r.detalhe = [pagamento(a.convenio) || 'sem pagamento na agenda', jaFez.has(a.pid) ? 'retorno' : '', r.detalhe].filter(Boolean).join(' · ');
   out.push({ json: r });
 }
 // Ganho sem avaliação no iGut (26/11/2026): a recepção marcou "Avaliação Agendada" na triagem há 2 dias ou mais e o robô não
@@ -85,7 +104,7 @@ for (const l of leads) {
   if (l.pipeline_id !== FUNIL.triagem || !ganhoRecente(l) || agoraS - l.closed_at < 2 * 86400) continue;
   const k = 'ganhosemav|' + l.id; if (jaAvisados.has(k)) continue;
   const cts = (l._embedded?.contacts || []).map((c) => c.id); if (!cts.length) continue;
-  const naUn = cts.some((id) => (leadsDo[id] || []).some((x) => x.pipeline_id !== FUNIL.triagem && x.created_at >= l.closed_at - 86400));
+  const naUn = cts.some((id) => (leadsDo[id] || []).some((x) => x.pipeline_id !== FUNIL.triagem && x.created_at >= l.closed_at - 86400 && temCod(x)));
   if (naUn) continue;
   const fones = cts.flatMap((id) => (contatos[id]?.custom_fields_values || []).filter((f) => f.field_code === 'PHONE').flatMap((f) => (f.values || []).map((v) => chaveFone(v.value))));
   if (fones.some((f) => foneAv.has(f))) continue;

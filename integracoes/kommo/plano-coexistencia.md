@@ -517,3 +517,17 @@ uma semana sem falha, desligar o aparelho que confirma hoje.
   planejada. Nenhuma conversa duplicada encontrada. Lista do que mudou (para desfazer): `dados/kommo-limpeza/` (fora do git).
   Lição da API: no link da entrada (`/leads/unsorted/{uid}/link`), `entity_id` vai como número, apesar de a documentação
   dizer texto.
+- **Agendou pelo Kommo abre o lead na unidade na hora** (01/12/2026, Jorge: "quando a gente coloca avaliação agendada, por que
+  ele já não abre?"; "pode montar"). Fluxo novo `BMH · Kommo · agendou → unidade` (`jO72zvyxFpZTN4WV`), ligado ao webhook de
+  conta do Kommo de mudança de etapa (`status_lead`, id 47560963, cadastrado pela API). Ao marcar "Avaliação Agendada" (ganho da
+  triagem), cria o lead em "Avaliação agendada" no funil da unidade escolhida, mesmo contato, copiando origem, UTMs, cirurgião
+  (CRM e UF), pagamento e unidade, com a etiqueta "agendou pelo Kommo"; o ganho da triagem fica (métrica de quem agendou: lead
+  novo, não mover, decisão do Jorge). Não cria se o contato já tem lead aberto em alguma unidade; sem unidade, só registra. Campo
+  Unidade (626676) obrigatório no ganho da triagem (`required_statuses`, pela API). Modo `agendou_kommo_modo` = real em BMH_config.
+  Código em `integracoes/kommo/agendou-kommo.js`; registro em BMH_passagens (chave `kommo|<lead>`).
+  A passagem pelo iGut passou a completar esse lead (código do iGut, particular ou convênio, etiquetas por `tags_to_add`, contato)
+  em vez de pular, e a movê-lo se a unidade da agenda for a outra ("corrigir unidade"); o aviso de ganho sem avaliação no iGut só
+  considera o lead da unidade que já tem o código. Simulado (4 casos no fluxo novo, 5 na passagem, todos certos), ensaio com 4
+  leads reais e 1 caso real em modo real (lead 5612106, ganho às 11h57 sem lead na unidade: lead 5811228 criado na Asa Sul,
+  conferido no Kommo). Cópia antes: `dados/n8n-copias/YSJaUQMQffVcfmra-antes-agendou-kommo-20261201.json`.
+  Obs.: das 7h11 às 8h41 de 01/12 o Kommo recusou a passagem com 402 (pagamento); voltou sozinho depois.
