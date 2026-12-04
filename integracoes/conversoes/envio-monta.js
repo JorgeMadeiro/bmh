@@ -21,14 +21,27 @@ const linhas = $('Conversões (tabela)').all().map((i) => i.json).filter((r) => 
 const paraMeta = linhas.filter((r) => !r.enviado_meta && idade(r.dia) <= 60 && (r.telefone_hash || r.email_hash)).slice(0, 500);
 const meta = paraMeta.map((r) => ({ event_name: META[r.evento], event_time: ts(r.dia), action_source: 'physical_store', event_id: r.chave,
   user_data: { ...(r.telefone_hash ? { ph: [r.telefone_hash, r.telefone_hash_sem9].filter(Boolean) } : {}), ...(r.email_hash ? { em: [r.email_hash] } : {}) } }));
+// Código do clique do Google (04/12/2026, Jorge: "tem que ficar como lá na Nexo"). Sem o gclid o Google não ligava nenhuma
+// conversão a um anúncio (0 atribuídas de out a dez), porque o clique no WhatsApp não leva telefone nem e-mail. A origem das
+// conversas (BMH_origem_conversas, fluxo de origem) liga o clique do site à conversa pelo código do telefone; aqui vale o clique
+// mais recente até o dia do evento e no máximo 89 dias antes. Linha já enviada só com o código do telefone e que tem clique é
+// reenviada uma vez com o gclid (transactionId = chave + "|gclid") e marcada " · gclid" no enviado_google.
+const cliques = []; try { for (const i of $('Origem (tabela)').all()) { const o = i.json || {}; if (o.gclid && o.telefone_hash && o.primeira_msg_em) cliques.push(o); } } catch (e) {}
+const cliqueDe = (r) => { const hs = new Set([r.telefone_hash, r.telefone_hash_sem9].filter(Boolean)), fim = Date.parse(r.dia + 'T23:59:59-03:00'); let m = null;
+  for (const o of cliques) { if (!hs.has(o.telefone_hash)) continue; const t = Date.parse(o.primeira_msg_em); if (!(t <= fim) || (fim - t) / 864e5 > 89) continue; if (!m || t > Date.parse(m.primeira_msg_em)) m = o; }
+  return m; };
 const google = Object.entries(ACOES).map(([ev, id]) => {
-  const rs = linhas.filter((r) => r.evento === ev && !r.enviado_google && idade(r.dia) <= 55 && (r.telefone_hash_google || r.email_hash)).slice(0, 2000);
-  return { evento: ev, destino: id, chaves: rs.map((r) => r.chave), corpo: {
+  const novos = linhas.filter((r) => r.evento === ev && !r.enviado_google && idade(r.dia) <= 55 && (r.telefone_hash_google || r.email_hash || cliqueDe(r)));
+  const reenvio = linhas.filter((r) => r.evento === ev && r.enviado_google && !/gclid/.test(r.enviado_google) && cliqueDe(r));
+  const itens = [...novos.map((r) => ({ r, tid: r.chave, c: cliqueDe(r) })), ...reenvio.map((r) => ({ r, tid: r.chave + '|gclid', c: cliqueDe(r), re: true }))].slice(0, 2000);
+  return { evento: ev, destino: id, chaves: itens.filter((x) => !x.re).map((x) => x.r.chave), reenviadas: itens.filter((x) => x.re).map((x) => x.r.chave),
+    com_gclid: itens.filter((x) => !x.re && x.c).map((x) => x.r.chave), corpo: {
     destinations: [{ operatingAccount: { accountType: 'GOOGLE_ADS', accountId: '5066798424' }, productDestinationId: id }],
     encoding: 'HEX', validateOnly: modo !== 'real',
-    events: rs.map((r) => ({ transactionId: r.chave, eventTimestamp: new Date(ts(r.dia) * 1000).toISOString(), eventSource: 'OTHER',
-      userData: { userIdentifiers: [...(r.email_hash ? [{ emailAddress: r.email_hash }] : []), ...(r.telefone_hash_google ? [{ phoneNumber: r.telefone_hash_google }] : [])] } })) } };
-}).filter((g) => g.chaves.length);
+    events: itens.map(({ r, tid, c }) => { const ids = [...(r.email_hash ? [{ emailAddress: r.email_hash }] : []), ...(r.telefone_hash_google ? [{ phoneNumber: r.telefone_hash_google }] : [])];
+      return { ...(c ? { adIdentifiers: { gclid: c.gclid } } : {}), transactionId: tid, eventTimestamp: new Date(ts(r.dia) * 1000).toISOString(), eventSource: 'OTHER',
+        ...(ids.length ? { userData: { userIdentifiers: ids } } : {}) }; }) } };
+}).filter((g) => g.chaves.length || g.reenviadas.length);
 const codigoTeste = cfg.meta_test_event_code || '';
 return [{ json: { modo, manda_meta: meta.length > 0 && (modo === 'real' || (modo === 'teste' && !!codigoTeste)), meta_corpo: { data: meta, ...(modo === 'teste' && codigoTeste ? { test_event_code: codigoTeste } : {}) },
   chaves_meta: paraMeta.map((r) => r.chave), google, manda_google: modo !== 'simular' && google.length > 0 } }];
