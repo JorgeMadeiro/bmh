@@ -208,3 +208,31 @@ cópia antes em `dados/`, conferência depois com `getGoogleUpdated`.
 - desconhecido: a causa da queda de Taguatinga (exibições -35%, toques em ligar -75% de set a nov); os dados lidos não explicam.
 - desconhecido: endereço certo de Taguatinga ("Loja 2 3 e 4" no perfil e no CNES, "Lojas 2 a 5" no site).
 - não feito: nada aplicado nos perfis (pedido só de leitura); os itens 2 e 3 já estavam no plano de 15/10 e seguem parados.
+
+## Registro de aplicação (05/12/2026)
+
+Pedido repassado pela Central com as respostas do Jorge: Agendar nas duas unidades, fechado em 25/12 e 01/01, descrição com
+"inclusive de cirurgia plástica", serviços com "câmara hiperbárica", só acrescentar categorias, não mexer no endereço.
+
+**Nada foi aplicado nos perfis.** A primeira escrita (Agendar da Asa Sul) foi **bloqueada pela permissão automática do Claude Code**
+na janela da Central, antes de chegar ao Google, e as outras não foram tentadas. O perfil segue igual à cópia de antes.
+
+- Cópia completa de antes (dados, atributos, versão do Google), lida às 05/12: `dados/perfil-google-copias/<local>-antes-20261205.json`
+  (fora do git).
+- **Pronto para aplicar**, na ordem 1 a 5, por unidade: `dados/perfil-google-copias/<local>-pronto-para-aplicar-20261205.json`.
+  1. Agendar: `https://wa.me/556133466005?text=` com "Olá! Encontrei a BMH no Google e quero saber sobre a câmara hiperbárica." (acento codificado).
+  2. Horário especial: as 3 datas antigas mais 25/12/2026 e 01/01/2027 fechados; 24 e 31/12 sem mudança.
+  3. Descrição: Asa Sul 708 e Taguatinga 743 caracteres (seção 3.3).
+  4. Serviços: os atuais (4 na Asa Sul, 0 em Taguatinga) mais 7 novos, todos na categoria Médico hiperbarista. Os soltos "Hiperbárica" e
+     "Hiperbárica Brasília" **ficam** (o pedido não autorizou tirar). "Avaliação de aptidão para mergulho" ficou de fora: falta confirmar
+     se as duas unidades fazem.
+  5. Categorias: Asa Sul ganha Centro médico; Taguatinga ganha Clínica especializada e Centro médico; nenhuma sai.
+
+**Endereço de Taguatinga ("Lojas 2 a 5"): não mexer, e o risco é real.** A ajuda do Google pede para não editar **nome, endereço ou
+categoria** durante a verificação e diz que, quando o Google pede nova confirmação, "é provável que dados da empresa tenham sido
+atualizados há pouco". A documentação da API não promete nada: o `PATCH` aceita, e o efeito só aparece depois. Neste projeto não dá para
+ver o estado de verificação pela API: a **My Business Verifications API está desligada** no projeto da BMH (136521083780). O que dá para
+ler hoje: `metadata.hasVoiceOfMerchant = true` nas duas unidades e `pendingMask` vazio (Asa Sul diferia em `latlng, metadata,
+serviceItems`; Taguatinga em `latlng`). **A troca de categoria (item 5) também está na lista de campos sensíveis**, embora acrescentar
+pese menos que trocar. Sugestão: ligar a Verifications API no console (clique do Jorge) antes das categorias e do endereço, aplicar
+uma unidade por vez e conferir `hasVoiceOfMerchant` e `pendingMask` no dia seguinte.
