@@ -10,6 +10,10 @@
  *        --titulo "Início" --seo-titulo "..." --seo-desc "..." [--id 123] [--publicada]
  *        envia as imagens que faltarem à biblioteca, cria (ou atualiza) a página como RASCUNHO
  *
+ *   node --env-file=.env scripts/wp-pagina-html.js enviar site/artigos/x.html --tipo post --slug x --titulo "..." \
+ *        --seo-titulo "..." --seo-desc "..." --resumo "..." --categorias 2,3 [--id 123]
+ *        o mesmo, como POST do blog (05/12/2026): sempre RASCUNHO, comentários fechados
+ *
  * Marcas que o arquivo usa:  {{img:arquivo}}  {{wa:chave}}  {{svg:wa}}  {{svg:tel}}  {{planos}}  {{schema}}
  *
  * TRAVAS:
@@ -109,8 +113,9 @@ async function main() {
 
   // 2. página: cria ou atualiza, sempre como rascunho
   const id = flag('id');
+  const rota = flag('tipo') === 'post' ? 'posts' : 'pages';
   if (id) {
-    const atual = await api(`pages/${id}?context=edit&_fields=id,status,template,meta`);
+    const atual = await api(`${rota}/${id}?context=edit&_fields=id,status,template,meta`);
     if ((atual.meta || {})._elementor_edit_mode === 'builder' || /elementor/.test(atual.template || '')) throw new Error('página do Elementor: recusado');
     if (atual.status === 'publish' && !tem('publicada')) throw new Error('página publicada: só com --publicada');
   }
@@ -126,14 +131,19 @@ async function main() {
   const corpoReq = { content, template: '', meta };
   if (flag('titulo') || !id) corpoReq.title = flag('titulo') || 'Página nova';
   if (!id) { corpoReq.status = 'draft'; corpoReq.slug = flag('slug') || undefined; }
-  const pg = await api(id ? `pages/${id}` : 'pages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpoReq) });
+  if (rota === 'posts') {
+    corpoReq.comment_status = 'closed'; corpoReq.ping_status = 'closed';
+    if (flag('resumo')) corpoReq.excerpt = flag('resumo');
+    if (flag('categorias')) corpoReq.categories = flag('categorias').split(',').map(Number);
+  }
+  const pg = await api(id ? `${rota}/${id}` : rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpoReq) });
 
   // 3. conferência: o que foi salvo é o que foi mandado
-  const salvo = await api(`pages/${pg.id}?context=edit&_fields=id,status,slug,link,content,meta`);
+  const salvo = await api(`${rota}/${pg.id}?context=edit&_fields=id,status,slug,link,content,meta`);
   const igual = salvo.content.raw.trim() === content.trim();
   console.log(`página ${pg.id} · ${salvo.status} · slug ${salvo.slug} · conteúdo salvo igual ao enviado: ${igual ? 'sim' : 'NÃO'}`);
   console.log('SEO:', salvo.meta._seopress_titles_title, '|', salvo.meta._seopress_titles_desc);
-  console.log('prévia (logado no painel):', `${base}/?page_id=${pg.id}&preview=true`);
+  console.log('prévia (logado no painel):', rota === 'posts' ? `${base}/?p=${pg.id}&preview=true` : `${base}/?page_id=${pg.id}&preview=true`);
   if (!igual) process.exitCode = 2;
 }
 
