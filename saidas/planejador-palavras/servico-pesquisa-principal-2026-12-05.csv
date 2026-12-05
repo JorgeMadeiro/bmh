@@ -1,0 +1,315 @@
+grupo,palavra,variantes,situacao,motivo,coberta_por,bloqueada_por,volume_df,volume_brasil,concorrencia,indice,lance_baixo,lance_alto,tendencia,meses,cliques_30d,cpc_30d,conversoes_30d
+Asa Sul,hiperbárica asa norte,,no grupo,phrase,,,,,,,,,,,10,9.53,2.5
+Asa Sul,hiperbárica asa sul,,no grupo,exact,,,,,,,,,,,1,4.56,0.0
+Asa Sul,hiperbárica asa sul,,no grupo,phrase,,,,,,,,,,,1,5.73,0.0
+Câmara hiperbárica · Brasília,medicina hiperbárica,,no grupo,phrase,,,50,1300,média,,3.074814,11.496197,-30%,,5,6.41,0.5
+Câmara hiperbárica · Brasília,hiperbárica,,no grupo,phrase,,,720,18100,baixa,,3.389843,12.298634,-8%,,65,8.07,23.0
+Câmara hiperbárica · Brasília,oxigenoterapia,,no grupo,phrase,,,390,12100,baixa,,2.321842,11.229344,-1%,,7,8.32,1.0
+Câmara hiperbárica · Brasília,tratamento hiperbárico,,no grupo,phrase,,,10,590,média,,3.295307,10.944696,-20%,,5,8.22,2.0
+Câmara hiperbárica · Brasília,terapia hiperbárica,,no grupo,phrase,,,30,880,baixa,,3.275589,12.528039,-26%,,0,,0.0
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica,,no grupo,phrase,,,140,2900,baixa,,3.064595,12.556268,+0%,,13,5.11,2.0
+Câmara hiperbárica · Brasília,câmara bariátrica,,no grupo,phrase,,,10,20,média,,,,+0%,,3,5.92,0.0
+Câmara hiperbárica · Brasília,câmara hiperbárica,,no grupo,exact,,,880,27100,baixa,,2.868393,11.061708,+4%,,34,6.45,15.2
+Câmara hiperbárica · Brasília,clínica hiperbárica,,no grupo,phrase,,,10,590,média,,1.249731,10.620653,-14%,,0,,0.0
+Câmara hiperbárica · Brasília,oxigênio hiperbárico,,no grupo,phrase,,,10,210,baixa,,,,+0%,,2,1.64,0.0
+Câmara hiperbárica · Brasília,câmara hiperbárica,,no grupo,phrase,,,880,27100,baixa,,2.868393,11.061708,+4%,,7,5.85,1.0
+Câmara hiperbárica · Brasília,câmara de oxigênio,,no grupo,phrase,,,10,210,baixa,,,,+0%,,1,0.34,0.0
+Câmara hiperbárica · Brasília,câmara hiperbárica df,,no grupo,exact,,,40,40,média,,3.282719,17.028806,-11%,,18,9.43,6.6
+Câmara hiperbárica · Brasília,hiberbarica,,no grupo,phrase,,,20,590,baixa,,3.429986,16.460442,+8%,,0,,0.0
+Câmara hiperbárica · Brasília,hiperbárica brasília,,no grupo,phrase,,,20,30,alta,,2.348553,21.273333,-41%,,21,5.12,5.2
+Câmara hiperbárica · Brasília,hiperbárica brasília,,no grupo,exact,,,20,30,alta,,2.348553,21.273333,-41%,,43,10.77,17.0
+Câmara hiperbárica · Brasília,câmara hiperbárica brasília,,no grupo,exact,,,,,,,,,,,0,,0.0
+Câmara hiperbárica · Brasília,câmara hiperbárica df,,no grupo,phrase,,,40,40,média,,3.282719,17.028806,-11%,,2,6.84,1.0
+Câmara hiperbárica · Brasília,hiperbariatrica,,no grupo,phrase,,,10,90,baixa,,,,+0%,,2,2.29,0.0
+Câmara hiperbárica · Brasília,câmara hiperbárica brasília,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Câmara hiperbárica · Brasília,medicina hiperbárica brasília,,no grupo,phrase,,,,,,,,,,,9,8.21,4.0
+Câmara hiperbárica · Brasília,câmara barica,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Câmara hiperbárica · Brasília,hipebarica,,no grupo,phrase,,,20,590,baixa,,3.429986,16.460442,+8%,,0,,0.0
+Câmara hiperbárica · Brasília,camara interbarica,,propor palavra nova,não está no grupo,,,320,8100,baixa,24,2.871247,10.74915,-21%,260|210|320|320|260|320|390|480|390|260|210|260,,,
+Câmara hiperbárica · Brasília,câmara hiperbarica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,90,2900,baixa,14,0.818952,5.675835,-21%,50|70|70|90|90|170|140|110|70|70|70|70,,,
+Câmara hiperbárica · Brasília,camara hiperbarica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,90,2900,baixa,14,0.818952,5.675835,-21%,50|70|70|90|90|170|140|110|70|70|70|70,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica valor,,já bloqueada,"negativa ""valor""",hiperbárica,valor,70,2400,média,48,1.531935,8.582208,-26%,90|70|70|70|90|70|90|70|90|70|50|40,,,
+Câmara hiperbárica · Brasília,brasília medicina hiperbárica,,já bloqueada,"negativa ""brasilia medicina hiperbarica""",medicina hiperbárica,brasilia medicina hiperbarica,70,20,baixa,33,1.253641,13.788485,-10%,50|50|90|50|70|70|70|90|110|50|70|70,,,
+Câmara hiperbárica · Brasília,hiperbárica o que é,,já bloqueada,"negativa ""o que é""",hiperbárica,o que é,70,1900,baixa,6,,,-39%,70|90|70|50|70|90|70|50|50|40|50|20,,,
+Câmara hiperbárica · Brasília,medico hiperbarista,,propor palavra nova,não está no grupo,,,50,1300,média,40,3.074814,11.496197,-30%,70|50|70|70|70|50|90|50|50|40|40|40,,,
+Câmara hiperbárica · Brasília,hiperbarica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,40,880,baixa,12,0.721157,6.305013,+33%,30|30|20|30|40|40|30|70|70|70|40|70,,,
+Câmara hiperbárica · Brasília,centro médico hiperbárico,,propor palavra nova,não está no grupo,,,30,90,baixa,10,,,-20%,20|20|30|30|10|40|40|50|40|20|20|30,,,
+Câmara hiperbárica · Brasília,centro hiperbárico,,propor palavra nova,não está no grupo,,,30,90,baixa,10,,,-20%,20|20|30|30|10|40|40|50|40|20|20|30,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica preço,,já bloqueada,"negativa ""preço""",hiperbárica,preço,20,110,baixa,25,0.905142,8.833688,+27%,10|10|20|10|20|10|20|20|30|20|30|20,,,
+Câmara hiperbárica · Brasília,hiperbárica valor,,já bloqueada,"negativa ""valor""",hiperbárica,valor,20,590,média,35,1.476452,3.427143,+14%,10|10|10|10|20|30|20|20|20|30|20|10,,,
+Câmara hiperbárica · Brasília,sessao hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,20,590,baixa,20,,,-9%,20|20|20|20|10|20|10|30|20|20|20|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica valor sessao,,já bloqueada,"negativa ""valor""",hiperbárica,valor,20,720,baixa,9,,,+28%,20|10|20|20|20|10|20|20|30|30|30|20,,,
+Câmara hiperbárica · Brasília,brasilia medicina hiperbarica,,já bloqueada,"negativa ""brasilia medicina hiperbarica""",medicina hiperbárica,brasilia medicina hiperbarica,20,20,baixa,32,1.626876,8.042256,+4%,20|20|30|10|10|20|20|20|20|10|30|20,,,
+Câmara hiperbárica · Brasília,hiper barica,,propor palavra nova,não está no grupo,,,20,590,baixa,18,3.429986,16.460442,+8%,20|20|20|20|30|20|20|20|20|20|30|20,,,
+Câmara hiperbárica · Brasília,hiperbarista,,propor palavra nova,não está no grupo,,,20,590,baixa,18,3.429986,16.460442,+8%,20|20|20|20|30|20|20|20|20|20|30|20,,,
+Câmara hiperbárica · Brasília,valor camara hiperbarica,,já bloqueada,"negativa ""valor""",hiperbárica,valor,10,70,baixa,14,,,-11%,10|10|10|0|10|10|10|10|0|0|10|10,,,
+Câmara hiperbárica · Brasília,centro de medicina hiperbárica,,já coberta,"a palavra ""medicina hiperbárica"" já pega essa busca",medicina hiperbárica,,10,140,baixa,29,,,+14%,10|0|0|0|10|10|10|10|0|0|10|10,,,
+Câmara hiperbárica · Brasília,hiperbárica em feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,210,média,36,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica preço,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,110,baixa,24,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica comprar,,propor negativa,"venda, aluguel ou câmara em casa (a BMH faz sessões, não vende equipamento) (comprar)",hiperbárica,,10,70,,,,,-56%,10|10|0|10|10|10|10|10|10|10|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica onde encontrar,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,+300%,0|0|0|0|0|0|0|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica preço,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,20,baixa,0,,,+100%,0|10|0|0|10|0|0|0|0|10|0|10,,,
+Câmara hiperbárica · Brasília,hiperbárica hospitalar,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,320,baixa,0,,,+50%,0|10|10|10|0|10|10|0|0|10|10|10,,,
+Câmara hiperbárica · Brasília,clinica de medicina hiperbarica,,já coberta,"a palavra ""medicina hiperbárica"" já pega essa busca",medicina hiperbárica,,10,10,,,,,-100%,0|0|0|0|0|10|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica para cicatrização,,já bloqueada,"negativa ""cicatrização""",hiperbárica,cicatrização,10,10,baixa,21,3.184232,9.667888,-14%,10|20|10|10|10|20|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica onde fazer,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,+100%,10|0|0|0|0|0|0|10|0|10|10|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica individual,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,30,,,,,-20%,10|10|0|0|10|10|0|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,sessao de camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,90,baixa,0,,,+300%,0|0|0|0|0|0|0|0|0|10|0|10,,,
+Câmara hiperbárica · Brasília,sessão câmara hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,50,,,,,-11%,10|10|10|10|10|0|10|0|10|10|10|0,,,
+Câmara hiperbárica · Brasília,clinica de hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,70,,,,,-27%,10|10|10|10|10|10|10|10|10|10|10|0,,,
+Câmara hiperbárica · Brasília,camara hiperbárica o que é,,já bloqueada,"negativa ""o que é""",hiperbárica,o que é,10,10,baixa,7,,,+23%,10|10|10|10|10|10|10|10|10|10|10|20,,,
+Câmara hiperbárica · Brasília,sessão de hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,390,média,57,4.667256,16.318952,-6%,10|10|20|10|20|10|20|10|20|10|20|10,,,
+Câmara hiperbárica · Brasília,tratamento com câmara hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,média,57,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,maquina hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,480,baixa,23,,,+7%,10|20|10|10|10|10|10|20|10|20|10|10,,,
+Câmara hiperbárica · Brasília,sessão de câmara hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,90,média,36,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,sessão de oxigenoterapia hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,70,média,43,,,+20%,10|10|10|10|10|0|0|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,camara de hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,70,baixa,14,,,+50%,10|0|0|10|10|10|0|10|0|10|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica o que e,,já bloqueada,"negativa ""o que é""",hiperbárica,o que é,10,10,baixa,0,,,+60%,0|0|0|0|0|10|10|0|10|0|10|10,,,
+Câmara hiperbárica · Brasília,clinica medica hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,10|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbarica tratamento,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-27%,10|10|10|10|10|10|10|10|10|10|10|0,,,
+Câmara hiperbárica · Brasília,tratamento câmara hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,170,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,tratamento na camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|0|0|10|0|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica resultados,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,+33%,0|0|10|0|0|10|0|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,tratamento de hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,30,,,,,+14%,10|0|0|0|0|10|10|10|10|10|10|0,,,
+Câmara hiperbárica · Brasília,tratamento em câmara hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-27%,10|10|10|10|10|10|10|10|10|10|10|0,,,
+Câmara hiperbárica · Brasília,médico hiperbárico,,propor palavra nova,não está no grupo,,,10,20,alta,86,,,+50%,10|0|10|10|10|0|10|0|0|10|10|10,,,
+Câmara hiperbárica · Brasília,clinica de oxigenoterapia hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,30,,,,,-43%,10|10|10|10|0|10|10|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,tratamento em camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|0|0|0|10|0|0|10|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica de oxigênio,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,30,baixa,19,,,+14%,0|10|0|10|0|0|10|10|10|10|0|10,,,
+Câmara hiperbárica · Brasília,cirurgia hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,90,média,46,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica individual,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,30,média,57,,,+9%,10|10|10|0|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica oxigenio,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|10|0|0|10|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,170,,,,,-27%,10|10|10|10|10|10|10|10|10|10|10|0,,,
+Câmara hiperbárica · Brasília,tratamento com camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,alta,71,,,+0%,0|0|0|10|0|10|10|0|0|0|0|10,,,
+Câmara hiperbárica · Brasília,tratamento oxigenoterapia hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|0|10|0|0|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,medicina hiperbarica o que é,,já bloqueada,"negativa ""o que é""",medicina hiperbárica,o que é,10,170,baixa,14,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,tratamento com hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,40,baixa,14,,,+50%,10|0|0|0|10|10|10|10|0|10|10|10,,,
+Câmara hiperbárica · Brasília,tratamento com oxigenoterapia hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|0|0|0|0|10|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,hiperbarica clinica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,+33%,0|0|0|10|0|0|0|0|10|0|10|0,,,
+Câmara hiperbárica · Brasília,instituto de medicina hiperbárica,,já coberta,"a palavra ""medicina hiperbárica"" já pega essa busca",medicina hiperbárica,,10,70,,,,,+300%,0|0|0|0|0|0|0|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica para cicatrização,,já bloqueada,"negativa ""cicatrização""",hiperbárica,cicatrização,10,10,,,,,-100%,0|0|0|10|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento de oxigenoterapia hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,-100%,0|0|10|0|10|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara de oxigenação hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,-100%,10|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica coletiva,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,40,baixa,17,,,+50%,0|10|10|0|10|10|0|10|0|10|10|10,,,
+Câmara hiperbárica · Brasília,fisioterapia hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,-100%,0|10|0|0|0|10|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento com oxigênio hiperbárico,,já coberta,"a palavra ""oxigênio hiperbárico"" já pega essa busca",oxigênio hiperbárico,,10,20,,,,,+100%,10|0|0|10|0|0|0|0|0|10|10|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica de oxigênio,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,30,,,,,-43%,10|10|10|0|10|10|10|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,oxigenacao hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,140,baixa,21,,,+71%,10|0|10|10|0|10|0|0|0|10|10|10,,,
+Câmara hiperbárica · Brasília,clinica oxigenoterapia hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,30,média,43,,,+0%,10|10|0|10|10|0|10|0|10|10|0|10,,,
+Câmara hiperbárica · Brasília,hiperbarica tratamento,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,+100%,0|0|10|0|0|0|0|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,camara de oxigenoterapia hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,baixa,0,,,+100%,0|0|0|0|10|10|0|0|0|10|0|10,,,
+Câmara hiperbárica · Brasília,exame camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,+33%,0|0|0|0|0|0|10|0|10|10|0|0,,,
+Câmara hiperbárica · Brasília,terapia oxigenio hiperbarico,,já coberta,"a palavra ""oxigênio hiperbárico"" já pega essa busca",oxigênio hiperbárico,,10,20,,,,,-100%,10|0|10|0|10|0|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara de oxigênio hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,110,baixa,20,,,-20%,10|10|10|10|10|10|0|10|10|0|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica indicação,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,baixa,0,,,-33%,10|10|10|0|10|0|0|10|0|0|0|10,,,
+Câmara hiperbárica · Brasília,tratamento com hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,40,baixa,14,,,+50%,10|0|0|0|10|10|10|10|0|10|10|10,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica o que é,,já bloqueada,"negativa ""o que é""",hiperbárica,o que é,10,30,baixa,7,,,+33%,10|0|10|10|10|0|10|10|0|10|10|10,,,
+Câmara hiperbárica · Brasília,clinica de camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|10|0|10|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbárica como funciona,,já bloqueada,"negativa ""como funciona""",hiperbárica,como funciona,10,320,baixa,0,,,+0%,10|0|10|10|10|10|0|10|0|0|10|10,,,
+Câmara hiperbárica · Brasília,terapia de oxigênio hiperbárico,,já coberta,"a palavra ""oxigênio hiperbárico"" já pega essa busca",oxigênio hiperbárico,,10,20,baixa,14,,,+0%,0|0|0|10|10|0|0|0|10|0|0|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica para feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,10,baixa,29,,,+100%,10|0|0|0|0|0|0|0|0|0|0|10,,,
+Câmara hiperbárica · Brasília,tratamento oxigenação hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|10|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,terapia de oxigenação hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,+60%,0|0|10|0|0|10|10|0|0|10|10|0,,,
+Câmara hiperbárica · Brasília,terapia hiperbárica o que é,,já bloqueada,"negativa ""o que é""",hiperbárica,o que é,10,20,,,,,-100%,0|0|0|0|0|0|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratar medicina hiperbárica,,já coberta,"a palavra ""medicina hiperbárica"" já pega essa busca",medicina hiperbárica,,10,70,,,,,+300%,0|0|0|0|0|0|0|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,hiperbarica oxigenoterapia,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,baixa,29,,,+140%,0|0|0|0|0|0|10|0|10|10|10|10,,,
+Câmara hiperbárica · Brasília,exame hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,70,média,43,,,-27%,10|10|10|10|10|10|10|10|10|10|0|10,,,
+Câmara hiperbárica · Brasília,exame hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,70,média,43,,,-27%,10|10|10|10|10|10|10|10|10|10|0|10,,,
+Câmara hiperbárica · Brasília,camara oxigenio hiperbarico,,já coberta,"a palavra ""oxigênio hiperbárico"" já pega essa busca",oxigênio hiperbárico,,10,10,,,,,-100%,0|10|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigênio hiperbárico tratamento,,já coberta,"a palavra ""oxigênio hiperbárico"" já pega essa busca",oxigênio hiperbárico,,10,20,,,,,-100%,0|0|10|10|10|0|10|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica como funciona,,já bloqueada,"negativa ""como funciona""",hiperbárica,como funciona,10,320,baixa,10,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbárica feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,30,,,,,+0%,0|0|10|10|10|10|10|10|0|10|10|0,,,
+Câmara hiperbárica · Brasília,curativo hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,140,baixa,14,,,+9%,10|10|10|0|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,valor da sessão de câmara hiperbárica,,já bloqueada,"negativa ""valor""",hiperbárica,valor,10,30,,,,,-100%,10|10|10|0|0|0|10|10|10|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica para feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,10,,,,,-100%,10|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento hiperbárica como funciona,,já bloqueada,"negativa ""como funciona""",hiperbárica,como funciona,10,40,,,,,-100%,10|0|10|10|10|0|10|10|10|0|0|0,,,
+Câmara hiperbárica · Brasília,preço camara hiperbarica,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,110,baixa,24,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica cicatrização,,já bloqueada,"negativa ""cicatrização""",hiperbárica,cicatrização,10,50,baixa,0,,,+33%,0|0|10|0|0|0|0|10|0|0|0|10,,,
+Câmara hiperbárica · Brasília,hiperbárica feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,70,,,,,-33%,0|10|10|0|10|10|10|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,hiperbárica como funciona,,já bloqueada,"negativa ""como funciona""",hiperbárica,como funciona,10,140,,,,,-100%,10|10|10|10|10|10|0|10|10|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica cicatrização,,já bloqueada,"negativa ""cicatrização""",hiperbárica,cicatrização,10,50,média,43,,,-11%,10|0|10|0|10|10|10|10|10|0|10|10,,,
+Câmara hiperbárica · Brasília,medicina hiperbárica preço,,já bloqueada,"negativa ""preço""",medicina hiperbárica,preço,10,20,,,,,-33%,10|0|10|0|10|10|10|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,camera interbarica,,propor palavra nova,não está no grupo,,,10,70,,,,,-20%,10|0|10|10|10|10|10|10|10|10|10|0,,,
+Câmara hiperbárica · Brasília,hiperbárica para feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,50,alta,71,,,+71%,0|0|10|10|0|0|10|0|10|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica para tratamento de feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,40,,,,,+33%,0|0|10|0|0|0|10|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,valor câmara hiperbárica,,já bloqueada,"negativa ""valor""",hiperbárica,valor,10,70,média,50,,,+0%,0|10|10|10|0|0|10|10|10|0|10|10,,,
+Câmara hiperbárica · Brasília,curativo camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,alta,100,,,+60%,0|0|0|0|0|10|10|10|0|0|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica tratamento feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,10,,,,,-100%,0|0|0|0|10|0|10|0|10|0|0|0,,,
+Câmara hiperbárica · Brasília,terapia hiperbárica em feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,10,baixa,7,,,+33%,10|0|0|0|0|0|0|0|10|0|0|10,,,
+Câmara hiperbárica · Brasília,tratamento hiperbárico para feridas,,já bloqueada,"negativa ""feridas""",tratamento hiperbárico,feridas,10,50,média,43,,,+33%,0|0|10|0|0|10|0|0|0|0|0|10,,,
+Câmara hiperbárica · Brasília,capsula hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,110,baixa,10,,,+9%,10|10|10|0|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,hiperbarica tratamento de feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,30,,,,,-100%,0|0|0|0|10|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento de feridas com oxigenoterapia hiperbárica,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,10,,,,,-100%,0|0|10|0|0|0|10|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica infecção,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,baixa,29,,,+33%,0|0|10|10|0|0|0|0|0|0|0|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica hospital das clínicas,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,10|10|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara isobárica,,propor palavra nova,não está no grupo,,,10,10,baixa,14,,,+14%,0|0|10|0|0|10|10|10|10|0|10|10,,,
+Câmara hiperbárica · Brasília,hiperbárica preço,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,40,,,,,-50%,10|10|10|10|10|10|10|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica quanto custa,,já bloqueada,"negativa ""quanto custa""",hiperbárica,quanto custa,10,110,baixa,21,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,centro medicina hiperbarica,,já coberta,"a palavra ""medicina hiperbárica"" já pega essa busca",medicina hiperbárica,,10,10,,,,,-100%,0|10|0|0|0|0|0|0|10|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica para tratamento de feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,10,30,alta,86,,,-43%,10|10|10|10|0|0|0|10|10|0|0|10,,,
+Câmara hiperbárica · Brasília,oxigenoterapia para cicatrização,,já bloqueada,"negativa ""cicatrização""",oxigenoterapia,cicatrização,10,20,,,,,-100%,10|0|10|0|10|10|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento com oxigênio para feridas,,já bloqueada,"negativa ""feridas""",,feridas,10,40,,,,,-100%,10|10|10|10|0|0|10|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbarica preco,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,110,média,57,,,+100%,10|0|0|0|10|0|10|0|0|10|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica preco,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,110,baixa,24,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica multiplace,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,50,baixa,24,2.30334,7.151414,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica quanto custa,,já bloqueada,"negativa ""quanto custa""",hiperbárica,quanto custa,10,110,baixa,21,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,procedimento hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,50,,,,,-11%,10|10|10|10|10|0|10|10|0|10|10|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica indicações,,propor negativa,"informacional (indicacoes): negativa no anúncio, pauta de SEO",hiperbárica,,10,20,baixa,7,,,+33%,0|10|0|10|10|0|0|0|10|10|0|10,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica valor,,já bloqueada,"negativa ""valor""",hiperbárica,valor,10,140,baixa,21,,,-27%,10|10|10|10|10|10|10|10|10|0|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica benefícios,,já bloqueada,"negativa ""benefícios""",hiperbárica,benefícios,10,170,baixa,10,,,+23%,10|10|10|10|10|10|10|10|10|10|20|10,,,
+Câmara hiperbárica · Brasília,oxigenoterapia para feridas,,já bloqueada,"negativa ""feridas""",oxigenoterapia,feridas,10,10,,,,,-100%,10|0|0|10|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica contra indicações,,propor negativa,"informacional (indicacoes): negativa no anúncio, pauta de SEO",hiperbárica,,10,140,baixa,4,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,valor da camara hiperbarica,,já bloqueada,"negativa ""valor""",hiperbárica,valor,10,50,,,,,-100%,0|10|10|10|10|10|10|0|10|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento camara hiperbarica preço,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,20,baixa,0,,,+33%,10|0|10|0|10|0|0|0|10|10|0|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica unimed,,propor negativa,"gratuito, SUS ou convênio que a BMH não aceita (conferir) (unimed)",hiperbárica,,10,10,,,,,+0%,0|10|0|10|0|10|0|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica monoplace preço,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,20,,,,,-100%,0|10|10|0|10|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,maquina hiperbarica preço,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,20,,,,,-20%,0|10|10|0|10|0|10|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,curso medicina hiperbárica,,já bloqueada,"negativa ""curso""",medicina hiperbárica,curso,10,30,média,43,,,-33%,0|0|0|0|10|10|10|10|10|0|0|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica preço equipamento,,já bloqueada,"negativa ""preço""",hiperbárica,preço,10,10,média,57,,,+33%,0|10|10|0|10|0|0|0|10|10|0|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica cirurgia plástica,,já bloqueada,"negativa ""cirurgia plastica""",hiperbárica,cirurgia plastica,10,20,média,50,,,+33%,10|10|10|0|0|0|10|0|0|0|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica monoplace,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,baixa,0,,,+71%,10|0|10|0|0|0|10|10|0|10|10|10,,,
+Câmara hiperbárica · Brasília,hiperbarica cirurgia plastica,,já bloqueada,"negativa ""cirurgia plastica""",hiperbárica,cirurgia plastica,10,20,baixa,29,,,+20%,10|10|0|10|10|10|10|10|0|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica valor da maquina,,já bloqueada,"negativa ""valor""",hiperbárica,valor,10,110,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica valor do aparelho,,já bloqueada,"negativa ""valor""",hiperbárica,valor,10,20,,,,,-33%,10|10|10|10|10|0|0|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica pé diabetico,,já bloqueada,"negativa ""pe diabetico""",hiperbárica,pe diabetico,10,10,,,,,+0%,0|10|10|0|0|0|10|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,clinica ohb,,conferir,pode ser marca (clinica ohb),,,10,30,baixa,11,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,câmara hiperbárica mergulho,,já bloqueada,"negativa ""camara hiperbarica mergulho""",hiperbárica,camara hiperbarica mergulho,10,90,baixa,0,,,+9%,0|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica em brasilia df,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,média,50,,,-25%,10|20|10|20|30|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,tratamento oxigenoterapia,,já coberta,"a palavra ""oxigenoterapia"" já pega essa busca",oxigenoterapia,,10,10,,,,,-100%,0|0|0|0|0|10|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento de oxigenoterapia,,já coberta,"a palavra ""oxigenoterapia"" já pega essa busca",oxigenoterapia,,10,10,,,,,-100%,0|0|0|10|0|10|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hospitalar,,já coberta,"a palavra ""oxigenoterapia"" já pega essa busca",oxigenoterapia,,10,40,,,,,-43%,10|10|0|10|10|0|10|10|0|10|0|0,,,
+Câmara hiperbárica · Brasília,a oxigenoterapia hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,média,43,,,+33%,0|0|10|0|10|0|0|0|0|0|0|10,,,
+Câmara hiperbárica · Brasília,cama barica,,propor palavra nova,não está no grupo,,,10,30,,,,,-100%,0|0|0|10|0|0|0|0|10|0|0|0,,,
+Câmara hiperbárica · Brasília,cama de oxigeno hiperbarico,,propor palavra nova,não está no grupo,,,10,10,,,,,-100%,0|0|0|10|0|10|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara de oxigenio hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,110,baixa,20,,,-20%,10|10|10|10|10|10|0|10|10|0|10|10,,,
+Câmara hiperbárica · Brasília,camara de oxigenio puro,,já coberta,"a palavra ""câmara de oxigênio"" já pega essa busca",câmara de oxigênio,,10,10,,,,,+33%,0|0|10|0|0|0|10|10|10|10|10|0,,,
+Câmara hiperbárica · Brasília,camara descompressão,,propor palavra nova,não está no grupo,,,10,20,baixa,0,,,+100%,0|10|0|0|0|0|10|0|0|0|10|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica serve para que,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,baixa,0,,,+33%,0|10|0|10|10|0|10|0|0|10|0|10,,,
+Câmara hiperbárica · Brasília,camara hiperbarica tratamento,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,,,,,-100%,0|0|0|10|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara isobárica,,propor palavra nova,não está no grupo,,,10,10,,,,,-100%,0|0|0|10|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,câmara hiperbarica de oxigenio para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,10,20,,,,,-100%,10|10|10|10|0|0|0|10|0|0|0|0,,,
+Câmara hiperbárica · Brasília,hiperbarica curativo,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,10,média,50,,,+33%,0|0|0|0|10|0|10|0|0|0|0|10,,,
+Câmara hiperbárica · Brasília,hiperbárica o que significa,,já bloqueada,"negativa ""hiperbárica o que significa""",hiperbárica,hiperbárica o que significa,10,70,baixa,14,,,+33%,0|10|10|10|0|10|10|0|10|10|10|10,,,
+Câmara hiperbárica · Brasília,hospital hiperbarico,,propor palavra nova,não está no grupo,,,10,20,,,,,-33%,0|10|10|0|10|0|0|10|10|0|10|0,,,
+Câmara hiperbárica · Brasília,maquina hiperbarica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,10,10,,,,,-100%,0|0|0|10|0|10|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,medicina hiperbárica para que serve,,já bloqueada,"negativa ""para que serve""",medicina hiperbárica,para que serve,10,70,alta,71,,,-33%,20|10|10|10|20|10|10|10|0|10|0|10,,,
+Câmara hiperbárica · Brasília,oxigenação hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,140,média,57,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,10,110,baixa,9,,,+20%,10|10|10|10|0|10|0|10|10|10|10|10,,,
+Câmara hiperbárica · Brasília,sessão hiperbárica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,10,90,baixa,0,,,-20%,10|10|0|10|10|10|10|10|10|10|0|10,,,
+Câmara hiperbárica · Brasília,terapia hiperbarica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,10,10,,,,,-20%,0|0|10|10|10|0|10|0|0|10|0|0,,,
+Câmara hiperbárica · Brasília,tratamento com oxigenio puro,,propor palavra nova,não está no grupo,,,10,10,,,,,-100%,0|10|0|10|0|10|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento de câmara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,+0%,0|10|0|10|10|10|10|10|0|10|10|0,,,
+Câmara hiperbárica · Brasília,tratamento hiperbarico para que serve,,já bloqueada,"negativa ""para que serve""",tratamento hiperbárico,para que serve,10,40,média,57,,,+33%,10|0|10|0|0|0|10|0|10|0|10|10,,,
+Câmara hiperbárica · Brasília,a oxigenoterapia,,já coberta,"a palavra ""oxigenoterapia"" já pega essa busca",oxigenoterapia,,10,20,,,,,-33%,10|10|10|10|10|0|0|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,sobre a oxigenoterapia,,já coberta,"a palavra ""oxigenoterapia"" já pega essa busca",oxigenoterapia,,10,10,,,,,-100%,0|0|0|10|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,sobre oxigenoterapia,,já coberta,"a palavra ""oxigenoterapia"" já pega essa busca",oxigenoterapia,,10,10,,,,,+100%,10|0|0|0|0|0|0|0|0|0|10|0,,,
+Câmara hiperbárica · Brasília,função da camara hiperbarica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,10,20,,,,,+0%,10|10|10|0|10|10|0|10|0|10|10|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica indicações,,já bloqueada,"negativa ""oxigenoterapia hiperbárica indicações""",hiperbárica,oxigenoterapia hiperbárica indicações,10,10,,,,,-100%,0|0|0|0|10|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,cámara hiperbárica near me,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento em camara de oxigenio,,já coberta,"a palavra ""câmara de oxigênio"" já pega essa busca",câmara de oxigênio,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica fisioterapia,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,unimed cobre camara hiperbarica,,propor negativa,"gratuito, SUS ou convênio que a BMH não aceita (conferir) (unimed)",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica unimed,,propor negativa,"gratuito, SUS ou convênio que a BMH não aceita (conferir) (unimed)",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica unimed,,propor negativa,"gratuito, SUS ou convênio que a BMH não aceita (conferir) (unimed)",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,centro de medicina subaquática e hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia preço,,já bloqueada,"negativa ""preço""",oxigenoterapia,preço,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara de descompressão hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camaras hiperbarica para que serve,,já bloqueada,"negativa ""para que serve""",hiperbárica,para que serve,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,cicatrização câmara hiperbárica,,já bloqueada,"negativa ""cicatrização""",hiperbárica,cicatrização,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oq é hiperbárica,,já coberta,"a palavra ""hiperbárica"" já pega essa busca",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica tratamento feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento de feridas com oxigenio,,já bloqueada,"negativa ""feridas""",,feridas,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento hiperbarico o que é,,já bloqueada,"negativa ""o que é""",tratamento hiperbárico,o que é,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento hiperbárico feridas,,já bloqueada,"negativa ""feridas""",tratamento hiperbárico,feridas,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,tratamento oxigenio hiperbarico,,já coberta,"a palavra ""oxigênio hiperbárico"" já pega essa busca",oxigênio hiperbárico,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,camara hiperbarica preço do tratamento,,já bloqueada,"negativa ""preço""",hiperbárica,preço,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,indicações da oxigenoterapia hiperbárica,,propor negativa,"informacional (indicacoes): negativa no anúncio, pauta de SEO",hiperbárica,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Câmara hiperbárica · Brasília,oxigenoterapia hiperbárica no tratamento de feridas,,já bloqueada,"negativa ""feridas""",hiperbárica,feridas,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Feridas,câmara hiperbárica para feridas,,no grupo,phrase,,,10,10,baixa,,,,+100%,,0,,0.0
+Feridas,hiperbárica feridas,,no grupo,phrase,,,10,70,,,,,-33%,,0,,0.0
+Feridas,câmara hiperbárica feridas,,no grupo,exact,,,10,30,,,,,+0%,,0,,0.0
+Feridas,câmara hiperbárica feridas,,no grupo,phrase,,,10,30,,,,,+0%,,0,,0.0
+Feridas,câmara hiperbárica pé diabético,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Feridas,hiperbárica ferida,,no grupo,phrase,,,,,,,,,,,7,4.98,1.0
+Feridas,hiperbárica pé diabético,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Feridas,oxigenoterapia feridas,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Feridas,câmara hiperbárica tratamento feridas,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Feridas,hiperbárica em feridas,,propor palavra nova,não está no grupo,,,10,210,média,36,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Feridas,câmara hiperbárica para cicatrização,,propor palavra nova,não está no grupo,,,10,260,baixa,21,3.184232,9.667888,-14%,10|20|10|10|10|20|10|10|10|10|10|10,,,
+Feridas,hiperbárica para feridas,,propor palavra nova,não está no grupo,,,10,50,alta,71,,,+71%,0|0|10|10|0|0|10|0|10|10|10|10,,,
+Feridas,terapia hiperbárica em feridas,,propor palavra nova,não está no grupo,,,10,10,baixa,7,,,+33%,10|0|0|0|0|0|0|0|10|0|0|10,,,
+Feridas,curativo hiperbarica,,propor palavra nova,não está no grupo,,,10,140,baixa,14,,,+9%,10|10|10|0|10|10|10|10|10|10|10|10,,,
+Feridas,tratamento hiperbárico para feridas,,propor palavra nova,não está no grupo,,,10,50,média,43,,,+33%,0|0|10|0|0|10|0|0|0|0|0|10,,,
+Feridas,tratamento de feridas com oxigenoterapia hiperbárica,,propor palavra nova,não está no grupo,,,10,10,,,,,-100%,0|0|10|0|0|0|10|0|0|0|0|0,,,
+Feridas,oxigenoterapia para cicatrização,,propor palavra nova,não está no grupo,,,10,20,,,,,-100%,10|0|10|0|10|10|0|10|0|0|0|0,,,
+Feridas,tratamento com oxigênio para feridas,,propor palavra nova,não está no grupo,,,10,40,,,,,-100%,10|10|10|10|0|0|10|10|0|0|0|0,,,
+Feridas,oxigenoterapia para feridas,,propor palavra nova,não está no grupo,,,10,10,,,,,-100%,10|0|0|10|0|0|0|0|0|0|0|0,,,
+Feridas,câmara hiperbárica cicatrização,,em outro grupo,Pós-operatório,,,10,10,baixa,0,,,+33%,0|0|10|0|0|0|0|10|0|0|0|10,,,
+Feridas,câmara hiperbárica para tratamento de feridas,,propor palavra nova,não está no grupo,,,10,40,,,,,+33%,0|0|10|0|0|0|10|0|0|0|10|0,,,
+Feridas,hiperbarica tratamento de feridas,,propor palavra nova,não está no grupo,,,10,30,,,,,-100%,0|0|0|0|10|0|0|0|0|0|0|0,,,
+Feridas,oxigenoterapia hiperbárica para tratamento de feridas,,propor palavra nova,não está no grupo,,,10,30,alta,86,,,-43%,10|10|10|10|0|0|0|10|10|0|0|10,,,
+Feridas,cicatrização câmara hiperbárica,,propor palavra nova,não está no grupo,,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Feridas,oxigenoterapia hiperbárica feridas,,já coberta,"a palavra ""hiperbárica feridas"" já pega essa busca",hiperbárica feridas,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Feridas,oxigenoterapia hiperbárica no tratamento de feridas,,propor palavra nova,não está no grupo,,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Feridas,oxigenoterapia hiperbárica tratamento feridas,,propor palavra nova,não está no grupo,,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Feridas,tratamento de feridas com oxigenio,,propor palavra nova,não está no grupo,,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Feridas,tratamento hiperbárico feridas,,propor palavra nova,não está no grupo,,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Pós-operatório,câmara hiperbárica cicatrização,,no grupo,phrase,,,10,50,baixa,,,,+33%,,0,,0.0
+Pós-operatório,câmara hiperbárica pós operatório,,no grupo,exact,,,10,10,,,,,-100%,,0,,0.0
+Pós-operatório,hiperbárica pós cirurgia,,no grupo,phrase,,,,,,,,,,,2,3.79,0.0
+Pós-operatório,hiperbárica pós operatório,,no grupo,phrase,,,,,,,,,,,2,2.02,0.0
+Pós-operatório,hiperbárica cirurgia plástica,,no grupo,phrase,,,,,,,,,,,1,2.66,0.0
+Pós-operatório,câmara hiperbárica pós operatório,,no grupo,phrase,,,10,10,,,,,-100%,,0,,0.0
+Pós-operatório,câmara hiperbárica cirurgia plástica,,no grupo,phrase,,,10,10,média,,,,+33%,,0,,0.0
+Pós-operatório,hiperbárica abdominoplastia,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Pós-operatório,hiperbárica necrose,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Pós-operatório,câmara hiperbárica para cicatrização,,propor palavra nova,não está no grupo,,,10,260,baixa,21,3.179659,9.654001,-14%,10|20|10|10|10|20|10|10|10|10|10|10,,,
+Pós-operatório,câmara hiperbárica após cirurgia plástica,,propor palavra nova,não está no grupo,,,10,50,baixa,0,,,+20%,0|10|10|10|10|10|10|0|10|10|10|10,,,
+Pós-operatório,cicatrização câmara hiperbárica,,propor palavra nova,não está no grupo,,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Valor e convênio,câmara hiperbárica preço,,no grupo,phrase,,,20,110,baixa,,0.905142,8.833688,+27%,,3,6.55,0.0
+Valor e convênio,câmara hiperbárica valor,,no grupo,exact,,,70,2400,média,,1.531935,8.582208,-26%,,4,10.26,0.0
+Valor e convênio,câmara hiperbárica valor,,no grupo,phrase,,,70,2400,média,,1.531935,8.582208,-26%,,2,2.52,0.0
+Valor e convênio,hiperbárica valor,,no grupo,phrase,,,20,590,média,,1.476452,3.427143,+14%,,14,4.10,1.0
+Valor e convênio,câmara hiperbárica convênio,,no grupo,phrase,,,10,30,,,,,-20%,,10,11.85,6.0
+Valor e convênio,câmara hiperbárica plano de saúde,,no grupo,phrase,,,10,20,,,,,-11%,,4,8.53,1.0
+Valor e convênio,quanto custa uma câmara hiperbárica,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Valor e convênio,quanto custa sessão hiperbárica,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Valor e convênio,quanto custa câmara hiperbárica,,no grupo,phrase,,,10,40,,,,,-100%,,1,2.35,0.0
+Valor e convênio,quanto custa uma sessão de hiperbárica,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Valor e convênio,quanto custa uma sessão de câmara hiperbárica,,no grupo,phrase,,,,,,,,,,,1,3.70,0.0
+Valor e convênio,hiperbárica convênio,,no grupo,phrase,,,,,,,,,,,0,,0.0
+Valor e convênio,plano de saúde cobre hiperbárica,,no grupo,phrase,,,,,,,,,,,3,8.93,2.0
+Valor e convênio,câmara hiperbárica valor sessao,,já bloqueada,"negativa ""valor sessão""",câmara hiperbárica valor,valor sessão,20,720,baixa,9,,,+28%,20|10|20|20|20|10|20|20|30|30|30|20,,,
+Valor e convênio,câmara hiperbárica valor sessão,,já bloqueada,"negativa ""valor sessão""",câmara hiperbárica valor,valor sessão,20,720,baixa,9,,,+28%,20|10|20|20|20|10|20|20|30|30|30|20,,,
+Valor e convênio,câmara hiperbárica comprar,,já bloqueada,"negativa ""comprar""",,comprar,10,70,,,,,-56%,10|10|0|10|10|10|10|10|10|10|0|0,,,
+Valor e convênio,oxigenoterapia hiperbárica preço,,propor palavra nova,não está no grupo,,,10,20,baixa,0,,,+100%,0|10|0|0|10|0|0|0|0|10|0|10,,,
+Valor e convênio,preço camara hiperbarica,,propor palavra nova,não está no grupo,,,10,110,baixa,24,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Valor e convênio,tratamento camara hiperbarica preço,,já coberta,"a palavra ""câmara hiperbárica preço"" já pega essa busca",câmara hiperbárica preço,,10,20,baixa,0,,,+33%,10|0|10|0|10|0|0|0|10|10|0|10,,,
+Valor e convênio,hiperbárica preço,,propor palavra nova,não está no grupo,,,10,40,,,,,-50%,10|10|10|10|10|10|10|0|0|0|10|0,,,
+Valor e convênio,camara hiperbarica quanto custa,câmara hiperbárica quanto custa,propor palavra nova,não está no grupo,,,10,110,baixa,21,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Valor e convênio,custo camara hiperbarica,,propor palavra nova,não está no grupo,,,10,10,,,,,-100%,0|0|0|0|0|0|0|0|10|0|0|0,,,
+Valor e convênio,valor sessão camara hiperbarica,,já bloqueada,"negativa ""valor sessão""",,valor sessão,10,50,,,,,-27%,10|10|10|10|10|0|20|10|10|10|10|0,,,
+Valor e convênio,valor da sessão de câmara hiperbárica,,já bloqueada,"negativa ""valor da sessao""",,valor da sessao,10,30,,,,,-100%,10|10|10|0|0|0|10|10|10|0|0|0,,,
+Valor e convênio,câmara hiperbárica valor da sessão,,já bloqueada,"negativa ""valor da sessao""",câmara hiperbárica valor,valor da sessao,10,90,,,,,-56%,10|10|10|0|10|10|10|10|10|10|0|0,,,
+Valor e convênio,valor da sessão de oxigenoterapia hiperbárica,,já bloqueada,"negativa ""valor da sessao""",,valor da sessao,10,10,baixa,0,,,+60%,0|10|10|10|0|0|0|0|0|0|10|10,,,
+Valor e convênio,câmara hiperbárica quanto custa,,propor palavra nova,não está no grupo,,,10,110,baixa,21,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Valor e convênio,preço sessão camara hiperbarica,,já bloqueada,"negativa ""preco sessao""",,preco sessao,10,20,,,,,-33%,10|10|10|0|0|0|10|0|10|10|0|0,,,
+Valor e convênio,oxigenoterapia hiperbárica valor,,já coberta,"a palavra ""hiperbárica valor"" já pega essa busca",hiperbárica valor,,10,140,baixa,21,,,-27%,10|10|10|10|10|10|10|10|10|0|10|10,,,
+Valor e convênio,sessão hiperbárica valor,,já bloqueada,"negativa ""sessão hiperbárica valor""",hiperbárica valor,sessão hiperbárica valor,10,210,baixa,25,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Valor e convênio,tratamento hiperbárico valor,,propor palavra nova,não está no grupo,,,10,30,baixa,30,,,+71%,0|10|0|10|0|0|0|10|10|10|10|10,,,
+Valor e convênio,câmara hiperbárica preço sessão,,já bloqueada,"negativa ""preco sessao""",câmara hiperbárica preço,preco sessao,10,90,,,,,-11%,10|10|0|0|10|10|10|10|10|10|10|0,,,
+Valor e convênio,valor câmara hiperbárica,,propor palavra nova,não está no grupo,,,10,70,média,50,,,+0%,0|10|10|10|0|0|10|10|10|0|10|10,,,
+Valor e convênio,valor da camara hiperbarica,,propor palavra nova,não está no grupo,,,10,50,,,,,-100%,0|10|10|10|10|10|10|0|10|0|0|0,,,
+Valor e convênio,maquina hiperbarica preço,,propor palavra nova,não está no grupo,,,10,20,,,,,-20%,0|10|10|0|10|0|10|0|0|0|10|0,,,
+Valor e convênio,camara hiperbarica preço equipamento,,já coberta,"a palavra ""câmara hiperbárica preço"" já pega essa busca",câmara hiperbárica preço,,10,10,média,57,,,+33%,0|10|10|0|10|0|0|0|10|10|0|10,,,
+Valor e convênio,câmara hiperbárica monoplace preço,,propor palavra nova,não está no grupo,,,10,20,,,,,-100%,0|10|10|0|10|0|0|0|0|0|0|0,,,
+Valor e convênio,câmara hiperbárica valor do aparelho,,já coberta,"a palavra ""câmara hiperbárica valor"" já pega essa busca",câmara hiperbárica valor,,10,20,,,,,-33%,10|10|10|10|10|0|0|0|0|10|0|0,,,
+Valor e convênio,câmara hiperbárica valor da maquina,,já coberta,"a palavra ""câmara hiperbárica valor"" já pega essa busca",câmara hiperbárica valor,,10,110,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10,,,
+Valor e convênio,camara hiperbarica preço do tratamento,,já coberta,"a palavra ""câmara hiperbárica preço"" já pega essa busca",câmara hiperbárica preço,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Valor e convênio,câmara hiperbárica preço máquina,,já coberta,"a palavra ""câmara hiperbárica preço"" já pega essa busca",câmara hiperbárica preço,,0,10,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Valor e convênio,câmara hiperbárica preço sessão 2021,,já bloqueada,"negativa ""preco sessao""",câmara hiperbárica preço,preco sessao,0,0,,,,,,0|0|0|0|0|0|0|0|0|0|0|0,,,
+Taguatinga,câmara hiperbárica taguatinga,,no grupo,exact,,,20,20,média,,2.133495,19.60303,+0%,,7,9.20,0.0
+Taguatinga,câmara hiperbárica taguatinga,,no grupo,phrase,,,20,20,média,,2.133495,19.60303,+0%,,1,7.09,1.0
+Taguatinga,hiperbárica taguatinga,,no grupo,exact,,,50,70,média,,2.305093,18.087136,+6%,,18,7.60,4.0
+Taguatinga,hiperbárica taguatinga,,no grupo,phrase,,,50,70,média,,2.305093,18.087136,+6%,,4,7.48,1.0

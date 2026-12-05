@@ -6,6 +6,7 @@
  * Uso:
  *   node --env-file=.env scripts/google-ads-ler.js "<consulta GAQL>"
  *   require('./google-ads-ler').gaql(consulta)   dentro de outros scripts
+ *   require('./google-ads-ler').chamar(metodo, corpo)   serviço de leitura fora da GAQL (ex.: generateKeywordIdeas, 05/12/2026)
  */
 const fs = require('fs');
 
@@ -36,7 +37,17 @@ async function gaql(query) {
   return (Array.isArray(j) ? j : [j]).flatMap((x) => x.results || []);
 }
 
-module.exports = { gaql };
+/** POST de leitura em customers/<conta>:<metodo> (Planejador de palavras-chave). Nunca usar para mutate. */
+async function chamar(metodo, corpo) {
+  if (/mutate/i.test(metodo)) throw new Error('chamar() é só leitura');
+  const cab = { Authorization: 'Bearer ' + (await token()), 'Content-Type': 'application/json' };
+  if (process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID) cab['login-customer-id'] = process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID;
+  const r = await fetch(`https://googleads.googleapis.com/v${VERSAO}/customers/${process.env.GOOGLE_ADS_CUSTOMER_ID}:${metodo}`, { method: 'POST', headers: cab, body: JSON.stringify(corpo) });
+  const j = await r.json();
+  return { status: r.status, corpo: j };
+}
+
+module.exports = { gaql, chamar };
 
 if (require.main === module && process.argv[2]) {
   gaql(process.argv[2]).then((linhas) => console.log(JSON.stringify(linhas, null, 1))).catch((e) => { console.error('ERRO:', e.message); process.exit(1); });
