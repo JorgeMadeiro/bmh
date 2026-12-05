@@ -49,7 +49,6 @@ area,tema,busca,volume_df,volume_brasil,cobertura,onde,acao,nota
 (sem tema),(sem tema),machucado na perna que não sara,10,110,não cobre,,avaliar tema novo,7.1
 (sem tema),(sem tema),lpp sacral grau 2,10,90,não cobre,,avaliar tema novo,7.0
 (sem tema),(sem tema),machucado no dedo que nao sara,10,90,não cobre,,avaliar tema novo,7.0
-(sem tema),(sem tema),machucado que nao sara,10,90,não cobre,,avaliar tema novo,7.0
 (sem tema),(sem tema),radiodermites,10,90,não cobre,,avaliar tema novo,7.0
 (sem tema),(sem tema),camera interbarica,10,70,não cobre,,avaliar tema novo,6.8
 (sem tema),(sem tema),corte cicatrizando,10,70,não cobre,,avaliar tema novo,6.8
@@ -81,13 +80,14 @@ area,tema,busca,volume_df,volume_brasil,cobertura,onde,acao,nota
 (sem tema),(sem tema),curar machucado rapido,10,10,não cobre,,avaliar tema novo,5.8
 (sem tema),(sem tema),dispositivo lpp,10,10,não cobre,,avaliar tema novo,5.8
 (sem tema),(sem tema),sintomas de embolia pulmonar gasosa,0,10,não cobre,,avaliar tema novo,0.6
-Feridas e pé diabético,Curativo e cicatrização,curativo,480,27100,só no texto,/,post novo sobre curativo e cicatrização,66.1
+Feridas e pé diabético,Curativo e cicatrização,curativo,480,27100,subtítulo,/feridas-que-nao-cicatrizam/,,66.1
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por segunda intenção,50,1900,não cobre,,post novo sobre curativo e cicatrização (entra como H2),19.6
 Feridas e pé diabético,Curativo e cicatrização,curativo especial,10,590,não cobre,,post novo sobre curativo e cicatrização (entra como H2),9.6
-Feridas e pé diabético,Curativo e cicatrização,cicatrizacao,10,480,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),9.2
+Feridas e pé diabético,Curativo e cicatrização,cicatrizacao,10,480,subtítulo,/feridas-que-nao-cicatrizam/,,9.2
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por primeira intenção,10,390,não cobre,,post novo sobre curativo e cicatrização (entra como H2),8.8
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de arranhões,10,320,não cobre,,post novo sobre curativo e cicatrização (entra como H2),8.5
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por terceira intenção,10,320,não cobre,,post novo sobre curativo e cicatrização (entra como H2),8.5
+Feridas e pé diabético,Curativo e cicatrização,câmara hiperbárica para cicatrização,10,260,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),8.2
 Feridas e pé diabético,Curativo e cicatrização,cicatrização joelho ralado,10,210,não cobre,,post novo sobre curativo e cicatrização (entra como H2),7.9
 Feridas e pé diabético,Curativo e cicatrização,machucado demorando para cicatrizar,10,170,não cobre,,post novo sobre curativo e cicatrização (entra como H2),7.6
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de primeira intenção,10,140,não cobre,,post novo sobre curativo e cicatrização (entra como H2),7.4
@@ -99,7 +99,7 @@ Feridas e pé diabético,Curativo e cicatrização,cicatrizacao rapida,10,90,nã
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de primeira e segunda intenção,10,90,não cobre,,post novo sobre curativo e cicatrização (entra como H2),7.0
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de terceira intenção,10,90,não cobre,,post novo sobre curativo e cicatrização (entra como H2),7.0
 Feridas e pé diabético,Curativo e cicatrização,dersani para cicatrização,10,90,não cobre,,post novo sobre curativo e cicatrização (entra como H2),7.0
-Feridas e pé diabético,Curativo e cicatrização,a cicatrização,10,70,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),6.8
+Feridas e pé diabético,Curativo e cicatrização,a cicatrização,10,70,subtítulo,/feridas-que-nao-cicatrizam/,,6.8
 Feridas e pé diabético,Curativo e cicatrização,machucado demorando a cicatrizar,10,70,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.8
 Feridas e pé diabético,Curativo e cicatrização,cicatrização 1 2 3 intenção,10,50,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.5
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por 2 intenção,10,50,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.5
@@ -117,7 +117,7 @@ Feridas e pé diabético,Curativo e cicatrização,cicatrização de ponto abert
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por intenção,10,30,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.2
 Feridas e pé diabético,Curativo e cicatrização,dersani cicatrização,10,30,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.2
 Feridas e pé diabético,Curativo e cicatrização,cicatrização a vacuo,10,20,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.1
-Feridas e pé diabético,Curativo e cicatrização,cicatrização de,10,20,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),6.1
+Feridas e pé diabético,Curativo e cicatrização,cicatrização de,10,20,subtítulo,/feridas-que-nao-cicatrizam/,,6.1
 Feridas e pé diabético,Curativo e cicatrização,cicatrização granulação,10,20,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.1
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por 1 2 e 3 intenção,10,20,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.1
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por 1 intenção,10,20,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.1
@@ -125,9 +125,8 @@ Feridas e pé diabético,Curativo e cicatrização,cicatrização por segunda in
 Feridas e pé diabético,Curativo e cicatrização,corte no pé demoram a cicatrizar,10,20,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.1
 Feridas e pé diabético,Curativo e cicatrização,corte no rosto cicatrização,10,20,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.1
 Feridas e pé diabético,Curativo e cicatrização,curativos especiais enfermagem,10,20,não cobre,,post novo sobre curativo e cicatrização (entra como H2),6.1
-Feridas e pé diabético,Curativo e cicatrização,oxigenoterapia para cicatrização,10,20,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),6.1
+Feridas e pé diabético,Curativo e cicatrização,oxigenoterapia para cicatrização,10,20,subtítulo,/feridas-que-nao-cicatrizam/,,6.1
 Feridas e pé diabético,Curativo e cicatrização,age cicatrização,10,10,não cobre,,post novo sobre curativo e cicatrização (entra como H2),5.8
-Feridas e pé diabético,Curativo e cicatrização,camara hiperbarica cicatrização,10,10,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),5.8
 Feridas e pé diabético,Curativo e cicatrização,cicatrização corte profundo,10,10,não cobre,,post novo sobre curativo e cicatrização (entra como H2),5.8
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de 1 intenção,10,10,não cobre,,post novo sobre curativo e cicatrização (entra como H2),5.8
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de escoriações,10,10,não cobre,,post novo sobre curativo e cicatrização (entra como H2),5.8
@@ -135,11 +134,11 @@ Feridas e pé diabético,Curativo e cicatrização,cicatrização de machucado n
 Feridas e pé diabético,Curativo e cicatrização,cicatrização dificil,10,10,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre curativo e cicatrização (entra como H2),5.8
 Feridas e pé diabético,Curativo e cicatrização,cicatrização pdf,10,10,não cobre,,post novo sobre curativo e cicatrização (entra como H2),5.8
 Feridas e pé diabético,Curativo e cicatrização,curativo especial para erisipela,10,10,não cobre,,post novo sobre curativo e cicatrização (entra como H2),5.8
-Feridas e pé diabético,Curativo e cicatrização,câmara hiperbárica para cicatrização,10,10,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),5.8
+Feridas e pé diabético,Curativo e cicatrização,câmara hiperbárica cicatrização,10,10,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),5.8
 Feridas e pé diabético,Curativo e cicatrização,cicatrização câmara hiperbárica,0,10,só no texto,/perguntas-frequentes/,post novo sobre curativo e cicatrização (entra como H2),0.6
-Feridas e pé diabético,Escara e lesão por pressão,escara,390,12100,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão,52.6
-Feridas e pé diabético,Escara e lesão por pressão,escara feridas,90,4400,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),27.7
-Feridas e pé diabético,Escara e lesão por pressão,escaras o que é,50,4400,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),23.7
+Feridas e pé diabético,Escara e lesão por pressão,escara,390,12100,subtítulo,/feridas-que-nao-cicatrizam/,,52.6
+Feridas e pé diabético,Escara e lesão por pressão,escara feridas,90,4400,subtítulo,/feridas-que-nao-cicatrizam/,,27.7
+Feridas e pé diabético,Escara e lesão por pressão,escaras o que é,50,4400,subtítulo,/feridas-que-nao-cicatrizam/,,23.7
 Feridas e pé diabético,Escara e lesão por pressão,lesão por pressão,50,2400,não cobre,,post novo sobre escara e lesão por pressão,20.6
 Feridas e pé diabético,Escara e lesão por pressão,escara nas costas,70,880,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),19.3
 Feridas e pé diabético,Escara e lesão por pressão,escara sacral,50,1300,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),18.2
@@ -150,7 +149,7 @@ Feridas e pé diabético,Escara e lesão por pressão,escaras no cóccix,20,880,
 Feridas e pé diabético,Escara e lesão por pressão,escara em idoso,10,880,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),10.6
 Feridas e pé diabético,Escara e lesão por pressão,escaras tratamento,10,590,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),9.6
 Feridas e pé diabético,Escara e lesão por pressão,escara nas nadegas,10,480,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),9.2
-Feridas e pé diabético,Escara e lesão por pressão,escara o que e,10,480,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),9.2
+Feridas e pé diabético,Escara e lesão por pressão,escara o que e,10,480,subtítulo,/feridas-que-nao-cicatrizam/,,9.2
 Feridas e pé diabético,Escara e lesão por pressão,grau de lesão por pressão,10,390,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),8.8
 Feridas e pé diabético,Escara e lesão por pressão,escara na bunda,10,320,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),8.5
 Feridas e pé diabético,Escara e lesão por pressão,escara de pressao,10,260,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),8.2
@@ -160,7 +159,7 @@ Feridas e pé diabético,Escara e lesão por pressão,estagio da lesão por pres
 Feridas e pé diabético,Escara e lesão por pressão,lesão por pressão tissular profunda,10,260,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),8.2
 Feridas e pé diabético,Escara e lesão por pressão,escara grau 1,10,210,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.9
 Feridas e pé diabético,Escara e lesão por pressão,escara no calcanhar,10,210,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.9
-Feridas e pé diabético,Escara e lesão por pressão,escara ou escara,10,210,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.9
+Feridas e pé diabético,Escara e lesão por pressão,escara ou escara,10,210,subtítulo,/feridas-que-nao-cicatrizam/,,7.9
 Feridas e pé diabético,Escara e lesão por pressão,escara por pressao,10,210,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.9
 Feridas e pé diabético,Escara e lesão por pressão,escara profunda,10,210,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.9
 Feridas e pé diabético,Escara e lesão por pressão,escara sacral grau 4,10,210,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.9
@@ -174,13 +173,13 @@ Feridas e pé diabético,Escara e lesão por pressão,escara grau 2,10,170,só n
 Feridas e pé diabético,Escara e lesão por pressão,escara grau 3,10,170,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.6
 Feridas e pé diabético,Escara e lesão por pressão,escara infectada,10,170,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.6
 Feridas e pé diabético,Escara e lesão por pressão,escara necrosada,10,170,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.6
-Feridas e pé diabético,Escara e lesão por pressão,escara no pe,10,170,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.6
+Feridas e pé diabético,Escara e lesão por pressão,escara no pe,10,170,subtítulo,/feridas-que-nao-cicatrizam/,,7.6
 Feridas e pé diabético,Escara e lesão por pressão,grau lesão por pressão,10,170,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.6
 Feridas e pé diabético,Escara e lesão por pressão,lesão por pressão estágio 1 fotos,10,170,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.6
 Feridas e pé diabético,Escara e lesão por pressão,tratamento de escaras,10,170,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.6
 Feridas e pé diabético,Escara e lesão por pressão,escara na região sacral,10,140,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.4
 Feridas e pé diabético,Escara e lesão por pressão,escara tem cura,10,140,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.4
-Feridas e pé diabético,Escara e lesão por pressão,ferida de escara,10,140,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.4
+Feridas e pé diabético,Escara e lesão por pressão,ferida de escara,10,140,subtítulo,/feridas-que-nao-cicatrizam/,,7.4
 Feridas e pé diabético,Escara e lesão por pressão,grau de escara,10,140,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),7.4
 Feridas e pé diabético,Escara e lesão por pressão,imagens de lesão por pressão,10,140,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.4
 Feridas e pé diabético,Escara e lesão por pressão,lesão por pressão grau 1,10,140,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),7.4
@@ -253,7 +252,7 @@ Feridas e pé diabético,Escara e lesão por pressão,escara no sacro,10,40,não
 Feridas e pé diabético,Escara e lesão por pressão,escaras secas,10,40,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.4
 Feridas e pé diabético,Escara e lesão por pressão,estagio 2 lesao por pressao,10,40,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.4
 Feridas e pé diabético,Escara e lesão por pressão,estagio 3 lesao por pressao,10,40,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.4
-Feridas e pé diabético,Escara e lesão por pressão,feridas e escaras,10,40,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),6.4
+Feridas e pé diabético,Escara e lesão por pressão,feridas e escaras,10,40,subtítulo,/feridas-que-nao-cicatrizam/,,6.4
 Feridas e pé diabético,Escara e lesão por pressão,ferimento escara,10,40,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.4
 Feridas e pé diabético,Escara e lesão por pressão,lesao por pressão estagio 1 tratamento,10,40,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.4
 Feridas e pé diabético,Escara e lesão por pressão,lesão por pressão em membranas mucosas,10,40,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.4
@@ -287,7 +286,7 @@ Feridas e pé diabético,Escara e lesão por pressão,escaras inflamadas,10,20,n
 Feridas e pé diabético,Escara e lesão por pressão,escaras nos pes,10,20,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.1
 Feridas e pé diabético,Escara e lesão por pressão,escaras pode dar febre,10,20,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.1
 Feridas e pé diabético,Escara e lesão por pressão,ferida de lesao por pressao,10,20,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),6.1
-Feridas e pé diabético,Escara e lesão por pressão,a escara,10,10,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),5.8
+Feridas e pé diabético,Escara e lesão por pressão,a escara,10,10,subtítulo,/feridas-que-nao-cicatrizam/,,5.8
 Feridas e pé diabético,Escara e lesão por pressão,anvisa lesão por pressão,10,10,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),5.8
 Feridas e pé diabético,Escara e lesão por pressão,cicatrização de ulcera por pressão,10,10,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre escara e lesão por pressão (entra como H2),5.8
 Feridas e pé diabético,Escara e lesão por pressão,definir lesão por pressão e classifica las,10,10,não cobre,,post novo sobre escara e lesão por pressão (entra como H2),5.8
@@ -313,7 +312,7 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida diabete,30,1300,só no
 Feridas e pé diabético,Ferida que não cicatriza,ferida no pe,20,1600,título/H1,/feridas-que-nao-cicatrizam/,,14.6
 Feridas e pé diabético,Ferida que não cicatriza,lesão tissular profunda,30,880,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,14.4
 Feridas e pé diabético,Ferida que não cicatriza,ferida cicatrizando,20,1300,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,13.9
-Feridas e pé diabético,Ferida que não cicatriza,cicatrização de feridas,20,880,só no texto,/perguntas-frequentes/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,12.8
+Feridas e pé diabético,Ferida que não cicatriza,cicatrização de feridas,20,880,subtítulo,/feridas-que-nao-cicatrizam/,,12.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida que coça e não cicatriza,20,880,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,12.8
 Feridas e pé diabético,Ferida que não cicatriza,feridas crônicas,20,880,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,12.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida nas pernas,10,880,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,10.6
@@ -322,7 +321,7 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida nas pernas o que pode 
 Feridas e pé diabético,Ferida que não cicatriza,ferida por pressão,10,720,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,10.1
 Feridas e pé diabético,Ferida que não cicatriza,feridas pequenas na perna,10,720,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,10.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida com pus na perna,10,590,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,9.6
-Feridas e pé diabético,Ferida que não cicatriza,ferida nao cicatriza,10,590,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,9.6
+Feridas e pé diabético,Ferida que não cicatriza,ferida nao cicatriza,10,590,subtítulo,/feridas-que-nao-cicatrizam/,,9.6
 Feridas e pé diabético,Ferida que não cicatriza,ferida no braço,10,590,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,9.6
 Feridas e pé diabético,Ferida que não cicatriza,granulação ferida,10,590,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,9.6
 Feridas e pé diabético,Ferida que não cicatriza,remédio para feridas que não cicatrizam,10,590,só no texto,/perguntas-frequentes/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,9.6
@@ -347,7 +346,7 @@ Feridas e pé diabético,Ferida que não cicatriza,lesao sacral,10,260,não cobr
 Feridas e pé diabético,Ferida que não cicatriza,lesão por cisalhamento,10,260,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,8.2
 Feridas e pé diabético,Ferida que não cicatriza,age ferida,10,210,só no texto,/equipe-medica/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.9
 Feridas e pé diabético,Ferida que não cicatriza,age para feridas,10,210,só no texto,/equipe-medica/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.9
-Feridas e pé diabético,Ferida que não cicatriza,cicatrizacao ferida,10,210,só no texto,/perguntas-frequentes/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.9
+Feridas e pé diabético,Ferida que não cicatriza,cicatrizacao ferida,10,210,subtítulo,/feridas-que-nao-cicatrizam/,,7.9
 Feridas e pé diabético,Ferida que não cicatriza,ferida aberta cicatrizando,10,210,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.9
 Feridas e pé diabético,Ferida que não cicatriza,ferida branca na perna,10,210,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.9
 Feridas e pé diabético,Ferida que não cicatriza,ferida com granulação,10,210,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.9
@@ -370,7 +369,7 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida na canela,10,170,não 
 Feridas e pé diabético,Ferida que não cicatriza,ferida na sacral,10,170,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.6
 Feridas e pé diabético,Ferida que não cicatriza,ferida necrosada na perna,10,170,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.6
 Feridas e pé diabético,Ferida que não cicatriza,ferida no calcanhar que nao cicatriza,10,170,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.6
-Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza,10,170,só no texto,/,ajustar título e H1 de /feridas-que-nao-cicatrizam/,7.6
+Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza,10,170,subtítulo,/feridas-que-nao-cicatrizam/,,7.6
 Feridas e pé diabético,Ferida que não cicatriza,ferida varicosa,10,170,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.6
 Feridas e pé diabético,Ferida que não cicatriza,feridas na região sacral,10,170,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.6
 Feridas e pé diabético,Ferida que não cicatriza,granulação de feridas,10,170,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.6
@@ -393,7 +392,7 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida de acamado,10,110,não
 Feridas e pé diabético,Ferida que não cicatriza,ferida demorando a cicatrizar,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida escura na perna,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida no braço que nao cicatriza,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
-Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza o que pode ser,10,110,só no texto,/,H2 com a pergunta em /feridas-que-nao-cicatrizam/,7.1
+Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza o que pode ser,10,110,subtítulo,/feridas-que-nao-cicatrizam/,,7.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida roxa na perna,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
 Feridas e pé diabético,Ferida que não cicatriza,feridas na perna que aparecem do nada,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
 Feridas e pé diabético,Ferida que não cicatriza,feridas no coxis,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
@@ -412,7 +411,7 @@ Feridas e pé diabético,Ferida que não cicatriza,cicatriz ferida,10,70,só no 
 Feridas e pé diabético,Ferida que não cicatriza,cicatrização de ferida aberta,10,70,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida brava na perna,10,70,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida de dificil cicatrização,10,70,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
-Feridas e pé diabético,Ferida que não cicatriza,ferida em cicatrização,10,70,só no texto,/perguntas-frequentes/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
+Feridas e pé diabético,Ferida que não cicatriza,ferida em cicatrização,10,70,subtítulo,/feridas-que-nao-cicatrizam/,,6.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida grande na perna,10,70,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida inflamada na perna,10,70,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida na pele que nao cicatriza,10,70,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
@@ -437,19 +436,19 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida funda na perna,10,50,n
 Feridas e pé diabético,Ferida que não cicatriza,ferida na canela que nao sara,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida na coxa o que pode ser,10,50,não cobre,,H2 com a pergunta em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida na panturrilha,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
-Feridas e pé diabético,Ferida que não cicatriza,ferida no pe nao cicatriza,10,50,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
+Feridas e pé diabético,Ferida que não cicatriza,ferida no pe nao cicatriza,10,50,subtítulo,/feridas-que-nao-cicatrizam/,,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida no pé que não sara,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida no tornozelo que não cicatriza,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida pe,10,50,título/H1,/feridas-que-nao-cicatrizam/,,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida perna idoso,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
-Feridas e pé diabético,Ferida que não cicatriza,ferida que nao fecha,10,50,subtítulo,/feridas-que-nao-cicatrizam/,,6.5
+Feridas e pé diabético,Ferida que não cicatriza,ferida que nao fecha,10,50,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza e coça,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida que não sara o que pode ser,10,50,não cobre,,H2 com a pergunta em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferida queimadura,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,feridas no braço que coçam,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,feridas no corpo que nao saram,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,feridas que coçam na perna,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
-Feridas e pé diabético,Ferida que não cicatriza,feridas que nao cicatriza o que pode ser,10,50,só no texto,/,H2 com a pergunta em /feridas-que-nao-cicatrizam/,6.5
+Feridas e pé diabético,Ferida que não cicatriza,feridas que nao cicatriza o que pode ser,10,50,subtítulo,/feridas-que-nao-cicatrizam/,,6.5
 Feridas e pé diabético,Ferida que não cicatriza,feridas que nao saram,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,feridas ulceras de pressão,10,50,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,ferimento que nao cicatriza,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
@@ -458,10 +457,10 @@ Feridas e pé diabético,Ferida que não cicatriza,lesao pressao,10,50,não cobr
 Feridas e pé diabético,Ferida que não cicatriza,lesao pressao grau 2,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,lesão em região sacral,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
 Feridas e pé diabético,Ferida que não cicatriza,lesão que não cicatriza,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
-Feridas e pé diabético,Ferida que não cicatriza,tratamento hiperbarico para feridas,10,50,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.5
+Feridas e pé diabético,Ferida que não cicatriza,tratamento hiperbarico para feridas,10,50,subtítulo,/feridas-que-nao-cicatrizam/,,6.5
 Feridas e pé diabético,Ferida que não cicatriza,cicatricure para feridas,10,40,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.4
-Feridas e pé diabético,Ferida que não cicatriza,cicatrizacao das feridas,10,40,só no texto,/perguntas-frequentes/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.4
-Feridas e pé diabético,Ferida que não cicatriza,câmara hiperbárica para tratamento de feridas,10,40,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.4
+Feridas e pé diabético,Ferida que não cicatriza,cicatrizacao das feridas,10,40,subtítulo,/feridas-que-nao-cicatrizam/,,6.4
+Feridas e pé diabético,Ferida que não cicatriza,câmara hiperbárica para tratamento de feridas,10,40,título/H1,/feridas-que-nao-cicatrizam/,,6.4
 Feridas e pé diabético,Ferida que não cicatriza,dersani para feridas abertas,10,40,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.4
 Feridas e pé diabético,Ferida que não cicatriza,ferida com pus na perna o que pode ser,10,40,não cobre,,H2 com a pergunta em /feridas-que-nao-cicatrizam/,6.4
 Feridas e pé diabético,Ferida que não cicatriza,ferida dificil de cicatrizar,10,40,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.4
@@ -497,16 +496,16 @@ Feridas e pé diabético,Ferida que não cicatriza,fechar ferida por segunda int
 Feridas e pé diabético,Ferida que não cicatriza,ferida avermelhada na perna,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida cronica na perna,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida de perna,10,30,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
-Feridas e pé diabético,Ferida que não cicatriza,ferida e cicatrização,10,30,só no texto,/perguntas-frequentes/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
+Feridas e pé diabético,Ferida que não cicatriza,ferida e cicatrização,10,30,subtítulo,/feridas-que-nao-cicatrizam/,,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida na pele que coça e não cicatriza,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
-Feridas e pé diabético,Ferida que não cicatriza,ferida nao cicatriza o que fazer,10,30,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
+Feridas e pé diabético,Ferida que não cicatriza,ferida nao cicatriza o que fazer,10,30,subtítulo,/feridas-que-nao-cicatrizam/,,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida no dedo que não sara,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida no joelho não cicatriza,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida no meio das pernas,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida no tornozelo que não sara,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
-Feridas e pé diabético,Ferida que não cicatriza,ferida que nao cicatriza o que fazer,10,30,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
+Feridas e pé diabético,Ferida que não cicatriza,ferida que nao cicatriza o que fazer,10,30,subtítulo,/feridas-que-nao-cicatrizam/,,6.2
 Feridas e pé diabético,Ferida que não cicatriza,ferida que nunca cicatriza,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
-Feridas e pé diabético,Ferida que não cicatriza,hiperbarica tratamento de feridas,10,30,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
+Feridas e pé diabético,Ferida que não cicatriza,hiperbarica tratamento de feridas,10,30,título/H1,/feridas-que-nao-cicatrizam/,,6.2
 Feridas e pé diabético,Ferida que não cicatriza,oxigenoterapia hiperbárica para tratamento de feridas,10,30,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Ferida que não cicatriza,age em feridas,10,20,só no texto,/equipe-medica/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,age na ferida,10,20,só no texto,/equipe-medica/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
@@ -531,17 +530,15 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida na canela como tratar,
 Feridas e pé diabético,Ferida que não cicatriza,ferida na pele que coçam e não cicatriza,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida na pele que não sara,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida na veia da perna,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
-Feridas e pé diabético,Ferida que não cicatriza,ferida nao fecha,10,20,subtítulo,/feridas-que-nao-cicatrizam/,,6.1
+Feridas e pé diabético,Ferida que não cicatriza,ferida nao fecha,10,20,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida nas costas que nao cicatriza,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida no ombro que nao sara,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida paciente acamado,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida perna nao cicatriza,10,20,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,ferida que nunca sara,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
-Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza e sai pus,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
-Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza nome,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Ferida que não cicatriza,bom para cicatrização de feridas,10,10,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
 Feridas e pé diabético,Ferida que não cicatriza,bom para ferida,10,10,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
-Feridas e pé diabético,Ferida que não cicatriza,camara hiperbarica tratamento feridas,10,10,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
+Feridas e pé diabético,Ferida que não cicatriza,camara hiperbarica tratamento feridas,10,10,título/H1,/feridas-que-nao-cicatrizam/,,5.8
 Feridas e pé diabético,Ferida que não cicatriza,cicatricure ferida aberta,10,10,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
 Feridas e pé diabético,Ferida que não cicatriza,cicatriz que nao cicatriza,10,10,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
 Feridas e pé diabético,Ferida que não cicatriza,cicatrização de feridas 1 2 e 3 intenção,10,10,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
@@ -562,18 +559,18 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida exposta como tratar,10
 Feridas e pé diabético,Ferida que não cicatriza,ferida na canela que não cicatrizam,10,10,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida no labio como curar rapido,10,10,não cobre,,H2 com a pergunta em /feridas-que-nao-cicatrizam/,5.8
 Feridas e pé diabético,Ferida que não cicatriza,ferida não quer cicatrizar,10,10,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
-Feridas e pé diabético,Ferida que não cicatriza,ferida que nao se cicatriza,10,10,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
+Feridas e pé diabético,Ferida que não cicatriza,ferida que nao se cicatriza,10,10,subtítulo,/feridas-que-nao-cicatrizam/,,5.8
 Feridas e pé diabético,Ferida que não cicatriza,terapia hiperbárica em feridas,10,10,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,5.8
 Feridas e pé diabético,Ferida que não cicatriza,oxilife medicina hiperbárica e tratamento de feridas,0,260,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,2.9
-Feridas e pé diabético,Ferida que não cicatriza,oxigenoterapia hiperbárica feridas,0,10,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,0.6
+Feridas e pé diabético,Ferida que não cicatriza,oxigenoterapia hiperbárica feridas,0,10,subtítulo,/feridas-que-nao-cicatrizam/,,0.6
 Feridas e pé diabético,Ferida que não cicatriza,oxigenoterapia hiperbárica no tratamento de feridas,0,10,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,0.6
 Feridas e pé diabético,Ferida que não cicatriza,oxigenoterapia hiperbárica tratamento feridas,0,10,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,0.6
-Feridas e pé diabético,Ferida que não cicatriza,tratamento hiperbárico feridas,0,10,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,0.6
+Feridas e pé diabético,Ferida que não cicatriza,tratamento hiperbárico feridas,0,10,subtítulo,/feridas-que-nao-cicatrizam/,,0.6
 Feridas e pé diabético,Pé diabético,pé diabético,70,2900,título/H1,/feridas-que-nao-cicatrizam/,,23.6
 Feridas e pé diabético,Pé diabético,pe de diabetico,50,1900,título/H1,/feridas-que-nao-cicatrizam/,,19.6
 Feridas e pé diabético,Pé diabético,ferida em diabetico,30,1300,título/H1,/feridas-que-nao-cicatrizam/,,15.6
 Feridas e pé diabético,Pé diabético,diabetes pe rachado,20,880,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,12.8
-Feridas e pé diabético,Pé diabético,pé diabético tratamento,20,590,só no texto,/,ajustar título e H1 de /feridas-que-nao-cicatrizam/,11.8
+Feridas e pé diabético,Pé diabético,pé diabético tratamento,20,590,título/H1,/feridas-que-nao-cicatrizam/,,11.8
 Feridas e pé diabético,Pé diabético,ferida de diabetes na perna,10,720,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,10.1
 Feridas e pé diabético,Pé diabético,úlcera diabética,10,590,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,9.6
 Feridas e pé diabético,Pé diabético,diabetes pé inchado,10,480,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,9.2
@@ -588,12 +585,11 @@ Feridas e pé diabético,Pé diabético,ferida no pe de diabetes,10,170,só no t
 Feridas e pé diabético,Pé diabético,cuidado com pé diabetico,10,140,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.4
 Feridas e pé diabético,Pé diabético,diabetes dor nos pés,10,140,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.4
 Feridas e pé diabético,Pé diabético,ferida de pé diabético,10,140,título/H1,/feridas-que-nao-cicatrizam/,,7.4
-Feridas e pé diabético,Pé diabético,ferida pé diabético tratamento,10,140,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.4
+Feridas e pé diabético,Pé diabético,ferida pé diabético tratamento,10,140,título/H1,/feridas-que-nao-cicatrizam/,,7.4
 Feridas e pé diabético,Pé diabético,dedo do pe diabetico,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
 Feridas e pé diabético,Pé diabético,ferida diabetes tratamento,10,110,só no texto,/hiperbarica-asa-sul/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
 Feridas e pé diabético,Pé diabético,ferida em pé diabetico,10,110,título/H1,/feridas-que-nao-cicatrizam/,,7.1
 Feridas e pé diabético,Pé diabético,ferida perna diabetes,10,110,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
-Feridas e pé diabético,Pé diabético,machucados diabetes,10,110,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.1
 Feridas e pé diabético,Pé diabético,ferida diabetes perna,10,90,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.0
 Feridas e pé diabético,Pé diabético,ferida no pé diabetes,10,90,só no texto,/hiperbarica-asa-sul/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,7.0
 Feridas e pé diabético,Pé diabético,calo em pé diabético,10,70,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.8
@@ -618,7 +614,7 @@ Feridas e pé diabético,Pé diabético,dedos em garra diabetes,10,30,não cobre
 Feridas e pé diabético,Pé diabético,diabetes dedos dos pés,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Pé diabético,diabetes ferida na perna,10,30,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Pé diabético,diabetes pes,10,30,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
-Feridas e pé diabético,Pé diabético,ferida em pe diabetico tratamento,10,30,só no texto,/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
+Feridas e pé diabético,Pé diabético,ferida em pe diabetico tratamento,10,30,título/H1,/feridas-que-nao-cicatrizam/,,6.2
 Feridas e pé diabético,Pé diabético,ferida por diabetes,10,30,só no texto,/hiperbarica-asa-sul/,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.2
 Feridas e pé diabético,Pé diabético,calçados femininos para pés diabéticos,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
 Feridas e pé diabético,Pé diabético,cuidado com os pes diabetes,10,20,não cobre,,H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/,6.1
@@ -691,7 +687,7 @@ Feridas e pé diabético,Úlcera venosa e ferida na perna,ferida na perna de var
 Feridas e pé diabético,Úlcera venosa e ferida na perna,ferida na perna minando água,10,10,não cobre,,post novo sobre úlcera venosa e ferida na perna (entra como H2),5.8
 Feridas e pé diabético,Úlcera venosa e ferida na perna,ferida na perna nao cicatriza,10,10,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre úlcera venosa e ferida na perna (entra como H2),5.8
 Feridas e pé diabético,Úlcera venosa e ferida na perna,ferida na perna que nunca sara,10,10,não cobre,,post novo sobre úlcera venosa e ferida na perna (entra como H2),5.8
-Feridas e pé diabético,Úlcera venosa e ferida na perna,ferida na perna que não fecha,10,10,só no texto,/feridas-que-nao-cicatrizam/,post novo sobre úlcera venosa e ferida na perna (entra como H2),5.8
+Feridas e pé diabético,Úlcera venosa e ferida na perna,ferida na perna que não fecha,10,10,não cobre,,post novo sobre úlcera venosa e ferida na perna (entra como H2),5.8
 Infecções graves e osteomielite,Gangrena e fascite necrosante,síndrome de fournier,880,49500,não cobre,,post novo sobre gangrena e fascite necrosante,89.4
 Infecções graves e osteomielite,Gangrena e fascite necrosante,gangrena,480,22200,não cobre,,post novo sobre gangrena e fascite necrosante,63.2
 Infecções graves e osteomielite,Gangrena e fascite necrosante,fascite necrosante,110,4400,não cobre,,post novo sobre gangrena e fascite necrosante (entra como H2),29.4
@@ -740,6 +736,7 @@ Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operat�
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",câmara hiperbárica infecção,10,10,só no texto,/,"post novo sobre infecção de pele, músculo e ferida operatória (entra como H2)",5.8
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",ferida na perna com infecção,10,10,só no texto,/feridas-que-nao-cicatrizam/,"post novo sobre infecção de pele, músculo e ferida operatória (entra como H2)",5.8
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",infecção em ferida operatória,10,10,não cobre,,"post novo sobre infecção de pele, músculo e ferida operatória (entra como H2)",5.8
+Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",tratamento infecção de ferida operatória,10,10,não cobre,,"post novo sobre infecção de pele, músculo e ferida operatória (entra como H2)",5.8
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",infecção da ferida operatória,0,10,não cobre,,"post novo sobre infecção de pele, músculo e ferida operatória (entra como H2)",0.6
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",infecção de ferida cirurgica,0,10,não cobre,,"post novo sobre infecção de pele, músculo e ferida operatória (entra como H2)",0.6
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",infecção de ferida cirúrgica por microrganismos resistentes,0,10,não cobre,,"post novo sobre infecção de pele, músculo e ferida operatória (entra como H2)",0.6
@@ -913,10 +910,12 @@ Lesões por radioterapia,Cistite e proctite actínica,cistite actínica sintomas
 Lesões por radioterapia,Cistite e proctite actínica,cistite actínica tardia,10,10,não cobre,,post novo sobre cistite e proctite actínica (entra como H2),5.8
 Lesões por radioterapia,Cistite e proctite actínica,cistite actinica hemorragica tratamento,0,10,não cobre,,post novo sobre cistite e proctite actínica (entra como H2),0.6
 Lesões por radioterapia,Cistite e proctite actínica,cistite actinica por radioterapia,0,10,não cobre,,post novo sobre cistite e proctite actínica (entra como H2),0.6
+Lesões por radioterapia,Cistite e proctite actínica,proctite actinica tratamento,0,10,não cobre,,post novo sobre cistite e proctite actínica (entra como H2),0.6
 Lesões por radioterapia,Cistite e proctite actínica,tratamento caseiro para retite actínica,0,10,não cobre,,post novo sobre cistite e proctite actínica (entra como H2),0.6
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos colaterais da radioterapia,30,1300,não cobre,,post novo sobre efeito tardio da radioterapia,15.6
 Lesões por radioterapia,Efeito tardio da radioterapia,radioterapia efeitos colaterais tardios,10,170,não cobre,,post novo sobre efeito tardio da radioterapia (entra como H2),7.6
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia pélvica,10,90,não cobre,,post novo sobre efeito tardio da radioterapia (entra como H2),7.0
+Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia na pelve,10,50,não cobre,,post novo sobre efeito tardio da radioterapia (entra como H2),6.5
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia,10,30,não cobre,,post novo sobre efeito tardio da radioterapia (entra como H2),6.2
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia de cabeça e pescoço,10,10,não cobre,,post novo sobre efeito tardio da radioterapia (entra como H2),5.8
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia na próstata,10,10,não cobre,,post novo sobre efeito tardio da radioterapia (entra como H2),5.8
@@ -957,15 +956,15 @@ Mergulho,Doença descompressiva e embolia,embolia gasosa em viagens de avião os
 Mergulho,Mergulho (geral),camara hiperbarica mergulho,10,90,só no texto,/,post novo sobre mergulho (geral),7.0
 Mergulho,Mergulho (geral),medicina do mergulho,10,20,só no texto,/,post novo sobre mergulho (geral),6.1
 Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,camara hiperbárica como funciona,10,320,só no texto,/,post novo sobre como funciona e tipos de câmara,8.5
-Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,camara hiperbarica multiplace,10,50,só no texto,/,post novo sobre como funciona e tipos de câmara (entra como H2),6.5
+Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,camara hiperbarica multiplace,10,50,subtítulo,/hiperbarica-asa-sul/,,6.5
 Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,como funciona câmara hiperbarica,10,50,só no texto,/,post novo sobre como funciona e tipos de câmara (entra como H2),6.5
 Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,ferimento por pressao,10,40,não cobre,,post novo sobre como funciona e tipos de câmara (entra como H2),6.4
 Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,tratamento hiperbárica como funciona,10,40,só no texto,/,post novo sobre como funciona e tipos de câmara (entra como H2),6.4
-Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,camara hiperbarica monoplace,10,20,só no texto,/,post novo sobre como funciona e tipos de câmara (entra como H2),6.1
+Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,camara hiperbarica monoplace,10,20,subtítulo,/hiperbarica-asa-sul/,,6.1
 Oxigenoterapia hiperbárica: o tratamento,Como funciona e tipos de câmara,como funciona a câmara hiperbárica,10,20,só no texto,/,post novo sobre como funciona e tipos de câmara,6.1
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,oxigenoterapia hiperbárica sus,10,50,não cobre,,"página nova com ""oxigenoterapia hiperbárica sus"" no título (o conteúdo do tema, /convenios/, fala de outro recorte)",6.5
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,câmara hiperbárica convênio,10,30,só no texto,/,ajustar título e H1 de /convenios/,6.2
-Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,câmara hiperbárica plano de saúde,10,20,só no texto,/convenios/,H2 ou parágrafo com o termo em /convenios/,6.1
+Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,câmara hiperbárica plano de saúde,10,20,subtítulo,/convenios/,,6.1
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,hiperbarica sus,10,20,não cobre,,H2 ou parágrafo com o termo em /convenios/,6.1
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,tratamento câmara hiperbárica pelo sus,10,10,não cobre,,H2 ou parágrafo com o termo em /convenios/,5.8
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,camara hiperbarica sus,0,10,não cobre,,"página nova com ""camara hiperbarica sus"" no título (o conteúdo do tema, /convenios/, fala de outro recorte)",0.6
@@ -973,11 +972,11 @@ Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,oxigenoter
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,unimed cobre camara hiperbarica,0,10,só no texto,/convenios/,H2 ou parágrafo com o termo em /convenios/,0.6
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),câmara hiperbárica,880,27100,título/H1,/,,79.0
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),hiperbarica,720,18100,título/H1,/,,68.8
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxigenoterapia,390,12100,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,52.6
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxigenoterapia,390,12100,subtítulo,/,,52.6
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),câmaras hiperbáricas,320,8100,título/H1,/,,45.9
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxigenoterapia hiperbárica,140,2900,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,29.4
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxigenoterapia hiperbárica,140,2900,subtítulo,/,,29.4
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),medicina hiperbárica,50,1300,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,18.2
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),terapia hiperbárica,30,880,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,14.4
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),terapia hiperbárica,30,880,subtítulo,/,,14.4
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),hiperbarista,20,590,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,11.8
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),centro hiperbárico,30,90,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,10.8
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),maquina hiperbárica,10,480,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,9.2
@@ -985,11 +984,11 @@ Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia 
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),hiperbárica hospitalar,10,320,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,8.5
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara de oxigenio,10,210,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.9
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camaras hiperbarica,10,210,título/H1,/,,7.9
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxigenio hiperbárico,10,210,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.9
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxigenio hiperbárico,10,210,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.9
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),centro de medicina hiperbárica,10,140,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.4
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxigenacao hiperbarica,10,140,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.4
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxy camaras hiperbarica,10,140,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.4
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara de oxigenio hiperbarico,10,110,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.1
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara de oxigenio hiperbarico,10,110,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,7.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),instituto de medicina hiperbarica,10,70,só no texto,/convenios/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.8
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),o2 hiperbarica,10,70,título/H1,/,,6.8
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),tratar medicina hiperbárica,10,70,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.8
@@ -1000,18 +999,18 @@ Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia 
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara hiperbarica de oxigenio,10,30,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.2
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),curso medicina hiperbárica,10,30,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.2
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),câmara hiperbárica cristiano ronaldo,10,30,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.2
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),câmara hiperbárica individual,10,30,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.2
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),câmara hiperbárica individual,10,30,subtítulo,/hiperbarica-taguatinga/,,6.2
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),neymar camara hiperbarica,10,30,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.2
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara de oxigenação hiperbarica,10,20,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara de oxigenoterapia hiperbárica,10,20,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),curso de medicina hiperbárica,10,20,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),exame camara hiperbarica,10,20,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),hiperbarica oxigenoterapia,10,20,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),hiperbarica oxigenoterapia,10,20,subtítulo,/,,6.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),oxivida medicina hiperbarica,10,20,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),terapia de oxigenação hiperbárica,10,20,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),terapia de oxigênio hiperbárico,10,20,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),terapia oxigenio hiperbarico,10,20,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,6.1
-Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),a oxigenoterapia hiperbárica,10,10,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,5.8
+Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),a oxigenoterapia hiperbárica,10,10,subtítulo,/,,5.8
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),cama de oxigeno hiperbarico,10,10,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,5.8
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara hiperbarica marinha,10,10,não cobre,,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,5.8
 Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia (geral),camara hiperbarica oxigenio,10,10,só no texto,/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,5.8
@@ -1055,55 +1054,58 @@ Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia 
 Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,sessao hiperbarica,20,590,só no texto,/,post novo sobre número e duração das sessões,11.8
 Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,sessão de hiperbárica,10,390,só no texto,/,post novo sobre número e duração das sessões (entra como H2),8.8
 Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,sessao de camara hiperbarica,10,90,só no texto,/,post novo sobre número e duração das sessões,7.0
-Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,sessão hiperbárica para que serve,10,90,só no texto,/perguntas-frequentes/,post novo sobre número e duração das sessões (entra como H2),7.0
+Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,sessão hiperbárica para que serve,10,90,só no texto,/,post novo sobre número e duração das sessões (entra como H2),7.0
 Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,o que é sessão hiperbárica,10,70,só no texto,/,post novo sobre número e duração das sessões (entra como H2),6.8
 Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,sessão de oxigenoterapia hiperbárica,10,70,só no texto,/,post novo sobre número e duração das sessões (entra como H2),6.8
 Oxigenoterapia hiperbárica: o tratamento,Número e duração das sessões,sessão câmara hiperbárica,10,50,só no texto,/,post novo sobre número e duração das sessões (entra como H2),6.5
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,câmara hiperbarica para que serve,90,2900,só no texto,/perguntas-frequentes/,"página nova com ""câmara hiperbarica para que serve"" no título (o conteúdo do tema, /indicacao/, fala de outro recorte)",25.5
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,câmara hiperbarica para que serve,90,2900,subtítulo,/,,25.5
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,hiperbárica o que é,70,1900,título/H1,/,,21.8
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é hiperbárica,50,1900,título/H1,/,,19.6
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,para que serve a câmara hiperbárica,20,720,só no texto,/perguntas-frequentes/,H2 com a pergunta em /indicacao/,12.3
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,para que serve a câmara hiperbárica,20,720,subtítulo,/,,12.3
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é camara hiperbárica,10,720,título/H1,/,,10.1
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento hiperbarico,10,590,não cobre,,H2 ou parágrafo com o termo em /indicacao/,9.6
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento hiperbarico,10,590,subtítulo,/feridas-que-nao-cicatrizam/,,9.6
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é medicina hiperbárica,10,260,só no texto,/,H2 com a pergunta em /indicacao/,8.2
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,bota de unna indicações,10,170,não cobre,,H2 ou parágrafo com o termo em /indicacao/,7.6
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara hiperbarica o que é,10,170,título/H1,/,,7.6
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara hiperbarica tratamento,10,170,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,7.6
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara hiperbarica tratamento,10,170,título/H1,/feridas-que-nao-cicatrizam/,,7.6
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,câmara hiperbárica benefícios,10,170,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /indicacao/,7.6
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,medicina hiperbarica o que é,10,170,só no texto,/,H2 com a pergunta em /indicacao/,7.6
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é oxigenoterapia hiperbarica,10,140,subtítulo,/,,7.4
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara bariatrica para que serve,10,110,não cobre,,H2 com a pergunta em /indicacao/,7.1
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigenoterapia hiperbárica para que serve,10,110,só no texto,/perguntas-frequentes/,H2 com a pergunta em /indicacao/,7.1
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com camara hiperbarica,10,90,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,7.0
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,medicina hiperbárica para que serve,10,70,só no texto,/perguntas-frequentes/,H2 com a pergunta em /indicacao/,6.8
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigenoterapia hiperbárica para que serve,10,110,só no texto,/,H2 com a pergunta em /indicacao/,7.1
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com camara hiperbarica,10,90,título/H1,/feridas-que-nao-cicatrizam/,,7.0
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,medicina hiperbárica para que serve,10,70,só no texto,/,H2 com a pergunta em /indicacao/,6.8
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é câmara hiperbárica e qual a sua função,10,70,não cobre,,H2 com a pergunta em /indicacao/,6.8
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento camara hiperbarica,10,40,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,6.4
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com hiperbarica,10,40,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,6.4
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é terapia hiperbarica,10,70,não cobre,,H2 com a pergunta em /indicacao/,6.8
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é tratamento hiperbárica,10,70,título/H1,/feridas-que-nao-cicatrizam/,,6.8
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento camara hiperbarica,10,40,título/H1,/feridas-que-nao-cicatrizam/,,6.4
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com hiperbarica,10,40,título/H1,/feridas-que-nao-cicatrizam/,,6.4
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento hiperbarico para que serve,10,40,não cobre,,H2 com a pergunta em /indicacao/,6.4
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigenoterapia hiperbárica o que é,10,30,só no texto,/,H2 com a pergunta em /indicacao/,6.2
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento de hiperbárica,10,30,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,6.2
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,câmara hiperbarica de oxigenio para que serve,10,20,só no texto,/perguntas-frequentes/,H2 com a pergunta em /indicacao/,6.1
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigenoterapia hiperbárica o que é,10,30,subtítulo,/,,6.2
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento de hiperbárica,10,30,título/H1,/feridas-que-nao-cicatrizam/,,6.2
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,câmara hiperbarica de oxigenio para que serve,10,20,só no texto,/,H2 com a pergunta em /indicacao/,6.1
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,câmara hiperbárica indicações,10,20,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,6.1
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é oxigenação hiperbárica,10,20,não cobre,,H2 com a pergunta em /indicacao/,6.1
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigênio hiperbárico tratamento,10,20,não cobre,,H2 ou parágrafo com o termo em /indicacao/,6.1
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigênio hiperbárico tratamento,10,20,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /indicacao/,6.1
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,terapia hiperbárica o que é,10,20,não cobre,,H2 com a pergunta em /indicacao/,6.1
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com oxigênio hiperbárico,10,20,não cobre,,H2 ou parágrafo com o termo em /indicacao/,6.1
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento de câmara hiperbarica,10,20,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,6.1
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento de oxigenoterapia hiperbárica,10,20,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,6.1
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com oxigênio hiperbárico,10,20,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /indicacao/,6.1
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento de câmara hiperbarica,10,20,título/H1,/feridas-que-nao-cicatrizam/,,6.1
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento de oxigenoterapia hiperbárica,10,20,subtítulo,/hiperbarica-asa-sul/,,6.1
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,bota de unna tratamento,10,10,não cobre,,H2 ou parágrafo com o termo em /indicacao/,5.8
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara hiperbarica indicação,10,10,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,5.8
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara hiperbarica serve para que,10,10,só no texto,/perguntas-frequentes/,H2 ou parágrafo com o termo em /indicacao/,5.8
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,hiperbarica tratamento,10,10,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,5.8
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara hiperbarica serve para que,10,10,subtítulo,/,,5.8
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,hiperbarica tratamento,10,10,título/H1,/feridas-que-nao-cicatrizam/,,5.8
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,maquina hiperbarica para que serve,10,10,não cobre,,H2 com a pergunta em /indicacao/,5.8
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigenoterapia hiperbárica indicações,10,10,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,5.8
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,terapia hiperbarica para que serve,10,10,não cobre,,H2 com a pergunta em /indicacao/,5.8
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com oxigenoterapia hiperbárica,10,10,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,5.8
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento na camara hiperbarica,10,10,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,5.8
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com oxigenoterapia hiperbárica,10,10,subtítulo,/hiperbarica-asa-sul/,,5.8
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento na camara hiperbarica,10,10,título/H1,/feridas-que-nao-cicatrizam/,,5.8
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento oxigenação hiperbárica,10,10,não cobre,,H2 ou parágrafo com o termo em /indicacao/,5.8
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camaras hiperbarica para que serve,0,10,só no texto,/perguntas-frequentes/,H2 com a pergunta em /indicacao/,0.6
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camaras hiperbarica para que serve,0,10,subtítulo,/,,0.6
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,indicações da oxigenoterapia hiperbárica,0,10,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,0.6
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento em camara de oxigenio,0,10,só no texto,/,H2 ou parágrafo com o termo em /indicacao/,0.6
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento hiperbarico o que é,0,10,não cobre,,H2 com a pergunta em /indicacao/,0.6
-Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento oxigenio hiperbarico,0,10,não cobre,,H2 ou parágrafo com o termo em /indicacao/,0.6
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento hiperbarico o que é,0,10,subtítulo,/feridas-que-nao-cicatrizam/,,0.6
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento oxigenio hiperbarico,0,10,só no texto,/feridas-que-nao-cicatrizam/,H2 ou parágrafo com o termo em /indicacao/,0.6
 Oxigenoterapia hiperbárica: o tratamento,Onde fazer em Brasília (Asa Sul e Taguatinga),câmara hiperbárica DF,40,40,título/H1,/,,11.7
 Oxigenoterapia hiperbárica: o tratamento,Onde fazer em Brasília (Asa Sul e Taguatinga),clínica hiperbárica,10,320,só no texto,/,ajustar título e H1 de /hiperbarica-asa-sul/,8.5
 Oxigenoterapia hiperbárica: o tratamento,Onde fazer em Brasília (Asa Sul e Taguatinga),câmara hiperbárica perto de mim,10,320,só no texto,/equipe-medica/,H2 ou parágrafo com o termo em /hiperbarica-asa-sul/,8.5
@@ -1161,7 +1163,7 @@ Pós-operatório de cirurgia plástica,Necrose e sofrimento de retalho,lesão po
 Pós-operatório de cirurgia plástica,Necrose e sofrimento de retalho,necrose pós abdominoplastia,10,20,não cobre,,post novo sobre necrose e sofrimento de retalho (entra como H2),6.1
 Pós-operatório de cirurgia plástica,Necrose e sofrimento de retalho,necrose mamoplastia,10,10,não cobre,,post novo sobre necrose e sofrimento de retalho,5.8
 Pós-operatório de cirurgia plástica,Necrose e sofrimento de retalho,câmara hiperbárica necrose,0,10,não cobre,,post novo sobre necrose e sofrimento de retalho (entra como H2),0.6
-Pós-operatório de cirurgia plástica,Pós-operatório e cirurgia plástica (geral),câmara hiperbárica após cirurgia plástica,10,50,não cobre,,ajustar título e H1 de /pos-operatorio-cirurgia-plastica/,6.5
+Pós-operatório de cirurgia plástica,Pós-operatório e cirurgia plástica (geral),câmara hiperbárica após cirurgia plástica,10,50,subtítulo,/pos-operatorio-cirurgia-plastica/,,6.5
 Pós-operatório de cirurgia plástica,Pós-operatório e cirurgia plástica (geral),cicatrização ferida cirurgica,10,30,não cobre,,H2 ou parágrafo com o termo em /pos-operatorio-cirurgia-plastica/,6.2
 Pós-operatório de cirurgia plástica,Pós-operatório e cirurgia plástica (geral),cicatrização de feridas cirurgicas,10,20,não cobre,,H2 ou parágrafo com o termo em /pos-operatorio-cirurgia-plastica/,6.1
 Pós-operatório de cirurgia plástica,Pós-operatório e cirurgia plástica (geral),cicatrização de ferida cirurgica,10,10,não cobre,,H2 ou parágrafo com o termo em /pos-operatorio-cirurgia-plastica/,5.8

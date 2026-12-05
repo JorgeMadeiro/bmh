@@ -1,80 +1,80 @@
 palavra,volume,concorrencia,indice,lance_baixo,lance_alto,tendencia,meses
-osteorradionecrose,20,baixa,0,,,-9%,50|20|10|10|10|20|10|30|10|10|20|20
-osteonecrose,170,baixa,1,,,-4%,140|170|140|170|210|170|170|140|110|170|140|140
-cistite actínica,10,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
-proctite actínica,10,baixa,0,,,-14%,20|10|10|10|20|10|10|10|10|10|10|10
-cistite hemorrágica,20,baixa,5,,,+17%,20|20|10|10|30|30|20|10|20|30|20|20
-radiodermite,50,baixa,0,,,-19%,40|30|30|50|90|90|70|50|20|40|50|30
-efeitos colaterais da radioterapia,30,baixa,2,,,-15%,30|30|30|30|40|30|20|30|20|20|20|30
+osteorradionecrose,20,,,,,,
+osteonecrose,170,,,,,,
+cistite actínica,10,,,,,,
+proctite actínica,10,,,,,,
+cistite hemorrágica,20,,,,,,
+radiodermite,50,,,,,,
+efeitos colaterais da radioterapia,30,,,,,,
 câmara hiperbárica radioterapia,,,,,,,
-osteomielite,1300,baixa,18,0.392096,89.562544,-5%,1600|1000|880|1000|1300|1600|1600|1300|1300|1300|1300|1000
-osteomielite crônica,70,baixa,21,0.143956,109.348949,-2%,70|50|70|90|50|110|70|70|70|70|90|50
-osteomielite tratamento,20,baixa,27,,,-27%,30|20|10|10|30|20|20|20|20|20|10|10
-gangrena,480,baixa,0,,,-5%,480|480|390|390|590|480|480|390|390|480|390|390
-fascite necrosante,110,baixa,1,,,-69%,90|70|110|210|170|210|110|140|70|30|50|20
-síndrome de fournier,880,baixa,2,0.051697,0.323711,+57%,1000|880|880|590|590|1000|880|590|590|1900|1900|720
-infecção na cirurgia,10,,,,,-33%,10|10|10|10|0|10|0|0|0|0|10|0
-infecção de ferida operatória,10,baixa,0,,,+9%,10|10|10|10|10|0|10|10|10|10|10|10
-doença descompressiva,40,baixa,0,,,-58%,10|30|20|20|20|30|260|20|20|10|10|30
-embolia gasosa,40,baixa,0,,,-2%,50|40|40|50|50|30|40|40|30|40|40|40
-barotrauma,320,baixa,0,,,+89%,210|210|210|140|210|210|260|210|260|210|1300|210
+osteomielite,1300,,,,,,
+osteomielite crônica,70,,,,,,
+osteomielite tratamento,20,,,,,,
+gangrena,480,,,,,,
+fascite necrosante,110,,,,,,
+síndrome de fournier,880,,,,,,
+infecção na cirurgia,10,,,,,,
+infecção de ferida operatória,10,,,,,,
+doença descompressiva,40,,,,,,
+embolia gasosa,40,,,,,,
+barotrauma,320,,,,,,
 atestado médico para mergulho,,,,,,,
-medicina do mergulho,10,baixa,0,,,+9%,10|10|10|10|10|0|10|10|10|10|10|10
-câmara hiperbárica mergulho,10,baixa,0,,,+9%,0|10|10|10|10|10|10|10|10|10|10|10
-necrose abdominoplastia,10,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
-necrose mamoplastia,10,,,,,-100%,0|0|0|10|10|0|0|0|0|0|0|0
+medicina do mergulho,10,,,,,,
+câmara hiperbárica mergulho,10,,,,,,
+necrose abdominoplastia,10,,,,,,
+necrose mamoplastia,10,,,,,,
 sofrimento de retalho,,,,,,,
 câmara hiperbárica abdominoplastia,,,,,,,
 câmara hiperbárica lipoaspiração,,,,,,,
 câmara hiperbárica pós lipo,,,,,,,
 câmara hiperbárica mamoplastia,,,,,,,
 câmara hiperbárica lifting,,,,,,,
-câmara hiperbárica pós operatório,10,,,,,-100%,0|0|0|0|0|0|0|10|0|0|0|0
-câmara hiperbárica cirurgia plástica,10,média,50,,,+33%,10|10|10|0|0|0|10|0|0|0|10|10
+câmara hiperbárica pós operatório,10,,,,,,
+câmara hiperbárica cirurgia plástica,10,,,,,,
 oxigenoterapia hiperbárica pós operatório,,,,,,,
-pé diabético,320,baixa,4,0.279252,3.600979,-2%,390|390|260|320|320|390|320|320|260|390|320|260
-pé diabético tratamento,20,média,62,,,+0%,20|10|20|20|10|20|10|20|20|20|20|10
+pé diabético,320,,,,,,
+pé diabético tratamento,20,,,,,,
 câmara hiperbárica pé diabético,,,,,,,
-úlcera diabética,10,baixa,0,,,-8%,10|10|10|10|10|20|10|10|10|10|10|10
-úlcera venosa,260,baixa,5,1.117152,3.441877,+2%,320|210|260|260|260|320|320|260|260|320|260|260
-ferida na perna,30,baixa,11,,,-6%,20|30|30|20|40|30|40|20|30|30|30|20
-escara,390,baixa,2,,,-4%,320|320|390|320|320|480|390|390|320|390|320|320
-lesão por pressão,210,baixa,1,,,+6%,170|140|170|140|260|210|260|210|140|260|210|140
-ferida que não cicatriza,20,baixa,14,,,-29%,20|30|20|40|40|20|10|20|30|20|10|20
-câmara hiperbárica para feridas,10,baixa,29,,,+100%,10|0|0|0|0|0|0|0|0|0|0|10
-cicatrização de feridas,20,alta,97,,,-17%,10|30|10|30|40|20|30|10|10|20|20|10
-curativo,480,alta,95,0.891059,3.521834,+10%,480|480|390|390|590|590|480|480|480|590|590|480
-câmara hiperbárica convênio,10,,,,,-20%,10|10|0|0|10|0|0|10|0|10|0|0
-câmara hiperbárica plano de saúde,10,,,,,-11%,10|10|0|10|10|10|10|10|0|10|10|0
-câmara hiperbárica sus,10,baixa,19,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
-câmara hiperbárica preço,20,baixa,25,0.905142,8.833688,+27%,10|10|20|10|20|10|20|20|30|20|30|20
-câmara hiperbárica valor,70,média,48,1.531935,8.582208,-26%,90|70|70|70|90|70|90|70|90|70|50|40
+úlcera diabética,10,,,,,,
+úlcera venosa,260,,,,,,
+ferida na perna,30,,,,,,
+escara,390,,,,,,
+lesão por pressão,210,,,,,,
+ferida que não cicatriza,20,,,,,,
+câmara hiperbárica para feridas,10,,,,,,
+cicatrização de feridas,20,,,,,,
+curativo,480,,,,,,
+câmara hiperbárica convênio,10,,,,,,
+câmara hiperbárica plano de saúde,10,,,,,,
+câmara hiperbárica sus,10,,,,,,
+câmara hiperbárica preço,20,,,,,,
+câmara hiperbárica valor,70,,,,,,
 quanto custa uma sessão de câmara hiperbárica,,,,,,,
 quantas sessões de câmara hiperbárica,,,,,,,
-sessão de câmara hiperbárica,10,média,36,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
+sessão de câmara hiperbárica,10,,,,,,
 câmara hiperbárica contraindicações,,,,,,,
-câmara hiperbárica efeitos colaterais,10,baixa,10,,,+33%,10|10|0|0|10|10|10|10|0|10|10|10
-câmara hiperbárica riscos,10,,,,,-100%,0|0|10|0|0|10|0|0|0|0|0|0
-como funciona a câmara hiperbárica,10,baixa,21,,,-8%,10|10|10|10|10|10|20|10|10|10|10|10
+câmara hiperbárica efeitos colaterais,10,,,,,,
+câmara hiperbárica riscos,10,,,,,,
+como funciona a câmara hiperbárica,10,,,,,,
 câmara monoplace,,,,,,,
 câmara multiplace,,,,,,,
-câmara hiperbárica para que serve,90,baixa,14,0.818952,5.675835,-21%,50|70|70|90|90|170|140|110|70|70|70|70
-oxigenoterapia hiperbárica indicações,10,,,,,-100%,0|0|0|0|10|0|0|0|0|0|0|0
-câmara hiperbárica benefícios,10,baixa,10,,,+23%,10|10|10|10|10|10|10|10|10|10|20|10
-o que é câmara hiperbárica,10,baixa,6,,,+7%,10|10|20|10|10|20|10|10|10|10|10|20
+câmara hiperbárica para que serve,90,,,,,,
+oxigenoterapia hiperbárica indicações,10,,,,,,
+câmara hiperbárica benefícios,10,,,,,,
+o que é câmara hiperbárica,10,,,,,,
 câmara hiperbárica Brasília,,,,,,,
-câmara hiperbárica DF,40,média,59,3.282719,17.028806,-11%,50|40|50|40|20|40|50|30|30|30|30|40
-clínica hiperbárica,10,média,63,1.249731,10.620653,-14%,10|10|10|10|10|20|10|10|20|10|10|10
-câmara hiperbárica perto de mim,10,,,,,-100%,0|10|0|0|0|10|10|0|10|0|0|0
-câmara hiperbárica,880,baixa,28,2.868393,11.061708,+4%,1000|1000|880|590|1000|1000|1000|880|880|1000|1000|880
-hiperbárica,720,baixa,28,3.389843,12.298634,-8%,720|720|720|720|720|880|880|720|720|720|720|590
-oxigenoterapia hiperbárica,140,baixa,31,3.064595,12.556268,+0%,110|110|140|140|110|170|170|170|110|110|90|210
-medicina hiperbárica,50,média,40,3.074814,11.496197,-30%,70|50|70|70|70|50|90|50|50|40|40|40
-oxigenoterapia,390,baixa,17,2.321842,11.229344,-1%,480|320|320|390|480|480|480|390|260|480|390|320
-câmara de oxigênio,10,baixa,6,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
-surdez súbita,50,baixa,5,0.612052,1.900209,-13%,70|70|40|40|50|50|70|70|40|40|50|50
-câmara hiperbárica surdez súbita,10,,,,,-20%,0|10|10|10|10|0|0|0|0|10|0|0
-intoxicação por monóxido de carbono,20,baixa,0,,,+4%,30|20|20|20|10|20|20|10|20|20|30|10
-câmara hiperbárica autismo,10,,,,,-100%,0|0|0|0|10|0|0|0|0|0|0|0
-câmara hiperbárica estética,10,,,,,-56%,0|10|10|10|10|10|10|10|10|10|0|0
+câmara hiperbárica DF,40,,,,,,
+clínica hiperbárica,10,,,,,,
+câmara hiperbárica perto de mim,10,,,,,,
+câmara hiperbárica,880,,,,,,
+hiperbárica,720,,,,,,
+oxigenoterapia hiperbárica,140,,,,,,
+medicina hiperbárica,50,,,,,,
+oxigenoterapia,390,,,,,,
+câmara de oxigênio,10,,,,,,
+surdez súbita,50,,,,,,
+câmara hiperbárica surdez súbita,10,,,,,,
+intoxicação por monóxido de carbono,20,,,,,,
+câmara hiperbárica autismo,10,,,,,,
+câmara hiperbárica estética,10,,,,,,
 câmara hiperbárica atletas,,,,,,,

@@ -1,18 +1,18 @@
 palavra,volume,concorrencia,indice,lance_baixo,lance_alto,tendencia,meses
-cistite actínica,720,baixa,1,0.106484,1.653051,+1%,720|720|720|590|880|880|880|720|720|880|720|720
+cistite actínica,260,baixa,,,,+9%,320|210|210|210|260|260|260|260|260|260|320|260
 cistite actínicas,,,,,,,
-cistite actinica,720,baixa,1,0.106484,1.653051,+1%,720|720|720|590|880|880|880|720|720|880|720|720
-o que é cistite actínica,30,baixa,1,,,+29%,20|10|20|10|30|30|20|20|30|40|30|20
-cistite actínica o que é,10,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
-cistite actínica sintomas,10,baixa,0,,,+78%,10|10|10|10|10|10|10|10|20|20|30|30
-cistite actínica tratamento,70,baixa,11,,,-31%,50|70|50|70|110|90|90|90|50|70|40|30
+cistite actinica,260,baixa,,,,+9%,320|210|210|210|260|260|260|260|260|260|320|260
+o que é cistite actínica,30,baixa,,,,+29%,20|10|20|10|30|30|20|20|30|40|30|20
+cistite actínica o que é,10,baixa,,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
+cistite actínica sintomas,10,baixa,,,,+78%,10|10|10|10|10|10|10|10|20|20|30|30
+cistite actínica tratamento,70,baixa,,,,-31%,50|70|50|70|110|90|90|90|50|70|40|30
 cistite actínica preço,,,,,,,
 cistite actínica para que serve,,,,,,,
 cistite actínica df,,,,,,,
 cistite actínica brasília,,,,,,,
-proctite actínica,,,,,,,
+proctite actínica,320,baixa,,,,+3%,260|320|320|260|390|390|390|320|320|320|390|320
 proctite actínicas,,,,,,,
-proctite actinica,,,,,,,
+proctite actinica,320,baixa,,,,+3%,260|320|320|260|390|390|390|320|320|320|390|320
 o que é proctite actínica,,,,,,,
 proctite actínica o que é,,,,,,,
 proctite actínica sintomas,,,,,,,
@@ -32,9 +32,9 @@ câmara hiperbárica radioterapia preço,,,,,,,
 câmara hiperbárica radioterapia para que serve,,,,,,,
 câmara hiperbárica radioterapia df,,,,,,,
 câmara hiperbárica radioterapia brasília,,,,,,,
-infecção na cirurgia,,,,,,,
+infecção na cirurgia,50,baixa,,,,-31%,70|70|50|50|50|50|50|40|50|40|30|30
 infecção na cirurgias,,,,,,,
-infeccao na cirurgia,,,,,,,
+infeccao na cirurgia,50,baixa,,,,-31%,70|70|50|50|50|50|50|40|50|40|30|30
 o que é infecção na cirurgia,,,,,,,
 infecção na cirurgia o que é,,,,,,,
 infecção na cirurgia sintomas,,,,,,,
@@ -43,13 +43,13 @@ infecção na cirurgia preço,,,,,,,
 infecção na cirurgia para que serve,,,,,,,
 infecção na cirurgia df,,,,,,,
 infecção na cirurgia brasília,,,,,,,
-infecção de ferida operatória,90,baixa,0,,,+2%,90|110|70|90|110|110|110|90|70|110|90|90
+infecção de ferida operatória,170,baixa,,,,-17%,170|140|170|110|210|210|170|170|140|140|140|110
 infecção de ferida operatórias,,,,,,,
-infeccao de ferida operatoria,90,baixa,0,,,+2%,90|110|70|90|110|110|110|90|70|110|90|90
+infeccao de ferida operatoria,170,baixa,,,,-17%,170|140|170|110|210|210|170|170|140|140|140|110
 o que é infecção de ferida operatória,,,,,,,
 infecção de ferida operatória o que é,,,,,,,
 infecção de ferida operatória sintomas,,,,,,,
-infecção de ferida operatória tratamento,20,baixa,2,,,+11%,10|20|10|10|10|20|20|20|10|20|20|10
+infecção de ferida operatória tratamento,20,baixa,,,,+11%,10|20|10|10|10|20|20|20|10|20|20|10
 infecção de ferida operatória preço,,,,,,,
 infecção de ferida operatória para que serve,,,,,,,
 infecção de ferida operatória df,,,,,,,
@@ -67,7 +67,7 @@ atestado médico para mergulho df,,,,,,,
 atestado médico para mergulho brasília,,,,,,,
 atestado para mergulho,,,,,,,
 exame médico mergulho,,,,,,,
-medicina do mergulho,20,baixa,0,,,-29%,70|40|20|20|20|10|30|10|10|10|20|20
+medicina do mergulho,20,baixa,,,,-29%,70|40|20|20|20|10|30|10|10|10|20|20
 medicina do mergulhos,,,,,,,
 o que é medicina do mergulho,,,,,,,
 medicina do mergulho o que é,,,,,,,
@@ -77,9 +77,9 @@ medicina do mergulho preço,,,,,,,
 medicina do mergulho para que serve,,,,,,,
 medicina do mergulho df,,,,,,,
 medicina do mergulho brasília,,,,,,,
-câmara hiperbárica mergulho,20,baixa,0,,,+43%,10|10|10|20|20|30|20|30|30|40|30|30
+câmara hiperbárica mergulho,90,baixa,,,,-21%,90|90|110|90|70|110|140|70|90|90|70|50
 câmara hiperbárica mergulhos,,,,,,,
-camara hiperbarica mergulho,20,baixa,0,,,+43%,10|10|10|20|20|30|20|30|30|40|30|30
+camara hiperbarica mergulho,90,baixa,,,,-21%,90|90|110|90|70|110|140|70|90|90|70|50
 o que é câmara hiperbárica mergulho,,,,,,,
 câmara hiperbárica mergulho o que é,,,,,,,
 câmara hiperbárica mergulho sintomas,,,,,,,
@@ -88,17 +88,17 @@ câmara hiperbárica mergulho preço,,,,,,,
 câmara hiperbárica mergulho para que serve,,,,,,,
 câmara hiperbárica mergulho df,,,,,,,
 câmara hiperbárica mergulho brasília,,,,,,,
-necrose abdominoplastia,260,baixa,0,,,-13%,210|260|320|260|320|320|320|210|260|260|260|170
+necrose abdominoplastia,260,baixa,,,,-13%,210|260|320|260|320|320|320|210|260|260|260|170
 necrose abdominoplastias,,,,,,,
-o que é necrose abdominoplastia,10,baixa,0,,,-11%,10|0|10|0|10|10|10|10|10|0|10|10
+o que é necrose abdominoplastia,10,baixa,,,,-11%,10|0|10|0|10|10|10|10|10|0|10|10
 necrose abdominoplastia o que é,,,,,,,
 necrose abdominoplastia sintomas,,,,,,,
-necrose abdominoplastia tratamento,50,baixa,0,,,+14%,50|50|50|50|50|70|50|40|40|90|50|40
+necrose abdominoplastia tratamento,50,baixa,,,,+14%,50|50|50|50|50|70|50|40|40|90|50|40
 necrose abdominoplastia preço,,,,,,,
 necrose abdominoplastia para que serve,,,,,,,
 necrose abdominoplastia df,,,,,,,
 necrose abdominoplastia brasília,,,,,,,
-necrose mamoplastia,10,baixa,0,,,+14%,10|10|10|10|10|10|10|10|20|20|10|10
+necrose mamoplastia,10,baixa,,,,+14%,10|10|10|10|10|10|10|10|20|20|10|10
 necrose mamoplastias,,,,,,,
 o que é necrose mamoplastia,,,,,,,
 necrose mamoplastia o que é,,,,,,,
@@ -178,9 +178,9 @@ câmara hiperbárica lifting preço,,,,,,,
 câmara hiperbárica lifting para que serve,,,,,,,
 câmara hiperbárica lifting df,,,,,,,
 câmara hiperbárica lifting brasília,,,,,,,
-câmara hiperbárica pós operatório,20,baixa,33,1.730489,11.378415,-26%,30|20|30|20|20|10|30|30|30|20|10|20
+câmara hiperbárica pós operatório,10,média,,,,+9%,10|10|10|10|10|10|0|10|10|10|10|10
 câmara hiperbárica pós operatórios,,,,,,,
-camara hiperbarica pos operatorio,20,baixa,33,1.730489,11.378415,-26%,30|20|30|20|20|10|30|30|30|20|10|20
+camara hiperbarica pos operatorio,10,média,,,,+9%,10|10|10|10|10|10|0|10|10|10|10|10
 o que é câmara hiperbárica pós operatório,,,,,,,
 câmara hiperbárica pós operatório o que é,,,,,,,
 câmara hiperbárica pós operatório sintomas,,,,,,,
@@ -189,9 +189,9 @@ câmara hiperbárica pós operatório preço,,,,,,,
 câmara hiperbárica pós operatório para que serve,,,,,,,
 câmara hiperbárica pós operatório df,,,,,,,
 câmara hiperbárica pós operatório brasília,,,,,,,
-câmara hiperbárica cirurgia plástica,10,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
+câmara hiperbárica cirurgia plástica,20,baixa,,,,-20%,30|20|20|10|10|10|20|20|20|10|10|20
 câmara hiperbárica cirurgia plásticas,,,,,,,
-camara hiperbarica cirurgia plastica,10,baixa,0,,,+0%,10|10|10|10|10|10|10|10|10|10|10|10
+camara hiperbarica cirurgia plastica,20,baixa,,,,-20%,30|20|20|10|10|10|20|20|20|10|10|20
 o que é câmara hiperbárica cirurgia plástica,,,,,,,
 câmara hiperbárica cirurgia plástica o que é,,,,,,,
 câmara hiperbárica cirurgia plástica sintomas,,,,,,,
@@ -222,20 +222,20 @@ câmara hiperbárica pé diabético preço,,,,,,,
 câmara hiperbárica pé diabético para que serve,,,,,,,
 câmara hiperbárica pé diabético df,,,,,,,
 câmara hiperbárica pé diabético brasília,,,,,,,
-úlcera diabética,590,baixa,1,1.638836,3.389963,-3%,590|480|480|480|590|590|590|590|480|590|480|480
+úlcera diabética,590,baixa,,1.638836,3.389963,-3%,590|480|480|480|590|590|590|590|480|590|480|480
 úlcera diabéticas,,,,,,,
-ulcera diabetica,590,baixa,1,1.638836,3.389963,-3%,590|480|480|480|590|590|590|590|480|590|480|480
-o que é úlcera diabética,20,baixa,3,,,+5%,20|20|10|10|10|20|20|20|10|20|20|10
+ulcera diabetica,590,baixa,,1.638836,3.389963,-3%,590|480|480|480|590|590|590|590|480|590|480|480
+o que é úlcera diabética,20,baixa,,,,+5%,20|20|10|10|10|20|20|20|10|20|20|10
 úlcera diabética o que é,,,,,,,
 úlcera diabética sintomas,,,,,,,
-úlcera diabética tratamento,40,alta,94,0.561804,2.747289,-25%,50|40|40|40|50|50|30|50|40|50|20|20
+úlcera diabética tratamento,40,alta,,0.561804,2.747289,-25%,50|40|40|40|50|50|30|50|40|50|20|20
 úlcera diabética preço,,,,,,,
 úlcera diabética para que serve,,,,,,,
 úlcera diabética df,,,,,,,
 úlcera diabética brasília,,,,,,,
-câmara hiperbárica para feridas,10,baixa,0,,,-27%,10|10|10|10|10|10|10|10|10|10|0|10
+câmara hiperbárica para feridas,30,baixa,,1.742289,5.753547,+5%,50|30|20|20|40|30|30|30|30|40|30|30
 câmara hiperbárica para ferida,,,,,,,
-camara hiperbarica para feridas,10,baixa,0,,,-27%,10|10|10|10|10|10|10|10|10|10|0|10
+camara hiperbarica para feridas,30,baixa,,1.742289,5.753547,+5%,50|30|20|20|40|30|30|30|30|40|30|30
 o que é câmara hiperbárica para feridas,,,,,,,
 câmara hiperbárica para feridas o que é,,,,,,,
 câmara hiperbárica para feridas sintomas,,,,,,,
@@ -244,9 +244,9 @@ câmara hiperbárica para feridas preço,,,,,,,
 câmara hiperbárica para feridas para que serve,,,,,,,
 câmara hiperbárica para feridas df,,,,,,,
 câmara hiperbárica para feridas brasília,,,,,,,
-câmara hiperbárica convênio,,,,,,,
+câmara hiperbárica convênio,30,alta,,1.395229,12.321743,-27%,40|50|30|20|30|20|20|30|30|30|20|10
 câmara hiperbárica convênios,,,,,,,
-camara hiperbarica convenio,,,,,,,
+camara hiperbarica convenio,30,alta,,1.395229,12.321743,-27%,40|50|30|20|30|20|20|30|30|30|20|10
 o que é câmara hiperbárica convênio,,,,,,,
 câmara hiperbárica convênio o que é,,,,,,,
 câmara hiperbárica convênio sintomas,,,,,,,
@@ -255,9 +255,9 @@ câmara hiperbárica convênio preço,,,,,,,
 câmara hiperbárica convênio para que serve,,,,,,,
 câmara hiperbárica convênio df,,,,,,,
 câmara hiperbárica convênio brasília,,,,,,,
-câmara hiperbárica plano de saúde,,,,,,,
+câmara hiperbárica plano de saúde,20,baixa,,,,-24%,20|20|30|30|10|20|20|10|10|10|10|20
 câmara hiperbárica plano de saúdes,,,,,,,
-camara hiperbarica plano de saude,,,,,,,
+camara hiperbarica plano de saude,20,baixa,,,,-24%,20|20|30|30|10|20|20|10|10|10|10|20
 o que é câmara hiperbárica plano de saúde,,,,,,,
 câmara hiperbárica plano de saúde o que é,,,,,,,
 câmara hiperbárica plano de saúde sintomas,,,,,,,
@@ -266,9 +266,9 @@ câmara hiperbárica plano de saúde preço,,,,,,,
 câmara hiperbárica plano de saúde para que serve,,,,,,,
 câmara hiperbárica plano de saúde df,,,,,,,
 câmara hiperbárica plano de saúde brasília,,,,,,,
-câmara hiperbárica sus,140,baixa,9,1.318527,11.031994,-18%,170|170|140|110|170|170|210|110|110|170|90|90
+câmara hiperbárica sus,140,baixa,,1.318527,11.031994,-18%,170|170|140|110|170|170|210|110|110|170|90|90
 câmara hiperbárica su,,,,,,,
-camara hiperbarica sus,140,baixa,9,1.318527,11.031994,-18%,170|170|140|110|170|170|210|110|110|170|90|90
+camara hiperbarica sus,140,baixa,,1.318527,11.031994,-18%,170|170|140|110|170|170|210|110|110|170|90|90
 o que é câmara hiperbárica sus,,,,,,,
 câmara hiperbárica sus o que é,,,,,,,
 câmara hiperbárica sus sintomas,,,,,,,
@@ -288,9 +288,9 @@ quanto custa uma sessão de câmara hiperbárica preço,,,,,,,
 quanto custa uma sessão de câmara hiperbárica para que serve,,,,,,,
 quanto custa uma sessão de câmara hiperbárica df,,,,,,,
 quanto custa uma sessão de câmara hiperbárica brasília,,,,,,,
-quantas sessões de câmara hiperbárica,10,baixa,2,,,-25%,10|10|30|20|20|10|10|10|10|10|10|10
+quantas sessões de câmara hiperbárica,,,,,,,
 quantas sessões de câmara hiperbáricas,,,,,,,
-quantas sessoes de camara hiperbarica,10,baixa,2,,,-25%,10|10|30|20|20|10|10|10|10|10|10|10
+quantas sessoes de camara hiperbarica,,,,,,,
 o que é quantas sessões de câmara hiperbárica,,,,,,,
 quantas sessões de câmara hiperbárica o que é,,,,,,,
 quantas sessões de câmara hiperbárica sintomas,,,,,,,
@@ -299,9 +299,9 @@ quantas sessões de câmara hiperbárica preço,,,,,,,
 quantas sessões de câmara hiperbárica para que serve,,,,,,,
 quantas sessões de câmara hiperbárica df,,,,,,,
 quantas sessões de câmara hiperbárica brasília,,,,,,,
-sessão de câmara hiperbárica,20,baixa,14,,,-11%,10|10|10|10|30|30|20|10|10|20|10|10
+sessão de câmara hiperbárica,90,baixa,,1.47233,6.200498,-9%,110|90|90|90|70|70|110|110|110|90|70|90
 sessão de câmara hiperbáricas,,,,,,,
-sessao de camara hiperbarica,20,baixa,14,,,-11%,10|10|10|10|30|30|20|10|10|20|10|10
+sessao de camara hiperbarica,90,baixa,,1.47233,6.200498,-9%,110|90|90|90|70|70|110|110|110|90|70|90
 o que é sessão de câmara hiperbárica,,,,,,,
 sessão de câmara hiperbárica o que é,,,,,,,
 sessão de câmara hiperbárica sintomas,,,,,,,
@@ -321,9 +321,9 @@ câmara hiperbárica contraindicações preço,,,,,,,
 câmara hiperbárica contraindicações para que serve,,,,,,,
 câmara hiperbárica contraindicações df,,,,,,,
 câmara hiperbárica contraindicações brasília,,,,,,,
-câmara hiperbárica efeitos colaterais,10,baixa,0,,,+9%,10|10|10|0|10|10|10|10|10|10|10|10
+câmara hiperbárica efeitos colaterais,40,baixa,,,,-22%,50|50|40|30|40|40|40|30|50|40|30|20
 câmara hiperbárica efeitos colaterai,,,,,,,
-camara hiperbarica efeitos colaterais,10,baixa,0,,,+9%,10|10|10|0|10|10|10|10|10|10|10|10
+camara hiperbarica efeitos colaterais,40,baixa,,,,-22%,50|50|40|30|40|40|40|30|50|40|30|20
 o que é câmara hiperbárica efeitos colaterais,,,,,,,
 câmara hiperbárica efeitos colaterais o que é,,,,,,,
 câmara hiperbárica efeitos colaterais sintomas,,,,,,,
@@ -332,9 +332,9 @@ câmara hiperbárica efeitos colaterais preço,,,,,,,
 câmara hiperbárica efeitos colaterais para que serve,,,,,,,
 câmara hiperbárica efeitos colaterais df,,,,,,,
 câmara hiperbárica efeitos colaterais brasília,,,,,,,
-câmara hiperbárica riscos,,,,,,,
-câmara hiperbárica risco,10,baixa,0,,,-37%,20|20|20|10|20|30|10|10|20|10|10|10
-camara hiperbarica riscos,,,,,,,
+câmara hiperbárica riscos,10,baixa,,,,-37%,20|20|20|10|20|30|10|10|20|10|10|10
+câmara hiperbárica risco,10,baixa,,,,-37%,20|20|20|10|20|30|10|10|20|10|10|10
+camara hiperbarica riscos,10,baixa,,,,-37%,20|20|20|10|20|30|10|10|20|10|10|10
 o que é câmara hiperbárica riscos,,,,,,,
 câmara hiperbárica riscos o que é,,,,,,,
 câmara hiperbárica riscos sintomas,,,,,,,
@@ -343,9 +343,9 @@ câmara hiperbárica riscos preço,,,,,,,
 câmara hiperbárica riscos para que serve,,,,,,,
 câmara hiperbárica riscos df,,,,,,,
 câmara hiperbárica riscos brasília,,,,,,,
-como funciona a câmara hiperbárica,20,baixa,13,,,-5%,10|10|20|20|10|20|30|10|30|20|20|10
+como funciona a câmara hiperbárica,140,baixa,,0.560896,2.748139,+14%,110|110|90|90|140|140|170|140|140|170|140|140
 como funciona a câmara hiperbáricas,,,,,,,
-como funciona a camara hiperbarica,20,baixa,13,,,-5%,10|10|20|20|10|20|30|10|30|20|20|10
+como funciona a camara hiperbarica,140,baixa,,0.560896,2.748139,+14%,110|110|90|90|140|140|170|140|140|170|140|140
 o que é como funciona a câmara hiperbárica,,,,,,,
 como funciona a câmara hiperbárica o que é,,,,,,,
 como funciona a câmara hiperbárica sintomas,,,,,,,
@@ -354,9 +354,9 @@ como funciona a câmara hiperbárica preço,,,,,,,
 como funciona a câmara hiperbárica para que serve,,,,,,,
 como funciona a câmara hiperbárica df,,,,,,,
 como funciona a câmara hiperbárica brasília,,,,,,,
-câmara monoplace,20,baixa,7,,,+0%,10|20|20|20|10|20|30|10|10|10|20|20
+câmara monoplace,,,,,,,
 câmara monoplaces,,,,,,,
-camara monoplace,20,baixa,7,,,+0%,10|20|20|20|10|20|30|10|10|10|20|20
+camara monoplace,,,,,,,
 o que é câmara monoplace,,,,,,,
 câmara monoplace o que é,,,,,,,
 câmara monoplace sintomas,,,,,,,
@@ -365,9 +365,9 @@ câmara monoplace preço,,,,,,,
 câmara monoplace para que serve,,,,,,,
 câmara monoplace df,,,,,,,
 câmara monoplace brasília,,,,,,,
-câmara multiplace,20,baixa,2,,,-23%,20|10|10|10|30|40|40|20|30|20|10|20
+câmara multiplace,,,,,,,
 câmara multiplaces,,,,,,,
-camara multiplace,20,baixa,2,,,-23%,20|10|10|10|30|40|40|20|30|20|10|20
+camara multiplace,,,,,,,
 o que é câmara multiplace,,,,,,,
 câmara multiplace o que é,,,,,,,
 câmara multiplace sintomas,,,,,,,
@@ -376,9 +376,9 @@ câmara multiplace preço,,,,,,,
 câmara multiplace para que serve,,,,,,,
 câmara multiplace df,,,,,,,
 câmara multiplace brasília,,,,,,,
-oxigenoterapia hiperbárica indicações,,,,,,,
+oxigenoterapia hiperbárica indicações,10,,,,,-27%,10|10|10|10|10|10|10|10|10|10|10|0
 oxigenoterapia hiperbárica indicaçõe,,,,,,,
-oxigenoterapia hiperbarica indicacoes,,,,,,,
+oxigenoterapia hiperbarica indicacoes,10,,,,,-27%,10|10|10|10|10|10|10|10|10|10|10|0
 o que é oxigenoterapia hiperbárica indicações,,,,,,,
 oxigenoterapia hiperbárica indicações o que é,,,,,,,
 oxigenoterapia hiperbárica indicações sintomas,,,,,,,
@@ -387,9 +387,9 @@ oxigenoterapia hiperbárica indicações preço,,,,,,,
 oxigenoterapia hiperbárica indicações para que serve,,,,,,,
 oxigenoterapia hiperbárica indicações df,,,,,,,
 oxigenoterapia hiperbárica indicações brasília,,,,,,,
-câmara hiperbárica benefícios,30,baixa,21,1.159556,9.170843,+8%,30|30|30|20|30|30|50|20|30|40|30|30
+câmara hiperbárica benefícios,170,baixa,,0.824187,3.944717,+6%,210|140|170|140|170|170|210|140|170|170|210|170
 câmara hiperbárica benefício,,,,,,,
-camara hiperbarica beneficios,30,baixa,21,1.159556,9.170843,+8%,30|30|30|20|30|30|50|20|30|40|30|30
+camara hiperbarica beneficios,170,baixa,,0.824187,3.944717,+6%,210|140|170|140|170|170|210|140|170|170|210|170
 o que é câmara hiperbárica benefícios,,,,,,,
 câmara hiperbárica benefícios o que é,,,,,,,
 câmara hiperbárica benefícios sintomas,,,,,,,
@@ -398,15 +398,15 @@ câmara hiperbárica benefícios preço,,,,,,,
 câmara hiperbárica benefícios para que serve,,,,,,,
 câmara hiperbárica benefícios df,,,,,,,
 câmara hiperbárica benefícios brasília,,,,,,,
-o que é câmara hiperbárica,40,baixa,12,0.842113,2.8608,+7%,40|50|30|20|20|40|50|50|30|40|30|50
+o que é câmara hiperbárica,720,baixa,,0.828583,2.86865,+15%,720|720|590|590|590|880|720|720|590|590|590|1300
 o que é câmara hiperbáricas,,,,,,,
-o que e camara hiperbarica,40,baixa,12,0.842113,2.8608,+7%,40|50|30|20|20|40|50|50|30|40|30|50
+o que e camara hiperbarica,720,baixa,,0.828583,2.86865,+15%,720|720|590|590|590|880|720|720|590|590|590|1300
 o que é o que é câmara hiperbárica,,,,,,,
 o que é câmara hiperbárica o que é,,,,,,,
 o que é câmara hiperbárica sintomas,,,,,,,
 o que é câmara hiperbárica tratamento,,,,,,,
 o que é câmara hiperbárica preço,,,,,,,
-o que é câmara hiperbárica para que serve,10,baixa,13,0.503929,1.909137,+33%,10|10|10|10|10|10|10|20|10|10|10|30
+o que é câmara hiperbárica para que serve,10,baixa,,0.503929,1.909137,+33%,10|10|10|10|10|10|10|20|10|10|10|30
 o que é câmara hiperbárica df,,,,,,,
 o que é câmara hiperbárica brasília,,,,,,,
 câmara hiperbárica Brasília,,,,,,,
@@ -420,10 +420,10 @@ câmara hiperbárica Brasília preço,,,,,,,
 câmara hiperbárica Brasília para que serve,,,,,,,
 câmara hiperbárica Brasília df,,,,,,,
 câmara hiperbárica Brasília brasília,,,,,,,
-clínica hiperbárica,590,baixa,23,1.390599,6.818339,-2%,590|590|590|590|720|720|720|590|720|720|590|590
+clínica hiperbárica,320,baixa,,1.32214,4.048278,-4%,320|320|320|320|390|390|320|390|320|390|320|260
 clínica hiperbáricas,,,,,,,
-clinica hiperbarica,590,baixa,23,1.390599,6.818339,-2%,590|590|590|590|720|720|720|590|720|720|590|590
-o que é clínica hiperbárica,10,baixa,9,,,+71%,0|0|0|0|0|0|10|10|20|10|10|10
+clinica hiperbarica,320,baixa,,1.32214,4.048278,-4%,320|320|320|320|390|390|320|390|320|390|320|260
+o que é clínica hiperbárica,10,baixa,,,,+71%,0|0|0|0|0|0|10|10|20|10|10|10
 clínica hiperbárica o que é,,,,,,,
 clínica hiperbárica sintomas,,,,,,,
 clínica hiperbárica tratamento,,,,,,,
@@ -431,9 +431,9 @@ clínica hiperbárica preço,,,,,,,
 clínica hiperbárica para que serve,,,,,,,
 clínica hiperbárica df,,,,,,,
 clínica hiperbárica brasília,,,,,,,
-câmara hiperbárica perto de mim,,,,,,,
+câmara hiperbárica perto de mim,320,média,,1.409974,7.835396,-4%,260|260|320|320|390|320|320|320|390|390|260|260
 câmara hiperbárica perto de mims,,,,,,,
-camara hiperbarica perto de mim,,,,,,,
+camara hiperbarica perto de mim,320,média,,1.409974,7.835396,-4%,260|260|320|320|390|320|320|320|390|390|260|260
 o que é câmara hiperbárica perto de mim,,,,,,,
 câmara hiperbárica perto de mim o que é,,,,,,,
 câmara hiperbárica perto de mim sintomas,,,,,,,
@@ -442,9 +442,9 @@ câmara hiperbárica perto de mim preço,,,,,,,
 câmara hiperbárica perto de mim para que serve,,,,,,,
 câmara hiperbárica perto de mim df,,,,,,,
 câmara hiperbárica perto de mim brasília,,,,,,,
-câmara de oxigênio,210,baixa,8,1.415415,4.398507,-22%,170|170|140|170|320|210|210|210|260|170|110|170
+câmara de oxigênio,210,baixa,,1.415415,4.398507,-22%,170|170|140|170|320|210|210|210|260|170|110|170
 câmara de oxigênios,,,,,,,
-camara de oxigenio,210,baixa,8,1.415415,4.398507,-22%,170|170|140|170|320|210|210|210|260|170|110|170
+camara de oxigenio,210,baixa,,1.415415,4.398507,-22%,170|170|140|170|320|210|210|210|260|170|110|170
 o que é câmara de oxigênio,,,,,,,
 câmara de oxigênio o que é,,,,,,,
 câmara de oxigênio sintomas,,,,,,,
@@ -453,9 +453,9 @@ câmara de oxigênio preço,,,,,,,
 câmara de oxigênio para que serve,,,,,,,
 câmara de oxigênio df,,,,,,,
 câmara de oxigênio brasília,,,,,,,
-câmara hiperbárica surdez súbita,10,baixa,26,,,-8%,10|10|10|20|10|10|10|10|10|10|10|10
+câmara hiperbárica surdez súbita,10,baixa,,,,-8%,10|10|10|20|10|10|10|10|10|10|10|10
 câmara hiperbárica surdez súbitas,,,,,,,
-camara hiperbarica surdez subita,10,baixa,26,,,-8%,10|10|10|20|10|10|10|10|10|10|10|10
+camara hiperbarica surdez subita,10,baixa,,,,-8%,10|10|10|20|10|10|10|10|10|10|10|10
 o que é câmara hiperbárica surdez súbita,,,,,,,
 câmara hiperbárica surdez súbita o que é,,,,,,,
 câmara hiperbárica surdez súbita sintomas,,,,,,,
@@ -464,9 +464,9 @@ câmara hiperbárica surdez súbita preço,,,,,,,
 câmara hiperbárica surdez súbita para que serve,,,,,,,
 câmara hiperbárica surdez súbita df,,,,,,,
 câmara hiperbárica surdez súbita brasília,,,,,,,
-câmara hiperbárica autismo,10,baixa,0,,,+0%,10|0|0|10|10|10|0|10|10|0|10|10
+câmara hiperbárica autismo,10,,,,,-50%,10|0|10|10|10|10|0|10|10|0|10|0
 câmara hiperbárica autismos,,,,,,,
-camara hiperbarica autismo,10,baixa,0,,,+0%,10|0|0|10|10|10|0|10|10|0|10|10
+camara hiperbarica autismo,10,,,,,-50%,10|0|10|10|10|10|0|10|10|0|10|0
 o que é câmara hiperbárica autismo,,,,,,,
 câmara hiperbárica autismo o que é,,,,,,,
 câmara hiperbárica autismo sintomas,,,,,,,
@@ -475,9 +475,9 @@ câmara hiperbárica autismo preço,,,,,,,
 câmara hiperbárica autismo para que serve,,,,,,,
 câmara hiperbárica autismo df,,,,,,,
 câmara hiperbárica autismo brasília,,,,,,,
-câmara hiperbárica estética,10,baixa,0,,,+20%,10|0|10|10|10|0|10|10|10|10|10|10
+câmara hiperbárica estética,30,baixa,,,,-40%,50|50|50|40|30|40|40|20|20|20|20|20
 câmara hiperbárica estéticas,,,,,,,
-camara hiperbarica estetica,10,baixa,0,,,+20%,10|0|10|10|10|0|10|10|10|10|10|10
+camara hiperbarica estetica,30,baixa,,,,-40%,50|50|50|40|30|40|40|20|20|20|20|20
 o que é câmara hiperbárica estética,,,,,,,
 câmara hiperbárica estética o que é,,,,,,,
 câmara hiperbárica estética sintomas,,,,,,,

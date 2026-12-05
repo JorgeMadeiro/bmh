@@ -22,7 +22,7 @@
 
 nenhuma
 
-## Intenção comercial (38)
+## Intenção comercial (40)
 
 | Busca | Vol. Brasília e DF | Vol. Brasil | Tendência (Brasil) |
 |---|---|---|---|
@@ -39,6 +39,7 @@ nenhuma
 | cistite actinica tratamento (e 1 variantes) | 10 | 70 | -31% |
 | radiodermite grau 1 | 10 | 70 | +19% |
 | radiodermite grau 3 | 10 | 70 | +30% |
+| efeitos tardios da radioterapia na pelve | 10 | 50 | -47% |
 | radiodermite grau 2 | 10 | 50 | +17% |
 | pomada para radiodermite | 10 | 40 | +0% |
 | radiodermite grau 4 | 10 | 40 | +0% |
@@ -50,7 +51,6 @@ nenhuma
 | osteorradionecrose tratamento | 10 | 20 | -14% |
 | cistite actínica sintomas | 10 | 10 | +78% |
 | cistite actínica tardia | 10 | 10 | -8% |
-| efeitos tardios da radioterapia de cabeça e pescoço | 10 | 10 | -27% |
 
 ## Intenção informacional (6)
 

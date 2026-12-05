@@ -4,20 +4,20 @@
 
 | Palavra | Volume/mês | Concorrência | Lance baixo | Lance alto | Tendência | 12 meses |
 |---|---|---|---|---|---|---|
-| cistite actínica | 20 | baixa |  |  | +0% | 10|10|20|10|30|30|10|30|30|20|20|20 |
+| cistite actínica | 10 |  |  |  |  |  |
 | cistite actínicas | sem dado |  |  |  |  |  |
-| cistite actinica | 20 | baixa |  |  | +0% | 10|10|20|10|30|30|10|30|30|20|20|20 |
-| o que é cistite actínica | 10 |  |  |  | +33% | 0|0|10|0|10|0|0|0|0|10|0|0 |
-| cistite actínica o que é | 10 | baixa |  |  | +300% | 0|0|0|0|0|0|0|0|0|0|10|10 |
-| cistite actínica sintomas | 10 |  |  |  | +33% | 0|0|0|0|0|10|0|0|10|0|10|0 |
-| cistite actínica tratamento | 10 | baixa |  |  | -56% | 10|10|10|10|10|10|10|10|0|0|0|10 |
+| cistite actinica | 10 |  |  |  |  |  |
+| o que é cistite actínica | 10 |  |  |  |  |  |
+| cistite actínica o que é | 10 |  |  |  |  |  |
+| cistite actínica sintomas | 10 |  |  |  |  |  |
+| cistite actínica tratamento | 10 |  |  |  |  |  |
 | cistite actínica preço | sem dado |  |  |  |  |  |
 | cistite actínica para que serve | sem dado |  |  |  |  |  |
 | cistite actínica df | sem dado |  |  |  |  |  |
 | cistite actínica brasília | sem dado |  |  |  |  |  |
-| proctite actínica | sem dado |  |  |  |  |  |
+| proctite actínica | 10 |  |  |  |  |  |
 | proctite actínicas | sem dado |  |  |  |  |  |
-| proctite actinica | sem dado |  |  |  |  |  |
+| proctite actinica | 10 |  |  |  |  |  |
 | o que é proctite actínica | sem dado |  |  |  |  |  |
 | proctite actínica o que é | sem dado |  |  |  |  |  |
 | proctite actínica sintomas | sem dado |  |  |  |  |  |
@@ -37,9 +37,9 @@
 | câmara hiperbárica radioterapia para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica radioterapia df | sem dado |  |  |  |  |  |
 | câmara hiperbárica radioterapia brasília | sem dado |  |  |  |  |  |
-| infecção na cirurgia | sem dado |  |  |  |  |  |
+| infecção na cirurgia | 10 |  |  |  |  |  |
 | infecção na cirurgias | sem dado |  |  |  |  |  |
-| infeccao na cirurgia | sem dado |  |  |  |  |  |
+| infeccao na cirurgia | 10 |  |  |  |  |  |
 | o que é infecção na cirurgia | sem dado |  |  |  |  |  |
 | infecção na cirurgia o que é | sem dado |  |  |  |  |  |
 | infecção na cirurgia sintomas | sem dado |  |  |  |  |  |
@@ -48,13 +48,13 @@
 | infecção na cirurgia para que serve | sem dado |  |  |  |  |  |
 | infecção na cirurgia df | sem dado |  |  |  |  |  |
 | infecção na cirurgia brasília | sem dado |  |  |  |  |  |
-| infecção de ferida operatória | 10 | baixa |  |  | +9% | 10|10|10|10|10|10|10|10|0|10|10|10 |
+| infecção de ferida operatória | 10 |  |  |  |  |  |
 | infecção de ferida operatórias | sem dado |  |  |  |  |  |
-| infeccao de ferida operatoria | 10 | baixa |  |  | +9% | 10|10|10|10|10|10|10|10|0|10|10|10 |
+| infeccao de ferida operatoria | 10 |  |  |  |  |  |
 | o que é infecção de ferida operatória | sem dado |  |  |  |  |  |
 | infecção de ferida operatória o que é | sem dado |  |  |  |  |  |
 | infecção de ferida operatória sintomas | sem dado |  |  |  |  |  |
-| infecção de ferida operatória tratamento | 10 |  |  |  | +100% | 0|0|0|0|0|0|0|10|10|10|10|0 |
+| infecção de ferida operatória tratamento | 10 |  |  |  |  |  |
 | infecção de ferida operatória preço | sem dado |  |  |  |  |  |
 | infecção de ferida operatória para que serve | sem dado |  |  |  |  |  |
 | infecção de ferida operatória df | sem dado |  |  |  |  |  |
@@ -72,7 +72,7 @@
 | atestado médico para mergulho brasília | sem dado |  |  |  |  |  |
 | atestado para mergulho | sem dado |  |  |  |  |  |
 | exame médico mergulho | sem dado |  |  |  |  |  |
-| medicina do mergulho | 10 | baixa |  |  | +9% | 10|10|10|10|10|0|10|10|10|10|10|10 |
+| medicina do mergulho | 10 |  |  |  |  |  |
 | medicina do mergulhos | sem dado |  |  |  |  |  |
 | o que é medicina do mergulho | sem dado |  |  |  |  |  |
 | medicina do mergulho o que é | sem dado |  |  |  |  |  |
@@ -82,9 +82,9 @@
 | medicina do mergulho para que serve | sem dado |  |  |  |  |  |
 | medicina do mergulho df | sem dado |  |  |  |  |  |
 | medicina do mergulho brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica mergulho | 10 | baixa |  |  | +0% | 0|0|0|0|0|10|10|10|0|0|0|10 |
+| câmara hiperbárica mergulho | 10 |  |  |  |  |  |
 | câmara hiperbárica mergulhos | sem dado |  |  |  |  |  |
-| camara hiperbarica mergulho | 10 | baixa |  |  | +0% | 0|0|0|0|0|10|10|10|0|0|0|10 |
+| camara hiperbarica mergulho | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica mergulho | sem dado |  |  |  |  |  |
 | câmara hiperbárica mergulho o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica mergulho sintomas | sem dado |  |  |  |  |  |
@@ -93,17 +93,17 @@
 | câmara hiperbárica mergulho para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica mergulho df | sem dado |  |  |  |  |  |
 | câmara hiperbárica mergulho brasília | sem dado |  |  |  |  |  |
-| necrose abdominoplastia | 10 | baixa |  |  | +0% | 10|10|10|10|10|10|10|10|10|10|10|10 |
+| necrose abdominoplastia | 10 |  |  |  |  |  |
 | necrose abdominoplastias | sem dado |  |  |  |  |  |
-| o que é necrose abdominoplastia | 0 |  |  |  |  | 0|0|0|0|0|0|0|0|0|0|0|0 |
+| o que é necrose abdominoplastia | 0 |  |  |  |  |  |
 | necrose abdominoplastia o que é | sem dado |  |  |  |  |  |
 | necrose abdominoplastia sintomas | sem dado |  |  |  |  |  |
-| necrose abdominoplastia tratamento | 10 |  |  |  | +0% | 0|0|0|0|0|0|10|10|10|10|0|0 |
+| necrose abdominoplastia tratamento | 10 |  |  |  |  |  |
 | necrose abdominoplastia preço | sem dado |  |  |  |  |  |
 | necrose abdominoplastia para que serve | sem dado |  |  |  |  |  |
 | necrose abdominoplastia df | sem dado |  |  |  |  |  |
 | necrose abdominoplastia brasília | sem dado |  |  |  |  |  |
-| necrose mamoplastia | 10 |  |  |  | -100% | 0|0|0|10|10|0|0|0|0|0|0|0 |
+| necrose mamoplastia | 10 |  |  |  |  |  |
 | necrose mamoplastias | sem dado |  |  |  |  |  |
 | o que é necrose mamoplastia | sem dado |  |  |  |  |  |
 | necrose mamoplastia o que é | sem dado |  |  |  |  |  |
@@ -183,9 +183,9 @@
 | câmara hiperbárica lifting para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica lifting df | sem dado |  |  |  |  |  |
 | câmara hiperbárica lifting brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica pós operatório | 10 | média |  |  | -11% | 10|10|10|10|0|0|10|10|10|10|0|10 |
+| câmara hiperbárica pós operatório | 10 |  |  |  |  |  |
 | câmara hiperbárica pós operatórios | sem dado |  |  |  |  |  |
-| camara hiperbarica pos operatorio | 10 | média |  |  | -11% | 10|10|10|10|0|0|10|10|10|10|0|10 |
+| camara hiperbarica pos operatorio | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica pós operatório | sem dado |  |  |  |  |  |
 | câmara hiperbárica pós operatório o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica pós operatório sintomas | sem dado |  |  |  |  |  |
@@ -194,9 +194,9 @@
 | câmara hiperbárica pós operatório para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica pós operatório df | sem dado |  |  |  |  |  |
 | câmara hiperbárica pós operatório brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica cirurgia plástica | 10 |  |  |  | -100% | 0|10|0|0|0|0|0|0|0|0|0|0 |
+| câmara hiperbárica cirurgia plástica | 10 |  |  |  |  |  |
 | câmara hiperbárica cirurgia plásticas | sem dado |  |  |  |  |  |
-| camara hiperbarica cirurgia plastica | 10 |  |  |  | -100% | 0|10|0|0|0|0|0|0|0|0|0|0 |
+| camara hiperbarica cirurgia plastica | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica cirurgia plástica | sem dado |  |  |  |  |  |
 | câmara hiperbárica cirurgia plástica o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica cirurgia plástica sintomas | sem dado |  |  |  |  |  |
@@ -227,20 +227,20 @@
 | câmara hiperbárica pé diabético para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica pé diabético df | sem dado |  |  |  |  |  |
 | câmara hiperbárica pé diabético brasília | sem dado |  |  |  |  |  |
-| úlcera diabética | 10 | baixa |  |  | -8% | 10|10|10|10|10|20|10|10|10|10|10|10 |
+| úlcera diabética | 10 |  |  |  |  |  |
 | úlcera diabéticas | sem dado |  |  |  |  |  |
-| ulcera diabetica | 10 | baixa |  |  | -8% | 10|10|10|10|10|20|10|10|10|10|10|10 |
-| o que é úlcera diabética | 10 |  |  |  | -100% | 10|0|0|0|0|10|10|0|10|0|0|0 |
+| ulcera diabetica | 10 |  |  |  |  |  |
+| o que é úlcera diabética | 10 |  |  |  |  |  |
 | úlcera diabética o que é | sem dado |  |  |  |  |  |
 | úlcera diabética sintomas | sem dado |  |  |  |  |  |
-| úlcera diabética tratamento | 10 |  |  |  | +0% | 10|0|0|10|10|0|0|0|0|10|0|0 |
+| úlcera diabética tratamento | 10 |  |  |  |  |  |
 | úlcera diabética preço | sem dado |  |  |  |  |  |
 | úlcera diabética para que serve | sem dado |  |  |  |  |  |
 | úlcera diabética df | sem dado |  |  |  |  |  |
 | úlcera diabética brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica para feridas | 10 |  |  |  | -100% | 10|0|0|0|0|0|0|0|0|0|0|0 |
+| câmara hiperbárica para feridas | 10 |  |  |  |  |  |
 | câmara hiperbárica para ferida | sem dado |  |  |  |  |  |
-| camara hiperbarica para feridas | 10 |  |  |  | -100% | 10|0|0|0|0|0|0|0|0|0|0|0 |
+| camara hiperbarica para feridas | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica para feridas | sem dado |  |  |  |  |  |
 | câmara hiperbárica para feridas o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica para feridas sintomas | sem dado |  |  |  |  |  |
@@ -249,9 +249,9 @@
 | câmara hiperbárica para feridas para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica para feridas df | sem dado |  |  |  |  |  |
 | câmara hiperbárica para feridas brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica convênio | sem dado |  |  |  |  |  |
+| câmara hiperbárica convênio | 10 |  |  |  |  |  |
 | câmara hiperbárica convênios | sem dado |  |  |  |  |  |
-| camara hiperbarica convenio | sem dado |  |  |  |  |  |
+| camara hiperbarica convenio | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica convênio | sem dado |  |  |  |  |  |
 | câmara hiperbárica convênio o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica convênio sintomas | sem dado |  |  |  |  |  |
@@ -260,9 +260,9 @@
 | câmara hiperbárica convênio para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica convênio df | sem dado |  |  |  |  |  |
 | câmara hiperbárica convênio brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica plano de saúde | sem dado |  |  |  |  |  |
+| câmara hiperbárica plano de saúde | 10 |  |  |  |  |  |
 | câmara hiperbárica plano de saúdes | sem dado |  |  |  |  |  |
-| camara hiperbarica plano de saude | sem dado |  |  |  |  |  |
+| camara hiperbarica plano de saude | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica plano de saúde | sem dado |  |  |  |  |  |
 | câmara hiperbárica plano de saúde o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica plano de saúde sintomas | sem dado |  |  |  |  |  |
@@ -271,9 +271,9 @@
 | câmara hiperbárica plano de saúde para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica plano de saúde df | sem dado |  |  |  |  |  |
 | câmara hiperbárica plano de saúde brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica sus | 10 | baixa |  |  | +0% | 10|10|10|10|10|10|10|10|10|10|10|10 |
+| câmara hiperbárica sus | 10 |  |  |  |  |  |
 | câmara hiperbárica su | sem dado |  |  |  |  |  |
-| camara hiperbarica sus | 10 | baixa |  |  | +0% | 10|10|10|10|10|10|10|10|10|10|10|10 |
+| camara hiperbarica sus | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica sus | sem dado |  |  |  |  |  |
 | câmara hiperbárica sus o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica sus sintomas | sem dado |  |  |  |  |  |
@@ -293,9 +293,9 @@
 | quanto custa uma sessão de câmara hiperbárica para que serve | sem dado |  |  |  |  |  |
 | quanto custa uma sessão de câmara hiperbárica df | sem dado |  |  |  |  |  |
 | quanto custa uma sessão de câmara hiperbárica brasília | sem dado |  |  |  |  |  |
-| quantas sessões de câmara hiperbárica | 10 |  |  |  | -33% | 10|10|10|0|10|10|0|0|0|0|10|0 |
+| quantas sessões de câmara hiperbárica | sem dado |  |  |  |  |  |
 | quantas sessões de câmara hiperbáricas | sem dado |  |  |  |  |  |
-| quantas sessoes de camara hiperbarica | 10 |  |  |  | -33% | 10|10|10|0|10|10|0|0|0|0|10|0 |
+| quantas sessoes de camara hiperbarica | sem dado |  |  |  |  |  |
 | o que é quantas sessões de câmara hiperbárica | sem dado |  |  |  |  |  |
 | quantas sessões de câmara hiperbárica o que é | sem dado |  |  |  |  |  |
 | quantas sessões de câmara hiperbárica sintomas | sem dado |  |  |  |  |  |
@@ -304,9 +304,9 @@
 | quantas sessões de câmara hiperbárica para que serve | sem dado |  |  |  |  |  |
 | quantas sessões de câmara hiperbárica df | sem dado |  |  |  |  |  |
 | quantas sessões de câmara hiperbárica brasília | sem dado |  |  |  |  |  |
-| sessão de câmara hiperbárica | 10 | baixa |  |  | +300% | 0|0|0|0|0|0|0|0|0|10|0|10 |
+| sessão de câmara hiperbárica | 10 |  |  |  |  |  |
 | sessão de câmara hiperbáricas | sem dado |  |  |  |  |  |
-| sessao de camara hiperbarica | 10 | baixa |  |  | +300% | 0|0|0|0|0|0|0|0|0|10|0|10 |
+| sessao de camara hiperbarica | 10 |  |  |  |  |  |
 | o que é sessão de câmara hiperbárica | sem dado |  |  |  |  |  |
 | sessão de câmara hiperbárica o que é | sem dado |  |  |  |  |  |
 | sessão de câmara hiperbárica sintomas | sem dado |  |  |  |  |  |
@@ -326,9 +326,9 @@
 | câmara hiperbárica contraindicações para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica contraindicações df | sem dado |  |  |  |  |  |
 | câmara hiperbárica contraindicações brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica efeitos colaterais | 10 |  |  |  | -100% | 0|0|0|0|0|10|0|10|0|0|0|0 |
+| câmara hiperbárica efeitos colaterais | 10 |  |  |  |  |  |
 | câmara hiperbárica efeitos colaterai | sem dado |  |  |  |  |  |
-| camara hiperbarica efeitos colaterais | 10 |  |  |  | -100% | 0|0|0|0|0|10|0|10|0|0|0|0 |
+| camara hiperbarica efeitos colaterais | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica efeitos colaterais | sem dado |  |  |  |  |  |
 | câmara hiperbárica efeitos colaterais o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica efeitos colaterais sintomas | sem dado |  |  |  |  |  |
@@ -337,9 +337,9 @@
 | câmara hiperbárica efeitos colaterais para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica efeitos colaterais df | sem dado |  |  |  |  |  |
 | câmara hiperbárica efeitos colaterais brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica riscos | sem dado |  |  |  |  |  |
-| câmara hiperbárica risco | 10 |  |  |  | -100% | 0|0|10|0|0|10|0|0|0|0|0|0 |
-| camara hiperbarica riscos | sem dado |  |  |  |  |  |
+| câmara hiperbárica riscos | 10 |  |  |  |  |  |
+| câmara hiperbárica risco | 10 |  |  |  |  |  |
+| camara hiperbarica riscos | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica riscos | sem dado |  |  |  |  |  |
 | câmara hiperbárica riscos o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica riscos sintomas | sem dado |  |  |  |  |  |
@@ -348,9 +348,9 @@
 | câmara hiperbárica riscos para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica riscos df | sem dado |  |  |  |  |  |
 | câmara hiperbárica riscos brasília | sem dado |  |  |  |  |  |
-| como funciona a câmara hiperbárica | 10 | baixa |  |  | +71% | 0|10|0|0|10|0|10|0|10|10|10|10 |
+| como funciona a câmara hiperbárica | 10 |  |  |  |  |  |
 | como funciona a câmara hiperbáricas | sem dado |  |  |  |  |  |
-| como funciona a camara hiperbarica | 10 | baixa |  |  | +71% | 0|10|0|0|10|0|10|0|10|10|10|10 |
+| como funciona a camara hiperbarica | 10 |  |  |  |  |  |
 | o que é como funciona a câmara hiperbárica | sem dado |  |  |  |  |  |
 | como funciona a câmara hiperbárica o que é | sem dado |  |  |  |  |  |
 | como funciona a câmara hiperbárica sintomas | sem dado |  |  |  |  |  |
@@ -359,9 +359,9 @@
 | como funciona a câmara hiperbárica para que serve | sem dado |  |  |  |  |  |
 | como funciona a câmara hiperbárica df | sem dado |  |  |  |  |  |
 | como funciona a câmara hiperbárica brasília | sem dado |  |  |  |  |  |
-| câmara monoplace | 10 |  |  |  | -11% | 10|10|10|10|10|0|10|0|10|10|10|0 |
+| câmara monoplace | sem dado |  |  |  |  |  |
 | câmara monoplaces | sem dado |  |  |  |  |  |
-| camara monoplace | 10 |  |  |  | -11% | 10|10|10|10|10|0|10|0|10|10|10|0 |
+| camara monoplace | sem dado |  |  |  |  |  |
 | o que é câmara monoplace | sem dado |  |  |  |  |  |
 | câmara monoplace o que é | sem dado |  |  |  |  |  |
 | câmara monoplace sintomas | sem dado |  |  |  |  |  |
@@ -370,9 +370,9 @@
 | câmara monoplace para que serve | sem dado |  |  |  |  |  |
 | câmara monoplace df | sem dado |  |  |  |  |  |
 | câmara monoplace brasília | sem dado |  |  |  |  |  |
-| câmara multiplace | 10 |  |  |  | -38% | 10|10|10|10|10|20|20|10|10|10|10|0 |
+| câmara multiplace | sem dado |  |  |  |  |  |
 | câmara multiplaces | sem dado |  |  |  |  |  |
-| camara multiplace | 10 |  |  |  | -38% | 10|10|10|10|10|20|20|10|10|10|10|0 |
+| camara multiplace | sem dado |  |  |  |  |  |
 | o que é câmara multiplace | sem dado |  |  |  |  |  |
 | câmara multiplace o que é | sem dado |  |  |  |  |  |
 | câmara multiplace sintomas | sem dado |  |  |  |  |  |
@@ -381,9 +381,9 @@
 | câmara multiplace para que serve | sem dado |  |  |  |  |  |
 | câmara multiplace df | sem dado |  |  |  |  |  |
 | câmara multiplace brasília | sem dado |  |  |  |  |  |
-| oxigenoterapia hiperbárica indicações | sem dado |  |  |  |  |  |
+| oxigenoterapia hiperbárica indicações | 10 |  |  |  |  |  |
 | oxigenoterapia hiperbárica indicaçõe | sem dado |  |  |  |  |  |
-| oxigenoterapia hiperbarica indicacoes | sem dado |  |  |  |  |  |
+| oxigenoterapia hiperbarica indicacoes | 10 |  |  |  |  |  |
 | o que é oxigenoterapia hiperbárica indicações | sem dado |  |  |  |  |  |
 | oxigenoterapia hiperbárica indicações o que é | sem dado |  |  |  |  |  |
 | oxigenoterapia hiperbárica indicações sintomas | sem dado |  |  |  |  |  |
@@ -392,9 +392,9 @@
 | oxigenoterapia hiperbárica indicações para que serve | sem dado |  |  |  |  |  |
 | oxigenoterapia hiperbárica indicações df | sem dado |  |  |  |  |  |
 | oxigenoterapia hiperbárica indicações brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica benefícios | 10 | média |  |  | +20% | 10|0|10|10|10|10|10|0|10|10|10|10 |
+| câmara hiperbárica benefícios | 10 |  |  |  |  |  |
 | câmara hiperbárica benefício | sem dado |  |  |  |  |  |
-| camara hiperbarica beneficios | 10 | média |  |  | +20% | 10|0|10|10|10|10|10|0|10|10|10|10 |
+| camara hiperbarica beneficios | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica benefícios | sem dado |  |  |  |  |  |
 | câmara hiperbárica benefícios o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica benefícios sintomas | sem dado |  |  |  |  |  |
@@ -403,15 +403,15 @@
 | câmara hiperbárica benefícios para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica benefícios df | sem dado |  |  |  |  |  |
 | câmara hiperbárica benefícios brasília | sem dado |  |  |  |  |  |
-| o que é câmara hiperbárica | 10 | baixa |  |  | -43% | 10|10|10|10|0|10|0|10|0|0|0|10 |
+| o que é câmara hiperbárica | 10 |  |  |  |  |  |
 | o que é câmara hiperbáricas | sem dado |  |  |  |  |  |
-| o que e camara hiperbarica | 10 | baixa |  |  | -43% | 10|10|10|10|0|10|0|10|0|0|0|10 |
+| o que e camara hiperbarica | 10 |  |  |  |  |  |
 | o que é o que é câmara hiperbárica | sem dado |  |  |  |  |  |
 | o que é câmara hiperbárica o que é | sem dado |  |  |  |  |  |
 | o que é câmara hiperbárica sintomas | sem dado |  |  |  |  |  |
 | o que é câmara hiperbárica tratamento | sem dado |  |  |  |  |  |
 | o que é câmara hiperbárica preço | sem dado |  |  |  |  |  |
-| o que é câmara hiperbárica para que serve | 10 | média |  |  | +167% | 0|0|0|0|0|0|0|10|0|10|0|10 |
+| o que é câmara hiperbárica para que serve | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica df | sem dado |  |  |  |  |  |
 | o que é câmara hiperbárica brasília | sem dado |  |  |  |  |  |
 | câmara hiperbárica Brasília | sem dado |  |  |  |  |  |
@@ -425,9 +425,9 @@
 | câmara hiperbárica Brasília para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica Brasília df | sem dado |  |  |  |  |  |
 | câmara hiperbárica Brasília brasília | sem dado |  |  |  |  |  |
-| clínica hiperbárica | 10 | alta | R$ 3,05 | R$ 10,78 | +33% | 10|10|10|10|20|10|10|10|10|10|30|10 |
+| clínica hiperbárica | 10 |  |  |  |  |  |
 | clínica hiperbáricas | sem dado |  |  |  |  |  |
-| clinica hiperbarica | 10 | alta | R$ 3,05 | R$ 10,78 | +33% | 10|10|10|10|20|10|10|10|10|10|30|10 |
+| clinica hiperbarica | 10 |  |  |  |  |  |
 | o que é clínica hiperbárica | sem dado |  |  |  |  |  |
 | clínica hiperbárica o que é | sem dado |  |  |  |  |  |
 | clínica hiperbárica sintomas | sem dado |  |  |  |  |  |
@@ -436,9 +436,9 @@
 | clínica hiperbárica para que serve | sem dado |  |  |  |  |  |
 | clínica hiperbárica df | sem dado |  |  |  |  |  |
 | clínica hiperbárica brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica perto de mim | sem dado |  |  |  |  |  |
+| câmara hiperbárica perto de mim | 10 |  |  |  |  |  |
 | câmara hiperbárica perto de mims | sem dado |  |  |  |  |  |
-| camara hiperbarica perto de mim | sem dado |  |  |  |  |  |
+| camara hiperbarica perto de mim | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica perto de mim | sem dado |  |  |  |  |  |
 | câmara hiperbárica perto de mim o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica perto de mim sintomas | sem dado |  |  |  |  |  |
@@ -447,9 +447,9 @@
 | câmara hiperbárica perto de mim para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica perto de mim df | sem dado |  |  |  |  |  |
 | câmara hiperbárica perto de mim brasília | sem dado |  |  |  |  |  |
-| câmara de oxigênio | 10 | baixa |  |  | +0% | 10|10|10|10|10|10|10|10|10|10|10|10 |
+| câmara de oxigênio | 10 |  |  |  |  |  |
 | câmara de oxigênios | sem dado |  |  |  |  |  |
-| camara de oxigenio | 10 | baixa |  |  | +0% | 10|10|10|10|10|10|10|10|10|10|10|10 |
+| camara de oxigenio | 10 |  |  |  |  |  |
 | o que é câmara de oxigênio | sem dado |  |  |  |  |  |
 | câmara de oxigênio o que é | sem dado |  |  |  |  |  |
 | câmara de oxigênio sintomas | sem dado |  |  |  |  |  |
@@ -458,9 +458,9 @@
 | câmara de oxigênio para que serve | sem dado |  |  |  |  |  |
 | câmara de oxigênio df | sem dado |  |  |  |  |  |
 | câmara de oxigênio brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica surdez súbita | 10 |  |  |  | -20% | 0|10|10|10|10|0|0|0|0|10|0|0 |
+| câmara hiperbárica surdez súbita | 10 |  |  |  |  |  |
 | câmara hiperbárica surdez súbitas | sem dado |  |  |  |  |  |
-| camara hiperbarica surdez subita | 10 |  |  |  | -20% | 0|10|10|10|10|0|0|0|0|10|0|0 |
+| camara hiperbarica surdez subita | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica surdez súbita | sem dado |  |  |  |  |  |
 | câmara hiperbárica surdez súbita o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica surdez súbita sintomas | sem dado |  |  |  |  |  |
@@ -469,9 +469,9 @@
 | câmara hiperbárica surdez súbita para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica surdez súbita df | sem dado |  |  |  |  |  |
 | câmara hiperbárica surdez súbita brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica autismo | 0 |  |  |  |  | 0|0|0|0|0|0|0|0|0|0|0|0 |
+| câmara hiperbárica autismo | 10 |  |  |  |  |  |
 | câmara hiperbárica autismos | sem dado |  |  |  |  |  |
-| camara hiperbarica autismo | 0 |  |  |  |  | 0|0|0|0|0|0|0|0|0|0|0|0 |
+| camara hiperbarica autismo | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica autismo | sem dado |  |  |  |  |  |
 | câmara hiperbárica autismo o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica autismo sintomas | sem dado |  |  |  |  |  |
@@ -480,9 +480,9 @@
 | câmara hiperbárica autismo para que serve | sem dado |  |  |  |  |  |
 | câmara hiperbárica autismo df | sem dado |  |  |  |  |  |
 | câmara hiperbárica autismo brasília | sem dado |  |  |  |  |  |
-| câmara hiperbárica estética | 0 |  |  |  |  | 0|0|0|0|0|0|0|0|0|0|0|0 |
+| câmara hiperbárica estética | 10 |  |  |  |  |  |
 | câmara hiperbárica estéticas | sem dado |  |  |  |  |  |
-| camara hiperbarica estetica | 0 |  |  |  |  | 0|0|0|0|0|0|0|0|0|0|0|0 |
+| camara hiperbarica estetica | 10 |  |  |  |  |  |
 | o que é câmara hiperbárica estética | sem dado |  |  |  |  |  |
 | câmara hiperbárica estética o que é | sem dado |  |  |  |  |  |
 | câmara hiperbárica estética sintomas | sem dado |  |  |  |  |  |

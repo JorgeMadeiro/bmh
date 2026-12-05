@@ -36,7 +36,7 @@
 | medicina hiperbárica em belo horizonte | sem dado | 10 | -100% |
 | oxigenoterapia hiperbárica em porto alegre | 0 | 10 | +60% |
 
-## Intenção comercial (199)
+## Intenção comercial (200)
 
 | Busca | Vol. Brasília e DF | Vol. Brasil | Tendência (Brasil) |
 |---|---|---|---|
@@ -59,14 +59,14 @@
 | sessão de hiperbárica | 10 | 390 | -7% |
 | clínica hiperbárica | 10 | 320 | -4% |
 | hiperbárica hospitalar | 10 | 320 | -1% |
+| câmara hiperbárica para cicatrização (e 1 variantes) | 10 | 260 | -6% |
 | hiperbárica em feridas | 10 | 210 | -21% |
 | camaras hiperbarica | 10 | 210 | -1% |
 | camara de oxigenio (e 1 variantes) | 10 | 210 | -22% |
 | oxigenio hiperbárico | 10 | 210 | +17% |
 | camara bariatrica (e 1 variantes) | 10 | 170 | -37% |
-| camara hiperbarica tratamento (e 1 variantes) | 10 | 170 | -12% |
 
-## Intenção informacional (37)
+## Intenção informacional (40)
 
 | Busca | Vol. Brasília e DF | Vol. Brasil | Tendência (Brasil) |
 |---|---|---|---|
@@ -81,20 +81,20 @@
 | câmara hiperbárica benefícios | 10 | 170 | +6% |
 | medicina hiperbarica o que é | 10 | 170 | +9% |
 | câmara hiperbárica contra indicações | 10 | 140 | -29% |
+| o que é oxigenoterapia hiperbarica | 10 | 140 | +20% |
 | camara bariatrica para que serve | 10 | 110 | -13% |
 | oxigenoterapia hiperbárica para que serve | 10 | 110 | +30% |
 | sessão hiperbárica para que serve | 10 | 90 | +17% |
 | medicina hiperbárica para que serve | 10 | 70 | -79% |
 | o que é câmara hiperbárica e qual a sua função | 10 | 70 | -22% |
 | o que é sessão hiperbárica | 10 | 70 | -6% |
+| o que é terapia hiperbarica | 10 | 70 | +2% |
+| o que é tratamento hiperbárica | 10 | 70 | -8% |
 | como funciona câmara hiperbarica | 10 | 50 | +9% |
 | câmara hiperbárica efeitos colaterais | 10 | 40 | -22% |
 | tratamento hiperbarico para que serve | 10 | 40 | -25% |
 | tratamento hiperbárica como funciona | 10 | 40 | -36% |
 | oxigenoterapia hiperbárica o que é | 10 | 30 | -8% |
-| como funciona a câmara hiperbárica (e 1 variantes) | 10 | 20 | -5% |
-| câmara hiperbarica de oxigenio para que serve | 10 | 20 | -5% |
-| câmara hiperbárica indicações | 10 | 20 | -13% |
 
 ## Perguntas reais para a geo-citacao (Passo 2)
 
@@ -109,6 +109,7 @@
 | o que é medicina hiperbárica | definição | 10 | 260 |
 | camara hiperbarica o que é | definição | 10 | 170 |
 | medicina hiperbarica o que é | definição | 10 | 170 |
+| o que é oxigenoterapia hiperbarica | definição | 10 | 140 |
 | camara bariatrica para que serve | definição | 10 | 110 |
 | camara hiperbarica quanto custa | como fazer | 10 | 110 |
 | oxigenoterapia hiperbárica para que serve | definição | 10 | 110 |
@@ -116,6 +117,8 @@
 | medicina hiperbárica para que serve | definição | 10 | 70 |
 | o que é câmara hiperbárica e qual a sua função | definição | 10 | 70 |
 | o que é sessão hiperbárica | definição | 10 | 70 |
+| o que é terapia hiperbarica | definição | 10 | 70 |
+| o que é tratamento hiperbárica | definição | 10 | 70 |
 | como funciona câmara hiperbarica | como fazer | 10 | 50 |
 | quanto custa câmara hiperbárica | como fazer | 10 | 40 |
 | tratamento hiperbarico para que serve | definição | 10 | 40 |
@@ -129,6 +132,7 @@
 | câmara hiperbárica onde encontrar | recomendação | 10 | 10 |
 | maquina hiperbarica para que serve | definição | 10 | 10 |
 | o que é a oxigenoterapia hiperbárica | definição | 10 | 10 |
+| quanto custa o tratamento na câmara hiperbárica | como fazer | 10 | 10 |
 | terapia hiperbarica para que serve | definição | 10 | 10 |
 | camaras hiperbarica para que serve | definição | 0 | 10 |
 | tratamento hiperbarico o que é | definição | 0 | 10 |

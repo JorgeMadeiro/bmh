@@ -19,6 +19,7 @@ Lesões por radioterapia,Cistite e proctite actínica,cistite actínica tardia,c
 Lesões por radioterapia,Cistite e proctite actínica,tratamento para cistite actinica,comercial,,10,10,+0%,radio
 Lesões por radioterapia,Cistite e proctite actínica,cistite actinica hemorragica tratamento,comercial,,0,10,-100%,radio
 Lesões por radioterapia,Cistite e proctite actínica,cistite actinica por radioterapia,comercial,,0,10,+33%,radio
+Lesões por radioterapia,Cistite e proctite actínica,proctite actinica tratamento,comercial,,0,10,+0%,radio
 Lesões por radioterapia,Cistite e proctite actínica,tratamento caseiro para retite actínica,comercial,,0,10,+33%,radio
 Lesões por radioterapia,Radiodermite,radiodermite,comercial,,50,1600,-14%,radio
 Lesões por radioterapia,Radiodermite,radiodermite mama,comercial,,10,110,-7%,radio
@@ -41,6 +42,7 @@ Lesões por radioterapia,Radiodermite,radiodermite tratamento pdf,comercial,,0,1
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos colaterais da radioterapia,,,30,1300,-18%,termo isolado
 Lesões por radioterapia,Efeito tardio da radioterapia,radioterapia efeitos colaterais tardios,informacional,,10,170,-16%,radio
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia pélvica,comercial,,10,90,-2%,radio
+Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia na pelve,comercial,,10,50,-47%,radio
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia,comercial,,10,30,-23%,radio
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia de cabeça e pescoço,comercial,,10,10,-27%,radio
 Lesões por radioterapia,Efeito tardio da radioterapia,efeitos tardios da radioterapia na próstata,comercial,,10,10,+0%,radio
@@ -269,6 +271,7 @@ Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operat�
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",infeccao de ferida operatoria tratamento,comercial,,10,20,+11%,infeccoes
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",ferida na perna infeccionada,comercial,,10,20,-41%,feridas
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",infecção em ferida operatória,comercial,,10,10,-6%,infeccoes
+Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",tratamento infecção de ferida operatória,comercial,,10,10,+0%,infeccoes
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",ferida na perna com infecção,comercial,,10,10,-14%,feridas
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",câmara hiperbárica infecção,comercial,,10,10,-8%,tratamento
 Infecções graves e osteomielite,"Infecção de pele, músculo e ferida operatória",infecção da ferida operatória,comercial,,0,10,+0%,infeccoes
@@ -328,7 +331,6 @@ Feridas e pé diabético,Pé diabético,dedo do pe diabetico,comercial,,10,110,-
 Feridas e pé diabético,Pé diabético,ferida diabetes tratamento,comercial,,10,110,-52%,feridas
 Feridas e pé diabético,Pé diabético,ferida em pé diabetico,comercial,,10,110,-14%,feridas
 Feridas e pé diabético,Pé diabético,ferida perna diabetes,comercial,,10,110,-33%,feridas
-Feridas e pé diabético,Pé diabético,machucados diabetes,comercial,,10,110,-21%,feridas
 Feridas e pé diabético,Pé diabético,ferida diabetes perna,comercial,,10,90,+12%,feridas
 Feridas e pé diabético,Pé diabético,ferida no pé diabetes,comercial,,10,90,-43%,feridas
 Feridas e pé diabético,Pé diabético,calo em pé diabético,comercial,,10,70,+20%,feridas
@@ -845,8 +847,6 @@ Feridas e pé diabético,Ferida que não cicatriza,ferida no ombro que nao sara,
 Feridas e pé diabético,Ferida que não cicatriza,ferida paciente acamado,comercial,,10,20,+9%,feridas
 Feridas e pé diabético,Ferida que não cicatriza,ferida perna nao cicatriza,comercial,,10,20,+0%,feridas
 Feridas e pé diabético,Ferida que não cicatriza,ferida que nunca sara,comercial,,10,20,-17%,feridas
-Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza e sai pus,comercial,,10,20,-43%,feridas
-Feridas e pé diabético,Ferida que não cicatriza,ferida que não cicatriza nome,comercial,,10,20,-11%,feridas
 Feridas e pé diabético,Ferida que não cicatriza,bom para cicatrização de feridas,comercial,,10,10,+14%,feridas
 Feridas e pé diabético,Ferida que não cicatriza,bom para ferida,comercial,,10,10,+0%,feridas
 Feridas e pé diabético,Ferida que não cicatriza,cicatricure ferida aberta,comercial,,10,10,+0%,feridas
@@ -895,11 +895,12 @@ Feridas e pé diabético,Curativo e cicatrização,cicatrizacao,comercial,,10,48
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por primeira intenção,comercial,,10,390,-20%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de arranhões,comercial,,10,320,+44%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por terceira intenção,comercial,,10,320,+10%,feridas
+Feridas e pé diabético,Curativo e cicatrização,câmara hiperbárica para cicatrização,comercial,,10,260,-6%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrização joelho ralado,comercial,,10,210,+18%,feridas
 Feridas e pé diabético,Curativo e cicatrização,machucado demorando para cicatrizar,comercial,,10,170,-28%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrização de primeira intenção,comercial,,10,140,-25%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrização lenta,comercial,,10,140,-20%,feridas
-Feridas e pé diabético,Curativo e cicatrização,curativo hiperbárica,comercial,,10,140,+2%,tratamento
+Feridas e pé diabético,Curativo e cicatrização,curativo hiperbárica,comercial,,10,140,+2%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrização por primeira e segunda intenção,comercial,,10,110,+23%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrizacao da pele,comercial,,10,90,+15%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrizacao rapida,comercial,,10,90,-26%,feridas
@@ -945,8 +946,7 @@ Feridas e pé diabético,Curativo e cicatrização,cicatrização rapida de mach
 Feridas e pé diabético,Curativo e cicatrização,corte profundo cicatrização,comercial,,10,10,+0%,feridas
 Feridas e pé diabético,Curativo e cicatrização,curativo especial para erisipela,comercial,,10,10,-8%,feridas
 Feridas e pé diabético,Curativo e cicatrização,curativo simples e especial,comercial,,10,10,-8%,feridas
-Feridas e pé diabético,Curativo e cicatrização,câmara hiperbárica para cicatrização,comercial,,10,10,+23%,tratamento
-Feridas e pé diabético,Curativo e cicatrização,camara hiperbarica cicatrização,comercial,,10,10,+54%,tratamento
+Feridas e pé diabético,Curativo e cicatrização,câmara hiperbárica cicatrização,comercial,,10,10,+54%,feridas
 Feridas e pé diabético,Curativo e cicatrização,cicatrização câmara hiperbárica,comercial,,0,10,+33%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,oxigenoterapia hiperbárica sus,comercial,,10,50,-41%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,Convênio e plano de saúde,câmara hiperbárica convênio,comercial,,10,30,-27%,tratamento
@@ -986,6 +986,7 @@ Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,preço sessão camar
 Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,tratamento camara hiperbarica preço,comercial,,10,20,-40%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,camara hiperbarica preço equipamento,comercial,,10,10,-25%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,custo camara hiperbarica,comercial,,10,10,+0%,tratamento
+Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,quanto custa o tratamento na câmara hiperbárica,comercial,como fazer,10,10,+0%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,valor da sessão de oxigenoterapia hiperbárica,comercial,,10,10,+7%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,câmara hiperbárica preço sessão 2022,comercial,,0,10,-33%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,Preço da sessão,camara hiperbarica preço do tratamento,comercial,,0,10,+300%,tratamento
@@ -1027,11 +1028,14 @@ Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara hiper
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,câmara hiperbárica benefícios,informacional,,10,170,+6%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,medicina hiperbarica o que é,informacional,definição,10,170,+9%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento em camara hiperbarica,comercial,,10,170,-12%,tratamento
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é oxigenoterapia hiperbarica,informacional,definição,10,140,+20%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,camara bariatrica para que serve,informacional,definição,10,110,-13%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,oxigenoterapia hiperbárica para que serve,informacional,definição,10,110,+30%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com camara hiperbarica,comercial,,10,90,-45%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,medicina hiperbárica para que serve,informacional,definição,10,70,-79%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é câmara hiperbárica e qual a sua função,informacional,definição,10,70,-22%,tratamento
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é terapia hiperbarica,informacional,definição,10,70,+2%,tratamento
+Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,o que é tratamento hiperbárica,informacional,definição,10,70,-8%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento camara hiperbarica,comercial,,10,40,-22%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento com hiperbarica,comercial,,10,40,+10%,tratamento
 Oxigenoterapia hiperbárica: o tratamento,O que é e para que serve,tratamento hiperbarico para que serve,informacional,definição,10,40,-25%,tratamento
@@ -1218,7 +1222,6 @@ Oxigenoterapia hiperbárica: o tratamento,Câmara hiperbárica e oxigenoterapia 
 ,(sem tema),machucado na perna que não sara,comercial,,10,110,-28%,feridas
 ,(sem tema),lpp sacral grau 2,comercial,,10,90,+17%,feridas
 ,(sem tema),machucado no dedo que nao sara,comercial,,10,90,+49%,feridas
-,(sem tema),machucado que nao sara,comercial,,10,90,-19%,feridas
 ,(sem tema),radiodermites,comercial,,10,90,-48%,radio
 ,(sem tema),camera interbarica,comercial,,10,70,-5%,tratamento
 ,(sem tema),corte cicatrizando,comercial,,10,70,-5%,feridas

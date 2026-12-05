@@ -1,6 +1,6 @@
 # Lacunas de SEO e GEO: Brasília Medicina Hiperbárica (hiperbaricabrasilia.com.br)
 
-> 05/12/2026, `python3 ~/Downloads/Central_Claude/scripts/seo-lacunas.py bmh`, depois do mapa de temas (`saidas/seo-mapa-de-temas-2026-12-05.md`). Lista COMPLETA: toda busca com volume (DF e Brasil lado a lado) que o site não cobre ou cobre mal. Site lido pela API pública do WordPress, com o texto de 12 páginas e posts. Cobertura: **título/H1** (as palavras da busca estão no título, no endereço ou no H1), **subtítulo** (só num H2 ou H3), **só no texto** (cobre mal) e **não cobre**. As duas últimas são lacuna. Busca de outra cidade e de concorrente fica fora. Tudo é proposta: nada foi publicado.
+> 05/12/2026, `python3 ~/Downloads/Central_Claude/scripts/seo-lacunas.py bmh`, depois do mapa de temas (`saidas/seo-mapa-de-temas-2026-12-05.md`). Lista COMPLETA: toda busca com volume (DF e Brasil lado a lado) que o site não cobre ou cobre mal. Site lido pela API pública do WordPress, com o texto de 12 páginas e posts. Cobertura: **título/H1** (as palavras da busca estão no título, no endereço ou no H1), **subtítulo** (só num H2 ou H3), **só no texto** (cobre mal) e **não cobre**. As duas últimas são lacuna. Busca de outra cidade e de concorrente fica fora. Tudo é proposta: nada foi publicado. Volumes lidos da tabela bmh do n8n (fluxo do planejador mensal, mês 2026-12, 2196 linhas, pelo API do n8n (Mac)), com a regra do planejador da pasta.
 
 > Regras da pasta: Indicação só da lista aceita (UHMS e CFM: pós-operatório com retalho ou enxerto comprometido, feridas e pé diabético, lesões por radioterapia, infecções graves de pele e músculo, osteomielite, acidente de mergulho); sem tom de estética; sem plantão; CFM é aviso. No planejador da BMH, a região DF soma Brasília e Distrito Federal.
 
@@ -10,13 +10,13 @@ Buscas com volume e onde o site as cobre (contagem de buscas; a soma de volume r
 
 | Área | Título/H1 | Subtítulo | Só no texto | Não cobre | Volume DF em lacuna | Volume Brasil em lacuna |
 |---|---|---|---|---|---|---|
-| Lesões por radioterapia | 0 | 0 | 0 | 45 | 610 | 13.240 |
-| Infecções graves e osteomielite | 0 | 0 | 30 | 180 | 5.260 | 177.130 |
+| Lesões por radioterapia | 0 | 0 | 0 | 47 | 620 | 13.300 |
+| Infecções graves e osteomielite | 0 | 0 | 30 | 181 | 5.270 | 177.140 |
 | Mergulho | 0 | 0 | 3 | 6 | 440 | 11.220 |
-| Pós-operatório de cirurgia plástica | 2 | 0 | 0 | 10 | 90 | 590 |
-| Feridas e pé diabético | 17 | 2 | 150 | 442 | 7.500 | 150.040 |
-| Oxigenoterapia hiperbárica: o tratamento | 12 | 0 | 80 | 107 | 2.270 | 35.910 |
-| (sem tema) | 0 | 0 | 2 | 80 | 1.220 | 27.710 |
+| Pós-operatório de cirurgia plástica | 2 | 1 | 0 | 9 | 80 | 540 |
+| Feridas e pé diabético | 23 | 30 | 117 | 438 | 6.160 | 97.390 |
+| Oxigenoterapia hiperbárica: o tratamento | 21 | 19 | 61 | 101 | 1.420 | 15.240 |
+| (sem tema) | 0 | 0 | 2 | 79 | 1.210 | 27.620 |
 
 ## As 30 lacunas maiores
 
@@ -24,34 +24,34 @@ Buscas com volume e onde o site as cobre (contagem de buscas; a soma de volume r
 |---|---|---|---|---|---|---|
 | 1 | doença osteomielite | 1.300 | 49.500 | Osteomielite | só no texto | post novo sobre osteomielite |
 | 2 | síndrome de fournier | 880 | 49.500 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante |
-| 3 | curativo | 480 | 27.100 | Curativo e cicatrização | só no texto | post novo sobre curativo e cicatrização |
-| 4 | gangrena | 480 | 22.200 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante |
-| 5 | escara | 390 | 12.100 | Escara e lesão por pressão | só no texto | post novo sobre escara e lesão por pressão |
-| 6 | oxigenoterapia | 390 | 12.100 | Câmara hiperbárica e oxigenoterapia (geral) | só no texto | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| 7 | úlcera venosa | 260 | 12.100 | Úlcera venosa e ferida na perna | não cobre | post novo sobre úlcera venosa e ferida na perna |
-| 8 | barotrauma | 320 | 8.100 | Doença descompressiva e embolia | não cobre | post novo sobre doença descompressiva e embolia |
-| 9 | osteomielite o que é | 210 | 9.900 | Osteomielite | só no texto | post novo sobre osteomielite (entra como H2) |
-| 10 | osteonecrose | 170 | 6.600 | Osteorradionecrose | não cobre | post novo sobre osteorradionecrose |
-| 11 | fascite necrosante | 110 | 4.400 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
-| 12 | oxigenoterapia hiperbárica | 140 | 2.900 | Câmara hiperbárica e oxigenoterapia (geral) | só no texto | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| 13 | síndrome de fournier imagens | 90 | 4.400 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
-| 14 | escara feridas | 90 | 4.400 | Escara e lesão por pressão | só no texto | post novo sobre escara e lesão por pressão (entra como H2) |
-| 15 | câmara hiperbarica para que serve | 90 | 2.900 | O que é e para que serve | só no texto | página nova com "câmara hiperbarica para que serve" no título (o conteúdo do tema, /indicacao/, fala de outro recorte) |
-| 16 | osteomielite crônica | 70 | 3.600 | Osteomielite | só no texto | post novo sobre osteomielite |
-| 17 | escaras o que é | 50 | 4.400 | Escara e lesão por pressão | só no texto | post novo sobre escara e lesão por pressão (entra como H2) |
-| 18 | sindrome fournier | 70 | 2.900 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
-| 19 | câmara hiperbárica valor | 70 | 2.400 | Preço da sessão | só no texto | página nova sobre preço da sessão |
-| 20 | ulcera varicosa | 50 | 3.600 | Úlcera venosa e ferida na perna | não cobre | post novo sobre úlcera venosa e ferida na perna (entra como H2) |
-| 21 | síndrome de fournier como pega | 50 | 2.900 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
-| 22 | osteomielite tem cura | 50 | 2.400 | Osteomielite | não cobre | post novo sobre osteomielite (entra como H2) |
-| 23 | lesão por pressão | 50 | 2.400 | Escara e lesão por pressão | não cobre | post novo sobre escara e lesão por pressão |
-| 24 | cicatrização por segunda intenção | 50 | 1.900 | Curativo e cicatrização | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
-| 25 | ferida infeccionada | 40 | 2.400 | Infecção de pele, músculo e ferida operatória | não cobre | post novo sobre infecção de pele, músculo e ferida operatória |
-| 26 | escara nas costas | 70 | 880 | Escara e lesão por pressão | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| 27 | radiodermite | 50 | 1.600 | Radiodermite | não cobre | post novo sobre radiodermite |
-| 28 | ferida de diabete | 40 | 1.900 | Ferida que não cicatriza | só no texto | ajustar título e H1 de /feridas-que-nao-cicatrizam/ |
-| 29 | escara sacral | 50 | 1.300 | Escara e lesão por pressão | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| 30 | medicina hiperbárica | 50 | 1.300 | Câmara hiperbárica e oxigenoterapia (geral) | só no texto | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
+| 3 | gangrena | 480 | 22.200 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante |
+| 4 | úlcera venosa | 260 | 12.100 | Úlcera venosa e ferida na perna | não cobre | post novo sobre úlcera venosa e ferida na perna |
+| 5 | barotrauma | 320 | 8.100 | Doença descompressiva e embolia | não cobre | post novo sobre doença descompressiva e embolia |
+| 6 | osteomielite o que é | 210 | 9.900 | Osteomielite | só no texto | post novo sobre osteomielite (entra como H2) |
+| 7 | osteonecrose | 170 | 6.600 | Osteorradionecrose | não cobre | post novo sobre osteorradionecrose |
+| 8 | fascite necrosante | 110 | 4.400 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
+| 9 | síndrome de fournier imagens | 90 | 4.400 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
+| 10 | osteomielite crônica | 70 | 3.600 | Osteomielite | só no texto | post novo sobre osteomielite |
+| 11 | sindrome fournier | 70 | 2.900 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
+| 12 | câmara hiperbárica valor | 70 | 2.400 | Preço da sessão | só no texto | página nova sobre preço da sessão |
+| 13 | ulcera varicosa | 50 | 3.600 | Úlcera venosa e ferida na perna | não cobre | post novo sobre úlcera venosa e ferida na perna (entra como H2) |
+| 14 | síndrome de fournier como pega | 50 | 2.900 | Gangrena e fascite necrosante | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
+| 15 | osteomielite tem cura | 50 | 2.400 | Osteomielite | não cobre | post novo sobre osteomielite (entra como H2) |
+| 16 | lesão por pressão | 50 | 2.400 | Escara e lesão por pressão | não cobre | post novo sobre escara e lesão por pressão |
+| 17 | cicatrização por segunda intenção | 50 | 1.900 | Curativo e cicatrização | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
+| 18 | ferida infeccionada | 40 | 2.400 | Infecção de pele, músculo e ferida operatória | não cobre | post novo sobre infecção de pele, músculo e ferida operatória |
+| 19 | escara nas costas | 70 | 880 | Escara e lesão por pressão | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
+| 20 | radiodermite | 50 | 1.600 | Radiodermite | não cobre | post novo sobre radiodermite |
+| 21 | ferida de diabete | 40 | 1.900 | Ferida que não cicatriza | só no texto | ajustar título e H1 de /feridas-que-nao-cicatrizam/ |
+| 22 | escara sacral | 50 | 1.300 | Escara e lesão por pressão | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
+| 23 | medicina hiperbárica | 50 | 1.300 | Câmara hiperbárica e oxigenoterapia (geral) | só no texto | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
+| 24 | escara na pele | 30 | 2.400 | Escara e lesão por pressão | só no texto | post novo sobre escara e lesão por pressão (entra como H2) |
+| 25 | infecção no osso | 40 | 1.600 | Osteomielite | só no texto | post novo sobre osteomielite (entra como H2) |
+| 26 | infecção dos ossos | 40 | 1.600 | Infecção de pele, músculo e ferida operatória | só no texto | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
+| 27 | embolia gasosa | 40 | 1.600 | Doença descompressiva e embolia | não cobre | post novo sobre doença descompressiva e embolia |
+| 28 | doença descompressiva | 40 | 1.300 | Doença descompressiva e embolia | só no texto | post novo sobre doença descompressiva e embolia (entra como H2) |
+| 29 | ferida na perna | 30 | 1.900 | Úlcera venosa e ferida na perna | só no texto | post novo sobre úlcera venosa e ferida na perna |
+| 30 | feridas aberta | 30 | 1.600 | Ferida que não cicatriza | só no texto | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 
 ## Páginas e posts que faltam (título e H1 sugeridos)
 
@@ -62,15 +62,15 @@ Tema com volume sem página nem post próprio, ou só com post quando a busca pe
 | Infecções graves e osteomielite | Osteomielite | 3.070 | 79.990 | post novo | Osteomielite o que é? | 97 |
 | Infecções graves e osteomielite | Gangrena e fascite necrosante | 1.990 | 92.640 | post novo | Síndrome de fournier como pega? | 88 |
 | Feridas e pé diabético | Escara e lesão por pressão | 2.380 | 45.910 | post novo | Escaras o que é? | 81 |
-| Feridas e pé diabético | Curativo e cicatrização | 1.060 | 33.500 | post novo | Curativo | 59 |
+| Feridas e pé diabético | Curativo e cicatrização | 1.060 | 33.750 | post novo | Curativo | 59 |
 | Feridas e pé diabético | Úlcera venosa e ferida na perna | 820 | 25.090 | post novo | Ferida na perna o que pode ser? | 52 |
 | Mergulho | Doença descompressiva e embolia | 420 | 11.110 | post novo | Barotrauma | 36 |
 | Oxigenoterapia hiperbárica: o tratamento | Preço da sessão | 350 | 4.960 | página nova | Câmara hiperbárica valor em Brasília: câmara hiperbárica preço e quanto custa uma sessão de câmara hiperbárica | 30 |
 | Lesões por radioterapia | Osteorradionecrose | 240 | 7.740 | post novo | Osteonecrose | 28 |
-| Infecções graves e osteomielite | Infecção de pele, músculo e ferida operatória | 200 | 4.500 | post novo | Infecção de ferida operatória | 24 |
+| Infecções graves e osteomielite | Infecção de pele, músculo e ferida operatória | 210 | 4.510 | post novo | Infecção de ferida operatória | 25 |
 | Lesões por radioterapia | Radiodermite | 190 | 2.360 | post novo | Radiodermite o que é? | 21 |
-| Lesões por radioterapia | Cistite e proctite actínica | 100 | 1.520 | post novo | Cistite actínica o que é? | 16 |
-| Lesões por radioterapia | Efeito tardio da radioterapia | 80 | 1.620 | post novo | Efeitos colaterais da radioterapia | 15 |
+| Lesões por radioterapia | Cistite e proctite actínica | 100 | 1.530 | post novo | Cistite actínica o que é? | 16 |
+| Lesões por radioterapia | Efeito tardio da radioterapia | 90 | 1.670 | post novo | Efeitos colaterais da radioterapia | 16 |
 | Oxigenoterapia hiperbárica: o tratamento | Número e duração das sessões | 80 | 1.350 | post novo | Sessão hiperbárica para que serve? | 15 |
 | Oxigenoterapia hiperbárica: o tratamento | Como funciona e tipos de câmara | 70 | 540 | post novo | Camara hiperbárica como funciona? | 12 |
 | Pós-operatório de cirurgia plástica | Necrose e sofrimento de retalho | 50 | 480 | post novo | Necrose abdominoplastia | 11 |
@@ -80,14 +80,14 @@ Tema com volume sem página nem post próprio, ou só com post quando a busca pe
 
 Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada serviço com página, uma pergunta de recomendação no modelo "onde fazer" (marcada "modelo"). "No fluxo" = o tema já é medido pelo fluxo mensal (perguntas atuais lidas de `Jorge_Claude_VsCode/scripts/n8n/geo-citacao.py`). Marcadas com "medir" = proposta para o fluxo, por área: até 2 de recomendação, até 2 de definição, até 1 de como fazer, até 1 de comparação (no máximo 2 por tema).
 
-**Proposta: medir 19 perguntas por mês para esta marca** (hoje 15). Custo aproximado no ChatGPT e no Gemini: US$ 0,32 por mês (hoje cerca de US$ 0,25 por 15).
+**Proposta: medir 19 perguntas por mês para esta marca** (hoje 19). Custo aproximado no ChatGPT e no Gemini: US$ 0,32 por mês (hoje cerca de US$ 0,25 por 15).
 
 ### Lesões por radioterapia (2 perguntas)
 
 | Pergunta | Tipo | DF | Brasil | Tema | Quem responde | Fluxo |
 |---|---|---|---|---|---|---|
-| Radiodermite o que é? | definição | 10 | 50 | Radiodermite | falta post (informacional) sobre radiodermite (falta) | medir |
-| Cistite actínica o que é? | definição | 10 | 10 | Cistite e proctite actínica | falta post (informacional) sobre cistite e proctite actínica (falta) | medir |
+| Radiodermite o que é? | definição | 10 | 50 | Radiodermite | falta post (informacional) sobre radiodermite (falta) | medir, no fluxo |
+| Cistite actínica o que é? | definição | 10 | 10 | Cistite e proctite actínica | falta post (informacional) sobre cistite e proctite actínica (falta) | medir, no fluxo |
 
 ### Infecções graves e osteomielite (13 perguntas)
 
@@ -111,14 +111,14 @@ Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada 
 
 | Pergunta | Tipo | DF | Brasil | Tema | Quem responde | Fluxo |
 |---|---|---|---|---|---|---|
-| Onde fazer atestado médico para mergulho em Brasília? (modelo) | recomendação | s/d | s/d | Aptidão para mergulho | falta página comercial sobre aptidão para mergulho (falta) | medir |
+| Onde fazer atestado médico para mergulho em Brasília? (modelo) | recomendação | s/d | s/d | Aptidão para mergulho | falta página comercial sobre aptidão para mergulho (falta) | medir, no fluxo |
 
 ### Pós-operatório de cirurgia plástica (5 perguntas)
 
 | Pergunta | Tipo | DF | Brasil | Tema | Quem responde | Fluxo |
 |---|---|---|---|---|---|---|
 | Onde fazer câmara hiperbárica cirurgia plástica em Brasília? (modelo) | recomendação | 10 | 20 | Pós-operatório e cirurgia plástica (geral) | página https://hiperbaricabrasilia.com.br/pos-operatorio-cirurgia-plastica/ | medir, no fluxo |
-| Onde fazer câmara hiperbárica abdominoplastia em Brasília? (modelo) | recomendação | s/d | s/d | Hiperbárica na abdominoplastia | falta página comercial sobre hiperbárica na abdominoplastia (falta) | medir |
+| Onde fazer câmara hiperbárica abdominoplastia em Brasília? (modelo) | recomendação | s/d | s/d | Hiperbárica na abdominoplastia | falta página comercial sobre hiperbárica na abdominoplastia (falta) | medir, no fluxo |
 | Onde fazer câmara hiperbárica lipoaspiração em Brasília? (modelo) | recomendação | s/d | s/d | Hiperbárica na lipoaspiração | falta página comercial sobre hiperbárica na lipoaspiração (falta) |  |
 | Onde fazer câmara hiperbárica mamoplastia em Brasília? (modelo) | recomendação | s/d | s/d | Hiperbárica na mamoplastia e mastopexia | falta página comercial sobre hiperbárica na mamoplastia e mastopexia (falta) |  |
 | Onde fazer câmara hiperbárica lifting em Brasília? (modelo) | recomendação | s/d | s/d | Hiperbárica no lifting facial | falta página comercial sobre hiperbárica no lifting facial (falta) |  |
@@ -157,7 +157,7 @@ Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada 
 | Ferida exposta como tratar? | como fazer | 10 | 10 | Ferida que não cicatriza | página https://hiperbaricabrasilia.com.br/feridas-que-nao-cicatrizam/ | , no fluxo |
 | Ferida no labio como curar rapido? | como fazer | 10 | 10 | Ferida que não cicatriza | página https://hiperbaricabrasilia.com.br/feridas-que-nao-cicatrizam/ | , no fluxo |
 
-### Oxigenoterapia hiperbárica: o tratamento (37 perguntas)
+### Oxigenoterapia hiperbárica: o tratamento (40 perguntas)
 
 | Pergunta | Tipo | DF | Brasil | Tema | Quem responde | Fluxo |
 |---|---|---|---|---|---|---|
@@ -174,6 +174,7 @@ Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada 
 | O que é medicina hiperbárica? | definição | 10 | 260 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
 | Camara hiperbarica o que é? | definição | 10 | 170 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
 | Medicina hiperbarica o que é? | definição | 10 | 170 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
+| O que é oxigenoterapia hiperbarica? | definição | 10 | 140 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
 | Camara hiperbarica quanto custa? | como fazer | 10 | 110 | Preço da sessão | falta página comercial sobre preço da sessão (falta) | , no fluxo |
 | Camara bariatrica para que serve? | definição | 10 | 110 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
 | Oxigenoterapia hiperbárica para que serve? | definição | 10 | 110 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
@@ -181,6 +182,8 @@ Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada 
 | O que é sessão hiperbárica? | definição | 10 | 70 | Número e duração das sessões | falta post (informacional) sobre número e duração das sessões (falta) | , no fluxo |
 | Medicina hiperbárica para que serve? | definição | 10 | 70 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
 | O que é câmara hiperbárica e qual a sua função? | definição | 10 | 70 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
+| O que é terapia hiperbarica? | definição | 10 | 70 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
+| O que é tratamento hiperbárica? | definição | 10 | 70 | O que é e para que serve | página https://hiperbaricabrasilia.com.br/indicacao/ | , no fluxo |
 | Como funciona câmara hiperbarica? | como fazer | 10 | 50 | Como funciona e tipos de câmara | falta post (informacional) sobre como funciona e tipos de câmara (falta) | , no fluxo |
 | Quanto custa câmara hiperbárica? | como fazer | 10 | 40 | Preço da sessão | falta página comercial sobre preço da sessão (falta) | , no fluxo |
 | Tratamento hiperbárica como funciona? | como fazer | 10 | 40 | Como funciona e tipos de câmara | falta post (informacional) sobre como funciona e tipos de câmara (falta) | , no fluxo |
@@ -201,16 +204,16 @@ Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada 
 
 ## Termos desconhecidos (sem dado ou com 10, o piso, no DF)
 
-45 termos sozinhos vieram sem dado ou com 10 no DF. Tentei variações (singular e plural, sem acento, "o que é", "sintomas", "tratamento", "preço", "para que serve", "df", "brasília" e sinônimos populares) pelo planejador da pasta, o Brasil quando o DF não tem, e as buscas reais da marca (bmh.csv). Resolvidos: 1.
+45 termos sozinhos vieram sem dado ou com 10 no DF. Tentei variações (singular e plural, sem acento, "o que é", "sintomas", "tratamento", "preço", "para que serve", "df", "brasília" e sinônimos populares) pelo planejador da pasta, o Brasil quando o DF não tem, e as buscas reais da marca (sem fonte de busca real nesta pasta). Resolvidos: 0.
 
 | Termo | Tema | DF / Brasil | Melhor variação | DF / Brasil da variação | Resultado |
 |---|---|---|---|---|---|
-| cistite actínica | Cistite e proctite actínica | 10 / 260 | cistite actínica | 20 / 720 | resolvido: "cistite actínica" tem 20 no DF |
-| o que é câmara hiperbárica | O que é e para que serve | 10 / 720 | o que é câmara hiperbárica | 10 / 720 | só no Brasil: no DF fica abaixo do piso do Planejador (10); nas buscas reais da marca: 5077 exibições (7 buscas, perfil do Google, 2 unidades (jun a nov/2026)) |
+| o que é câmara hiperbárica | O que é e para que serve | 10 / 720 | o que é câmara hiperbárica | 10 / 720 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | úlcera diabética | Pé diabético | 10 / 590 | úlcera diabética | 10 / 590 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
-| clínica hiperbárica | Onde fazer em Brasília (Asa Sul e Taguatinga) | 10 / 320 | clínica hiperbárica | 10 / 590 | só no Brasil: no DF fica abaixo do piso do Planejador (10); nas buscas reais da marca: 180 exibições (9 buscas, perfil do Google, 2 unidades (jun a nov/2026)) |
 | proctite actínica | Cistite e proctite actínica | 10 / 320 | proctite actínica | 10 / 320 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
+| clínica hiperbárica | Onde fazer em Brasília (Asa Sul e Taguatinga) | 10 / 320 | clínica hiperbárica | 10 / 320 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | câmara hiperbárica perto de mim | Onde fazer em Brasília (Asa Sul e Taguatinga) | 10 / 320 | câmara hiperbárica perto de mim | 10 / 320 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
+| cistite actínica | Cistite e proctite actínica | 10 / 260 | cistite actínica | 10 / 260 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | necrose abdominoplastia | Necrose e sofrimento de retalho | 10 / 260 | necrose abdominoplastia | 10 / 260 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | câmara de oxigênio | Câmara hiperbárica e oxigenoterapia (geral) | 10 / 210 | câmara de oxigênio | 10 / 210 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | infecção de ferida operatória | Infecção de pele, músculo e ferida operatória | 10 / 170 | infecção de ferida operatória | 10 / 170 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
@@ -225,14 +228,11 @@ Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada 
 | câmara hiperbárica convênio | Convênio e plano de saúde | 10 / 30 | câmara hiperbárica convênio | 10 / 30 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | câmara hiperbárica estética | fora da lista: a pasta barra | 10 / 30 | câmara hiperbárica estética | 10 / 30 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | medicina do mergulho | Mergulho (geral) | 10 / 20 | medicina do mergulho | 10 / 20 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
-| câmara hiperbárica pós operatório | Pós-operatório e cirurgia plástica (geral) | 10 / 10 | câmara hiperbárica pós operatório | 10 / 20 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | câmara hiperbárica cirurgia plástica | Pós-operatório e cirurgia plástica (geral) | 10 / 20 | câmara hiperbárica cirurgia plástica | 10 / 20 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | câmara hiperbárica plano de saúde | Convênio e plano de saúde | 10 / 20 | câmara hiperbárica plano de saúde | 10 / 20 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
-| câmara monoplace | Como funciona e tipos de câmara | s/d / s/d | câmara monoplace | 10 / 20 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
-| câmara multiplace | Como funciona e tipos de câmara | s/d / s/d | câmara multiplace | 10 / 20 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | necrose mamoplastia | Necrose e sofrimento de retalho | 10 / 10 | necrose mamoplastia | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
-| quantas sessões de câmara hiperbárica | Número e duração das sessões | s/d / s/d | quantas sessões de câmara hiperbárica | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
-| câmara hiperbárica riscos | Segurança, riscos e contraindicações | 10 / 10 | câmara hiperbárica risco | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
+| câmara hiperbárica pós operatório | Pós-operatório e cirurgia plástica (geral) | 10 / 10 | câmara hiperbárica pós operatório | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
+| câmara hiperbárica riscos | Segurança, riscos e contraindicações | 10 / 10 | câmara hiperbárica riscos | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | oxigenoterapia hiperbárica indicações | O que é e para que serve | 10 / 10 | oxigenoterapia hiperbárica indicações | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | câmara hiperbárica surdez súbita | fora da lista da pasta: só informação | 10 / 10 | câmara hiperbárica surdez súbita | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
 | câmara hiperbárica autismo | fora da lista: a pasta barra | 10 / 10 | câmara hiperbárica autismo | 10 / 10 | só no Brasil: no DF fica abaixo do piso do Planejador (10) |
@@ -247,15 +247,18 @@ Todas as perguntas reais (buscas em forma de pergunta, com volume) e, para cada 
 | oxigenoterapia hiperbárica pós operatório | Pós-operatório e cirurgia plástica (geral) | s/d / s/d | oxigenoterapia hiperbárica pós operatório | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
 | câmara hiperbárica pé diabético | Pé diabético | s/d / s/d | câmara hiperbárica pé diabético | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
 | quanto custa uma sessão de câmara hiperbárica | Preço da sessão | s/d / s/d | quanto custa uma sessão de câmara hiperbárica | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
+| quantas sessões de câmara hiperbárica | Número e duração das sessões | s/d / s/d | quantas sessões de câmara hiperbárica | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
 | câmara hiperbárica contraindicações | Segurança, riscos e contraindicações | s/d / s/d | câmara hiperbárica contraindicações | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
-| câmara hiperbárica Brasília | Onde fazer em Brasília (Asa Sul e Taguatinga) | s/d / s/d | câmara hiperbárica Brasília | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador; nas buscas reais da marca: 388 exibições (11 buscas, perfil do Google, 2 unidades (jun a nov/2026)) |
+| câmara monoplace | Como funciona e tipos de câmara | s/d / s/d | câmara monoplace | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
+| câmara multiplace | Como funciona e tipos de câmara | s/d / s/d | câmara multiplace | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
+| câmara hiperbárica Brasília | Onde fazer em Brasília (Asa Sul e Taguatinga) | s/d / s/d | câmara hiperbárica Brasília | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
 | câmara hiperbárica atletas | fora da lista: a pasta barra | s/d / s/d | câmara hiperbárica atletas | s/d / s/d | segue sem dado: busca rara, abaixo do piso do Planejador |
 
 ## Lista completa das lacunas, por área e tema
 
 Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e todas as buscas com volume que o site não cobre ou cobre mal.
 
-### Lesões por radioterapia (45 lacunas)
+### Lesões por radioterapia (47 lacunas)
 
 **Osteorradionecrose** (DF 240 · Brasil 7.740; sem página nem post do tema)
 
@@ -293,7 +296,7 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | radiodermite pdf | 0 | 10 | não cobre | post novo sobre radiodermite (entra como H2) |
 | radiodermite tratamento pdf | 0 | 10 | não cobre | post novo sobre radiodermite (entra como H2) |
 
-**Cistite e proctite actínica** (DF 100 · Brasil 1.520; sem página nem post do tema)
+**Cistite e proctite actínica** (DF 100 · Brasil 1.530; sem página nem post do tema)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
@@ -308,21 +311,23 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | cistite actínica tardia | 10 | 10 | não cobre | post novo sobre cistite e proctite actínica (entra como H2) |
 | cistite actinica hemorragica tratamento | 0 | 10 | não cobre | post novo sobre cistite e proctite actínica (entra como H2) |
 | cistite actinica por radioterapia | 0 | 10 | não cobre | post novo sobre cistite e proctite actínica (entra como H2) |
+| proctite actinica tratamento | 0 | 10 | não cobre | post novo sobre cistite e proctite actínica (entra como H2) |
 | tratamento caseiro para retite actínica | 0 | 10 | não cobre | post novo sobre cistite e proctite actínica (entra como H2) |
 
-**Efeito tardio da radioterapia** (DF 80 · Brasil 1.620; sem página nem post do tema)
+**Efeito tardio da radioterapia** (DF 90 · Brasil 1.670; sem página nem post do tema)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
 | efeitos colaterais da radioterapia | 30 | 1.300 | não cobre | post novo sobre efeito tardio da radioterapia |
 | radioterapia efeitos colaterais tardios | 10 | 170 | não cobre | post novo sobre efeito tardio da radioterapia (entra como H2) |
 | efeitos tardios da radioterapia pélvica | 10 | 90 | não cobre | post novo sobre efeito tardio da radioterapia (entra como H2) |
+| efeitos tardios da radioterapia na pelve | 10 | 50 | não cobre | post novo sobre efeito tardio da radioterapia (entra como H2) |
 | efeitos tardios da radioterapia | 10 | 30 | não cobre | post novo sobre efeito tardio da radioterapia (entra como H2) |
 | efeitos tardios da radioterapia de cabeça e pescoço | 10 | 10 | não cobre | post novo sobre efeito tardio da radioterapia (entra como H2) |
 | efeitos tardios da radioterapia na próstata | 10 | 10 | não cobre | post novo sobre efeito tardio da radioterapia (entra como H2) |
 | efeitos colaterais tardios da radioterapia | 0 | 10 | não cobre | post novo sobre efeito tardio da radioterapia (entra como H2) |
 
-### Infecções graves e osteomielite (210 lacunas)
+### Infecções graves e osteomielite (211 lacunas)
 
 **Osteomielite** (DF 3.070 · Brasil 79.990; sem página nem post do tema)
 
@@ -523,7 +528,7 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | la gangrena es curable | s/d | 10 | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
 | sintomas de gangrena en el pie | s/d | 10 | não cobre | post novo sobre gangrena e fascite necrosante (entra como H2) |
 
-**Infecção de pele, músculo e ferida operatória** (DF 200 · Brasil 4.500; sem página nem post do tema)
+**Infecção de pele, músculo e ferida operatória** (DF 210 · Brasil 4.510; sem página nem post do tema)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
@@ -541,6 +546,7 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | câmara hiperbárica infecção | 10 | 10 | só no texto (/) | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
 | ferida na perna com infecção | 10 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
 | infecção em ferida operatória | 10 | 10 | não cobre | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
+| tratamento infecção de ferida operatória | 10 | 10 | não cobre | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
 | infecção da ferida operatória | 0 | 10 | não cobre | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
 | infecção de ferida cirurgica | 0 | 10 | não cobre | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
 | infecção de ferida cirúrgica por microrganismos resistentes | 0 | 10 | não cobre | post novo sobre infecção de pele, músculo e ferida operatória (entra como H2) |
@@ -570,13 +576,12 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | camara hiperbarica mergulho | 10 | 90 | só no texto (/) | post novo sobre mergulho (geral) |
 | medicina do mergulho | 10 | 20 | só no texto (/) | post novo sobre mergulho (geral) |
 
-### Pós-operatório de cirurgia plástica (10 lacunas)
+### Pós-operatório de cirurgia plástica (9 lacunas)
 
 **Pós-operatório e cirurgia plástica (geral)** (DF 60 · Brasil 130; página ou post do tema: /pos-operatorio-cirurgia-plastica/)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
-| câmara hiperbárica após cirurgia plástica | 10 | 50 | não cobre | ajustar título e H1 de /pos-operatorio-cirurgia-plastica/ |
 | cicatrização ferida cirurgica | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /pos-operatorio-cirurgia-plastica/ |
 | cicatrização de feridas cirurgicas | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /pos-operatorio-cirurgia-plastica/ |
 | cicatrização de ferida cirurgica | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /pos-operatorio-cirurgia-plastica/ |
@@ -592,9 +597,9 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | necrose mamoplastia | 10 | 10 | não cobre | post novo sobre necrose e sofrimento de retalho |
 | câmara hiperbárica necrose | 0 | 10 | não cobre | post novo sobre necrose e sofrimento de retalho (entra como H2) |
 
-### Feridas e pé diabético (592 lacunas)
+### Feridas e pé diabético (555 lacunas)
 
-**Ferida que não cicatriza** (DF 2.710 · Brasil 39.850; página ou post do tema: /feridas-que-nao-cicatrizam/)
+**Ferida que não cicatriza** (DF 2.690 · Brasil 39.810; página ou post do tema: /feridas-que-nao-cicatrizam/)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
@@ -603,7 +608,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida diabete | 30 | 1.300 | só no texto (/hiperbarica-asa-sul/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | lesão tissular profunda | 30 | 880 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida cicatrizando | 20 | 1.300 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| cicatrização de feridas | 20 | 880 | só no texto (/perguntas-frequentes/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida que coça e não cicatriza | 20 | 880 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas crônicas | 20 | 880 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida nas pernas | 10 | 880 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -612,7 +616,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida por pressão | 10 | 720 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas pequenas na perna | 10 | 720 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida com pus na perna | 10 | 590 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida nao cicatriza | 10 | 590 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no braço | 10 | 590 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | granulação ferida | 10 | 590 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | remédio para feridas que não cicatrizam | 10 | 590 | só no texto (/perguntas-frequentes/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -637,7 +640,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | lesão por cisalhamento | 10 | 260 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | age ferida | 10 | 210 | só no texto (/equipe-medica/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | age para feridas | 10 | 210 | só no texto (/equipe-medica/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| cicatrizacao ferida | 10 | 210 | só no texto (/perguntas-frequentes/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida aberta cicatrizando | 10 | 210 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida branca na perna | 10 | 210 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida com granulação | 10 | 210 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -659,7 +661,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida na sacral | 10 | 170 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida necrosada na perna | 10 | 170 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no calcanhar que nao cicatriza | 10 | 170 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida que não cicatriza | 10 | 170 | só no texto (/) | ajustar título e H1 de /feridas-que-nao-cicatrizam/ |
 | ferida varicosa | 10 | 170 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas na região sacral | 10 | 170 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | granulação de feridas | 10 | 170 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -682,7 +683,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida demorando a cicatrizar | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida escura na perna | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no braço que nao cicatriza | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida que não cicatriza o que pode ser | 10 | 110 | só no texto (/) | H2 com a pergunta em /feridas-que-nao-cicatrizam/ |
 | ferida roxa na perna | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas na perna que aparecem do nada | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas no coxis | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -701,7 +701,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | cicatrização de ferida aberta | 10 | 70 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida brava na perna | 10 | 70 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida de dificil cicatrização | 10 | 70 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida em cicatrização | 10 | 70 | só no texto (/perguntas-frequentes/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida grande na perna | 10 | 70 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida inflamada na perna | 10 | 70 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida na pele que nao cicatriza | 10 | 70 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -725,17 +724,16 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida na canela que nao sara | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida na coxa o que pode ser | 10 | 50 | não cobre | H2 com a pergunta em /feridas-que-nao-cicatrizam/ |
 | ferida na panturrilha | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida no pe nao cicatriza | 10 | 50 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no pé que não sara | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no tornozelo que não cicatriza | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida perna idoso | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
+| ferida que nao fecha | 10 | 50 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida que não cicatriza e coça | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida que não sara o que pode ser | 10 | 50 | não cobre | H2 com a pergunta em /feridas-que-nao-cicatrizam/ |
 | ferida queimadura | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas no braço que coçam | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas no corpo que nao saram | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas que coçam na perna | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| feridas que nao cicatriza o que pode ser | 10 | 50 | só no texto (/) | H2 com a pergunta em /feridas-que-nao-cicatrizam/ |
 | feridas que nao saram | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | feridas ulceras de pressão | 10 | 50 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferimento que nao cicatriza | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -743,10 +741,7 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | lesao pressao grau 2 | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | lesão em região sacral | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | lesão que não cicatriza | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| tratamento hiperbarico para feridas | 10 | 50 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | cicatricure para feridas | 10 | 40 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| cicatrizacao das feridas | 10 | 40 | só no texto (/perguntas-frequentes/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| câmara hiperbárica para tratamento de feridas | 10 | 40 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | dersani para feridas abertas | 10 | 40 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida com pus na perna o que pode ser | 10 | 40 | não cobre | H2 com a pergunta em /feridas-que-nao-cicatrizam/ |
 | ferida dificil de cicatrizar | 10 | 40 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -779,16 +774,12 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida avermelhada na perna | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida cronica na perna | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida de perna | 10 | 30 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida e cicatrização | 10 | 30 | só no texto (/perguntas-frequentes/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida na pele que coça e não cicatriza | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida nao cicatriza o que fazer | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no dedo que não sara | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no joelho não cicatriza | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no meio das pernas | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no tornozelo que não sara | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida que nao cicatriza o que fazer | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida que nunca cicatriza | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| hiperbarica tratamento de feridas | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | oxigenoterapia hiperbárica para tratamento de feridas | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | age em feridas | 10 | 20 | só no texto (/equipe-medica/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | age na ferida | 10 | 20 | só no texto (/equipe-medica/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -813,16 +804,14 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida na pele que coçam e não cicatriza | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida na pele que não sara | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida na veia da perna | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
+| ferida nao fecha | 10 | 20 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida nas costas que nao cicatriza | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no ombro que nao sara | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida paciente acamado | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida perna nao cicatriza | 10 | 20 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida que nunca sara | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida que não cicatriza e sai pus | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida que não cicatriza nome | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | bom para cicatrização de feridas | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | bom para ferida | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| camara hiperbarica tratamento feridas | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | cicatricure ferida aberta | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | cicatriz que nao cicatriza | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | cicatrização de feridas 1 2 e 3 intenção | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -843,21 +832,15 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida na canela que não cicatrizam | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no labio como curar rapido | 10 | 10 | não cobre | H2 com a pergunta em /feridas-que-nao-cicatrizam/ |
 | ferida não quer cicatrizar | 10 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida que nao se cicatriza | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | terapia hiperbárica em feridas | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | oxilife medicina hiperbárica e tratamento de feridas | 0 | 260 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| oxigenoterapia hiperbárica feridas | 0 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | oxigenoterapia hiperbárica no tratamento de feridas | 0 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | oxigenoterapia hiperbárica tratamento feridas | 0 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| tratamento hiperbárico feridas | 0 | 10 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 
 **Escara e lesão por pressão** (DF 2.380 · Brasil 45.910; sem página nem post do tema)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
-| escara | 390 | 12.100 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão |
-| escara feridas | 90 | 4.400 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
-| escaras o que é | 50 | 4.400 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | lesão por pressão | 50 | 2.400 | não cobre | post novo sobre escara e lesão por pressão |
 | escara nas costas | 70 | 880 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara sacral | 50 | 1.300 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
@@ -868,7 +851,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | escara em idoso | 10 | 880 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escaras tratamento | 10 | 590 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara nas nadegas | 10 | 480 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| escara o que e | 10 | 480 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | grau de lesão por pressão | 10 | 390 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara na bunda | 10 | 320 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara de pressao | 10 | 260 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
@@ -878,7 +860,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | lesão por pressão tissular profunda | 10 | 260 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara grau 1 | 10 | 210 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara no calcanhar | 10 | 210 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| escara ou escara | 10 | 210 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara por pressao | 10 | 210 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara profunda | 10 | 210 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara sacral grau 4 | 10 | 210 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
@@ -892,13 +873,11 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | escara grau 3 | 10 | 170 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara infectada | 10 | 170 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara necrosada | 10 | 170 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| escara no pe | 10 | 170 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | grau lesão por pressão | 10 | 170 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | lesão por pressão estágio 1 fotos | 10 | 170 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | tratamento de escaras | 10 | 170 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara na região sacral | 10 | 140 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escara tem cura | 10 | 140 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| ferida de escara | 10 | 140 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | grau de escara | 10 | 140 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | imagens de lesão por pressão | 10 | 140 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | lesão por pressão grau 1 | 10 | 140 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
@@ -971,7 +950,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | escaras secas | 10 | 40 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | estagio 2 lesao por pressao | 10 | 40 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | estagio 3 lesao por pressao | 10 | 40 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| feridas e escaras | 10 | 40 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | ferimento escara | 10 | 40 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | lesao por pressão estagio 1 tratamento | 10 | 40 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | lesão por pressão em membranas mucosas | 10 | 40 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
@@ -1005,7 +983,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | escaras nos pes | 10 | 20 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | escaras pode dar febre | 10 | 20 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | ferida de lesao por pressao | 10 | 20 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
-| a escara | 10 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | anvisa lesão por pressão | 10 | 10 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | cicatrização de ulcera por pressão | 10 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 | definir lesão por pressão e classifica las | 10 | 10 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
@@ -1026,17 +1003,16 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | escara em regiao sacral | 0 | 30 | não cobre | post novo sobre escara e lesão por pressão (entra como H2) |
 | hiperbárica escaras | 0 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre escara e lesão por pressão (entra como H2) |
 
-**Curativo e cicatrização** (DF 1.060 · Brasil 33.500; sem página nem post do tema)
+**Curativo e cicatrização** (DF 1.060 · Brasil 33.750; sem página nem post do tema)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
-| curativo | 480 | 27.100 | só no texto (/) | post novo sobre curativo e cicatrização |
 | cicatrização por segunda intenção | 50 | 1.900 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | curativo especial | 10 | 590 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
-| cicatrizacao | 10 | 480 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização por primeira intenção | 10 | 390 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização de arranhões | 10 | 320 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização por terceira intenção | 10 | 320 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
+| câmara hiperbárica para cicatrização | 10 | 260 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização joelho ralado | 10 | 210 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | machucado demorando para cicatrizar | 10 | 170 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização de primeira intenção | 10 | 140 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
@@ -1048,7 +1024,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | cicatrização de primeira e segunda intenção | 10 | 90 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização de terceira intenção | 10 | 90 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | dersani para cicatrização | 10 | 90 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
-| a cicatrização | 10 | 70 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 | machucado demorando a cicatrizar | 10 | 70 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização 1 2 3 intenção | 10 | 50 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização por 2 intenção | 10 | 50 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
@@ -1066,7 +1041,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | cicatrização por intenção | 10 | 30 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | dersani cicatrização | 10 | 30 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização a vacuo | 10 | 20 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
-| cicatrização de | 10 | 20 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização granulação | 10 | 20 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização por 1 2 e 3 intenção | 10 | 20 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização por 1 intenção | 10 | 20 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
@@ -1074,9 +1048,7 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | corte no pé demoram a cicatrizar | 10 | 20 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | corte no rosto cicatrização | 10 | 20 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | curativos especiais enfermagem | 10 | 20 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
-| oxigenoterapia para cicatrização | 10 | 20 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 | age cicatrização | 10 | 10 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
-| camara hiperbarica cicatrização | 10 | 10 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização corte profundo | 10 | 10 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização de 1 intenção | 10 | 10 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização de escoriações | 10 | 10 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
@@ -1084,15 +1056,14 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | cicatrização dificil | 10 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização pdf | 10 | 10 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
 | curativo especial para erisipela | 10 | 10 | não cobre | post novo sobre curativo e cicatrização (entra como H2) |
-| câmara hiperbárica para cicatrização | 10 | 10 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
+| câmara hiperbárica cicatrização | 10 | 10 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 | cicatrização câmara hiperbárica | 0 | 10 | só no texto (/perguntas-frequentes/) | post novo sobre curativo e cicatrização (entra como H2) |
 
-**Pé diabético** (DF 850 · Brasil 14.790; página ou post do tema: /feridas-que-nao-cicatrizam/)
+**Pé diabético** (DF 840 · Brasil 14.680; página ou post do tema: /feridas-que-nao-cicatrizam/)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
 | diabetes pe rachado | 20 | 880 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| pé diabético tratamento | 20 | 590 | só no texto (/) | ajustar título e H1 de /feridas-que-nao-cicatrizam/ |
 | ferida de diabetes na perna | 10 | 720 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | úlcera diabética | 10 | 590 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | diabetes pé inchado | 10 | 480 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -1105,11 +1076,9 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida no pe de diabetes | 10 | 170 | só no texto (/hiperbarica-asa-sul/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | cuidado com pé diabetico | 10 | 140 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | diabetes dor nos pés | 10 | 140 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida pé diabético tratamento | 10 | 140 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | dedo do pe diabetico | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida diabetes tratamento | 10 | 110 | só no texto (/hiperbarica-asa-sul/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida perna diabetes | 10 | 110 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| machucados diabetes | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida diabetes perna | 10 | 90 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida no pé diabetes | 10 | 90 | só no texto (/hiperbarica-asa-sul/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | calo em pé diabético | 10 | 70 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -1132,7 +1101,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | diabetes dedos dos pés | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | diabetes ferida na perna | 10 | 30 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | diabetes pes | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
-| ferida em pe diabetico tratamento | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | ferida por diabetes | 10 | 30 | só no texto (/hiperbarica-asa-sul/) | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | calçados femininos para pés diabéticos | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
 | cuidado com os pes diabetes | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /feridas-que-nao-cicatrizam/ |
@@ -1209,29 +1177,26 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | ferida na perna minando água | 10 | 10 | não cobre | post novo sobre úlcera venosa e ferida na perna (entra como H2) |
 | ferida na perna nao cicatriza | 10 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre úlcera venosa e ferida na perna (entra como H2) |
 | ferida na perna que nunca sara | 10 | 10 | não cobre | post novo sobre úlcera venosa e ferida na perna (entra como H2) |
-| ferida na perna que não fecha | 10 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | post novo sobre úlcera venosa e ferida na perna (entra como H2) |
+| ferida na perna que não fecha | 10 | 10 | não cobre | post novo sobre úlcera venosa e ferida na perna (entra como H2) |
 
-### Oxigenoterapia hiperbárica: o tratamento (187 lacunas)
+### Oxigenoterapia hiperbárica: o tratamento (162 lacunas)
 
 **Câmara hiperbárica e oxigenoterapia (geral)** (DF 3.040 · Brasil 74.990; página ou post do tema: /hiperbarica-asa-sul/)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
-| oxigenoterapia | 390 | 12.100 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| oxigenoterapia hiperbárica | 140 | 2.900 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | medicina hiperbárica | 50 | 1.300 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| terapia hiperbárica | 30 | 880 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | hiperbarista | 20 | 590 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | centro hiperbárico | 30 | 90 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | maquina hiperbárica | 10 | 480 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | centro mineiro de medicina hiperbarica | 10 | 390 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | hiperbárica hospitalar | 10 | 320 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | camara de oxigenio | 10 | 210 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| oxigenio hiperbárico | 10 | 210 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
+| oxigenio hiperbárico | 10 | 210 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | centro de medicina hiperbárica | 10 | 140 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | oxigenacao hiperbarica | 10 | 140 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | oxy camaras hiperbarica | 10 | 140 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| camara de oxigenio hiperbarico | 10 | 110 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
+| camara de oxigenio hiperbarico | 10 | 110 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | instituto de medicina hiperbarica | 10 | 70 | só no texto (/convenios/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | tratar medicina hiperbárica | 10 | 70 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | camara hiperbarica coletiva | 10 | 40 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
@@ -1241,18 +1206,15 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | camara hiperbarica de oxigenio | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | curso medicina hiperbárica | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | câmara hiperbárica cristiano ronaldo | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| câmara hiperbárica individual | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | neymar camara hiperbarica | 10 | 30 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | camara de oxigenação hiperbarica | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | camara de oxigenoterapia hiperbárica | 10 | 20 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | curso de medicina hiperbárica | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | exame camara hiperbarica | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| hiperbarica oxigenoterapia | 10 | 20 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | oxivida medicina hiperbarica | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | terapia de oxigenação hiperbárica | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | terapia de oxigênio hiperbárico | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | terapia oxigenio hiperbarico | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
-| a oxigenoterapia hiperbárica | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | cama de oxigeno hiperbarico | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | camara hiperbarica marinha | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | camara hiperbarica oxigenio | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
@@ -1293,51 +1255,35 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | oxigenoterapia hiperbárica em porto alegre | 0 | 10 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 | oxigenoterapia hiperbárica enfermagem | 0 | 10 | não cobre | H2 ou parágrafo com o termo em /hiperbarica-asa-sul/ |
 
-**O que é e para que serve** (DF 590 · Brasil 10.780; página ou post do tema: /indicacao/)
+**O que é e para que serve** (DF 620 · Brasil 11.060; página ou post do tema: /indicacao/)
 
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
-| câmara hiperbarica para que serve | 90 | 2.900 | só no texto (/perguntas-frequentes/) | página nova com "câmara hiperbarica para que serve" no título (o conteúdo do tema, /indicacao/, fala de outro recorte) |
-| para que serve a câmara hiperbárica | 20 | 720 | só no texto (/perguntas-frequentes/) | H2 com a pergunta em /indicacao/ |
-| tratamento hiperbarico | 10 | 590 | não cobre | H2 ou parágrafo com o termo em /indicacao/ |
 | o que é medicina hiperbárica | 10 | 260 | só no texto (/) | H2 com a pergunta em /indicacao/ |
 | bota de unna indicações | 10 | 170 | não cobre | H2 ou parágrafo com o termo em /indicacao/ |
-| camara hiperbarica tratamento | 10 | 170 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
 | câmara hiperbárica benefícios | 10 | 170 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /indicacao/ |
 | medicina hiperbarica o que é | 10 | 170 | só no texto (/) | H2 com a pergunta em /indicacao/ |
 | camara bariatrica para que serve | 10 | 110 | não cobre | H2 com a pergunta em /indicacao/ |
-| oxigenoterapia hiperbárica para que serve | 10 | 110 | só no texto (/perguntas-frequentes/) | H2 com a pergunta em /indicacao/ |
-| tratamento com camara hiperbarica | 10 | 90 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
-| medicina hiperbárica para que serve | 10 | 70 | só no texto (/perguntas-frequentes/) | H2 com a pergunta em /indicacao/ |
+| oxigenoterapia hiperbárica para que serve | 10 | 110 | só no texto (/) | H2 com a pergunta em /indicacao/ |
+| medicina hiperbárica para que serve | 10 | 70 | só no texto (/) | H2 com a pergunta em /indicacao/ |
 | o que é câmara hiperbárica e qual a sua função | 10 | 70 | não cobre | H2 com a pergunta em /indicacao/ |
-| tratamento camara hiperbarica | 10 | 40 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
-| tratamento com hiperbarica | 10 | 40 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
+| o que é terapia hiperbarica | 10 | 70 | não cobre | H2 com a pergunta em /indicacao/ |
 | tratamento hiperbarico para que serve | 10 | 40 | não cobre | H2 com a pergunta em /indicacao/ |
-| oxigenoterapia hiperbárica o que é | 10 | 30 | só no texto (/) | H2 com a pergunta em /indicacao/ |
-| tratamento de hiperbárica | 10 | 30 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
-| câmara hiperbarica de oxigenio para que serve | 10 | 20 | só no texto (/perguntas-frequentes/) | H2 com a pergunta em /indicacao/ |
+| câmara hiperbarica de oxigenio para que serve | 10 | 20 | só no texto (/) | H2 com a pergunta em /indicacao/ |
 | câmara hiperbárica indicações | 10 | 20 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
 | o que é oxigenação hiperbárica | 10 | 20 | não cobre | H2 com a pergunta em /indicacao/ |
-| oxigênio hiperbárico tratamento | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /indicacao/ |
+| oxigênio hiperbárico tratamento | 10 | 20 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /indicacao/ |
 | terapia hiperbárica o que é | 10 | 20 | não cobre | H2 com a pergunta em /indicacao/ |
-| tratamento com oxigênio hiperbárico | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /indicacao/ |
-| tratamento de câmara hiperbarica | 10 | 20 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
-| tratamento de oxigenoterapia hiperbárica | 10 | 20 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
+| tratamento com oxigênio hiperbárico | 10 | 20 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /indicacao/ |
 | bota de unna tratamento | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /indicacao/ |
 | camara hiperbarica indicação | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
-| camara hiperbarica serve para que | 10 | 10 | só no texto (/perguntas-frequentes/) | H2 ou parágrafo com o termo em /indicacao/ |
-| hiperbarica tratamento | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
 | maquina hiperbarica para que serve | 10 | 10 | não cobre | H2 com a pergunta em /indicacao/ |
 | oxigenoterapia hiperbárica indicações | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
 | terapia hiperbarica para que serve | 10 | 10 | não cobre | H2 com a pergunta em /indicacao/ |
-| tratamento com oxigenoterapia hiperbárica | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
-| tratamento na camara hiperbarica | 10 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
 | tratamento oxigenação hiperbárica | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /indicacao/ |
-| camaras hiperbarica para que serve | 0 | 10 | só no texto (/perguntas-frequentes/) | H2 com a pergunta em /indicacao/ |
 | indicações da oxigenoterapia hiperbárica | 0 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
 | tratamento em camara de oxigenio | 0 | 10 | só no texto (/) | H2 ou parágrafo com o termo em /indicacao/ |
-| tratamento hiperbarico o que é | 0 | 10 | não cobre | H2 com a pergunta em /indicacao/ |
-| tratamento oxigenio hiperbarico | 0 | 10 | não cobre | H2 ou parágrafo com o termo em /indicacao/ |
+| tratamento oxigenio hiperbarico | 0 | 10 | só no texto (/feridas-que-nao-cicatrizam/) | H2 ou parágrafo com o termo em /indicacao/ |
 
 **Preço da sessão** (DF 350 · Brasil 4.960; sem página nem post do tema)
 
@@ -1399,7 +1345,7 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | sessao hiperbarica | 20 | 590 | só no texto (/) | post novo sobre número e duração das sessões |
 | sessão de hiperbárica | 10 | 390 | só no texto (/) | post novo sobre número e duração das sessões (entra como H2) |
 | sessao de camara hiperbarica | 10 | 90 | só no texto (/) | post novo sobre número e duração das sessões |
-| sessão hiperbárica para que serve | 10 | 90 | só no texto (/perguntas-frequentes/) | post novo sobre número e duração das sessões (entra como H2) |
+| sessão hiperbárica para que serve | 10 | 90 | só no texto (/) | post novo sobre número e duração das sessões (entra como H2) |
 | o que é sessão hiperbárica | 10 | 70 | só no texto (/) | post novo sobre número e duração das sessões (entra como H2) |
 | sessão de oxigenoterapia hiperbárica | 10 | 70 | só no texto (/) | post novo sobre número e duração das sessões (entra como H2) |
 | sessão câmara hiperbárica | 10 | 50 | só no texto (/) | post novo sobre número e duração das sessões (entra como H2) |
@@ -1409,11 +1355,9 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | Busca | DF | Brasil | Hoje | Ação |
 |---|---|---|---|---|
 | camara hiperbárica como funciona | 10 | 320 | só no texto (/) | post novo sobre como funciona e tipos de câmara |
-| camara hiperbarica multiplace | 10 | 50 | só no texto (/) | post novo sobre como funciona e tipos de câmara (entra como H2) |
 | como funciona câmara hiperbarica | 10 | 50 | só no texto (/) | post novo sobre como funciona e tipos de câmara (entra como H2) |
 | ferimento por pressao | 10 | 40 | não cobre | post novo sobre como funciona e tipos de câmara (entra como H2) |
 | tratamento hiperbárica como funciona | 10 | 40 | só no texto (/) | post novo sobre como funciona e tipos de câmara (entra como H2) |
-| camara hiperbarica monoplace | 10 | 20 | só no texto (/) | post novo sobre como funciona e tipos de câmara (entra como H2) |
 | como funciona a câmara hiperbárica | 10 | 20 | só no texto (/) | post novo sobre como funciona e tipos de câmara |
 
 **Segurança, riscos e contraindicações** (DF 60 · Brasil 320; sem página nem post do tema)
@@ -1433,14 +1377,13 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 |---|---|---|---|---|
 | oxigenoterapia hiperbárica sus | 10 | 50 | não cobre | página nova com "oxigenoterapia hiperbárica sus" no título (o conteúdo do tema, /convenios/, fala de outro recorte) |
 | câmara hiperbárica convênio | 10 | 30 | só no texto (/) | ajustar título e H1 de /convenios/ |
-| câmara hiperbárica plano de saúde | 10 | 20 | só no texto (/convenios/) | H2 ou parágrafo com o termo em /convenios/ |
 | hiperbarica sus | 10 | 20 | não cobre | H2 ou parágrafo com o termo em /convenios/ |
 | tratamento câmara hiperbárica pelo sus | 10 | 10 | não cobre | H2 ou parágrafo com o termo em /convenios/ |
 | camara hiperbarica sus | 0 | 10 | não cobre | página nova com "camara hiperbarica sus" no título (o conteúdo do tema, /convenios/, fala de outro recorte) |
 | oxigenoterapia hiperbárica pelo sus | 0 | 10 | não cobre | H2 ou parágrafo com o termo em /convenios/ |
 | unimed cobre camara hiperbarica | 0 | 10 | só no texto (/convenios/) | H2 ou parágrafo com o termo em /convenios/ |
 
-### Buscas com volume fora dos temas (82; avaliar se viram tema)
+### Buscas com volume fora dos temas (81; avaliar se viram tema)
 
 | Busca | DF | Brasil | Hoje | Veio da área |
 |---|---|---|---|---|
@@ -1494,7 +1437,6 @@ Em cada tema: o volume do tema, a página ou o post que é dele (quando há) e t
 | machucado na perna que não sara | 10 | 110 | não cobre | feridas |
 | lpp sacral grau 2 | 10 | 90 | não cobre | feridas |
 | machucado no dedo que nao sara | 10 | 90 | não cobre | feridas |
-| machucado que nao sara | 10 | 90 | não cobre | feridas |
 | radiodermites | 10 | 90 | não cobre | radio |
 | camera interbarica | 10 | 70 | não cobre | tratamento |
 | corte cicatrizando | 10 | 70 | não cobre | feridas |

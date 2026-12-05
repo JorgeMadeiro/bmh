@@ -22,7 +22,7 @@
 
 nenhuma
 
-## Intenção comercial (669)
+## Intenção comercial (668)
 
 | Busca | Vol. Brasília e DF | Vol. Brasil | Tendência (Brasil) |
 |---|---|---|---|

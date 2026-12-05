@@ -1,6 +1,6 @@
 # Mapa de temas de SEO e GEO: Brasília Medicina Hiperbárica (hiperbaricabrasilia.com.br)
 
-> 05/12/2026, `python3 ~/Downloads/Central_Claude/scripts/seo-mapa-de-temas.py bmh` (método da Central, decisão do Jorge de 05/12/2026). Sementes por área tiradas do que a marca posta (`Central_Claude/empresas/bmh/temas-seo.json`). Planejador do Google Ads da pasta, só leitura: 1263 buscas, 1169 classificadas em temas. Volume = média mensal de 12 meses, DF e Brasil lado a lado; a soma do tema junta as variantes que o Google conta como uma só (por isso não bate com a soma das linhas). Tendência = últimos 3 meses contra a média de 12, no Brasil. Site: https://hiperbaricabrasilia.com.br (12 páginas e posts publicados, pela API pública do WordPress; casa título ou endereço com o tema). Intenção e tipo de pergunta seguem a regra do planejador (palavras do texto): conferir antes de pautar. Tudo aqui é proposta: nada foi publicado nem mudado no site.
+> 05/12/2026, `python3 ~/Downloads/Central_Claude/scripts/seo-mapa-de-temas.py bmh` (método da Central, decisão do Jorge de 05/12/2026). Sementes por área tiradas do que a marca posta (`Central_Claude/empresas/bmh/temas-seo.json`). Planejador do Google Ads da pasta, só leitura: 1266 buscas, 1173 classificadas em temas. Volumes lidos da tabela bmh do n8n (fluxo do planejador mensal, mês 2026-12, 2196 linhas, pelo API do n8n (Mac)), com a regra do planejador da pasta. Volume = média mensal de 12 meses, DF e Brasil lado a lado; a soma do tema junta as variantes que o Google conta como uma só (por isso não bate com a soma das linhas). Tendência = últimos 3 meses contra a média de 12, no Brasil. Site: https://hiperbaricabrasilia.com.br (12 páginas e posts publicados, pela API pública do WordPress; casa título ou endereço com o tema). Intenção e tipo de pergunta seguem a regra do planejador (palavras do texto): conferir antes de pautar. Tudo aqui é proposta: nada foi publicado nem mudado no site.
 
 > Regras da pasta: Indicação só da lista aceita (UHMS e CFM: pós-operatório com retalho ou enxerto comprometido, feridas e pé diabético, lesões por radioterapia, infecções graves de pele e músculo, osteomielite, acidente de mergulho); sem tom de estética; sem plantão; CFM é aviso. No planejador da BMH, a região DF soma Brasília e Distrito Federal.
 
@@ -99,24 +99,24 @@ Nota de 0 a 100 = 60% volume DF e 40% volume Brasil, relativos ao maior tema da 
 | 1 | Osteomielite | 3.070 | 79.990 | -8% | post (informacional) | definição: osteomielite o que é | citado em https://hiperbaricabrasilia.com.br/perguntas-frequentes/ |
 | 2 | Gangrena e fascite necrosante | 1.990 | 92.640 | +33% | post (informacional) | como fazer: síndrome de fournier como pega | nada |
 | 3 | Escara e lesão por pressão | 2.380 | 45.910 | -3% | post (informacional) | definição: escaras o que é | citado em https://hiperbaricabrasilia.com.br/feridas-que-nao-cicatrizam/ |
-| 4 | Curativo e cicatrização | 1.060 | 33.500 | +8% | post (informacional) | definição: curativo | citado em https://hiperbaricabrasilia.com.br/ |
+| 4 | Curativo e cicatrização | 1.060 | 33.750 | +7% | post (informacional) | definição: curativo | citado em https://hiperbaricabrasilia.com.br/ |
 | 5 | Úlcera venosa e ferida na perna | 820 | 25.090 | -5% | post (informacional) | como fazer: ferida na perna o que pode ser | nada |
 | 6 | Doença descompressiva e embolia | 420 | 11.110 | -3% | post (informacional) | definição: barotrauma | citado em https://hiperbaricabrasilia.com.br/perguntas-frequentes/ |
 | 7 | Preço da sessão | 350 | 4.960 | -12% | página comercial | como fazer: camara hiperbarica quanto custa | nada |
 | 8 | Osteorradionecrose | 240 | 7.740 | +0% | post (informacional) | definição: osteonecrose | nada |
-| 9 | Infecção de pele, músculo e ferida operatória | 200 | 4.500 | -16% | post (informacional) | definição: ferida infeccionada | nada |
+| 9 | Infecção de pele, músculo e ferida operatória | 210 | 4.510 | -16% | post (informacional) | definição: ferida infeccionada | nada |
 | 10 | Radiodermite | 190 | 2.360 | -9% | post (informacional) | definição: radiodermite o que é | nada |
 
 ## Áreas
 
 | Área | DF | Brasil | Temas | Lacunas |
 |---|---|---|---|---|
-| Lesões por radioterapia | 610 | 13.240 | 4 | 4 |
-| Infecções graves e osteomielite | 5.260 | 177.130 | 3 | 3 |
+| Lesões por radioterapia | 620 | 13.300 | 4 | 4 |
+| Infecções graves e osteomielite | 5.270 | 177.140 | 3 | 3 |
 | Mergulho | 440 | 11.220 | 3 | 1 |
 | Pós-operatório de cirurgia plástica | 110 | 610 | 6 | 1 |
-| Feridas e pé diabético | 7.820 | 159.140 | 5 | 3 |
-| Oxigenoterapia hiperbárica: o tratamento | 4.410 | 94.250 | 8 | 4 |
+| Feridas e pé diabético | 7.790 | 159.240 | 5 | 3 |
+| Oxigenoterapia hiperbárica: o tratamento | 4.440 | 94.530 | 8 | 4 |
 
 ## Lesões por radioterapia
 
@@ -126,8 +126,8 @@ Sementes saídas de: site/llms.txt (indicação CFM 1.457/1995); página /pergun
 |---|---|---|---|---|---|
 | Osteorradionecrose | 240 | 7.740 | +0% | LACUNA | post (informacional) |
 | Radiodermite | 190 | 2.360 | -9% | LACUNA | post (informacional) |
-| Cistite e proctite actínica | 100 | 1.520 | -1% | LACUNA | post (informacional) |
-| Efeito tardio da radioterapia | 80 | 1.620 | -16% | LACUNA | post (informacional) |
+| Cistite e proctite actínica | 100 | 1.530 | -1% | LACUNA | post (informacional) |
+| Efeito tardio da radioterapia | 90 | 1.670 | -17% | LACUNA | post (informacional) |
 
 ### Osteorradionecrose (DF 240 · Brasil 7.740 · +0%)
 
@@ -144,7 +144,7 @@ Perguntas reais: radiodermite o que é (definição, 10 / 50).
 O site não tem página nem post do tema.
 Falta: lacuna. Formato sugerido: post (informacional); pergunta GEO: definição.
 
-### Cistite e proctite actínica (DF 100 · Brasil 1.520 · -1%)
+### Cistite e proctite actínica (DF 100 · Brasil 1.530 · -1%)
 
 Termos sozinhos: cistite hemorrágica (20 / 720); proctite actínica (10 / 320); cistite actínica (10 / 260).
 Top buscas: cistite hemorrágica (20 / 720); proctite actínica (10 / 320); cistite actínica (10 / 260); cistite actinica tratamento (10 / 70); cistite actínica tem cura (10 / 70).
@@ -152,10 +152,10 @@ Perguntas reais: cistite actínica o que é (definição, 10 / 10).
 O site não tem página nem post do tema.
 Falta: lacuna. Formato sugerido: post (informacional); pergunta GEO: definição.
 
-### Efeito tardio da radioterapia (DF 80 · Brasil 1.620 · -16%)
+### Efeito tardio da radioterapia (DF 90 · Brasil 1.670 · -17%)
 
 Termos sozinhos: efeitos colaterais da radioterapia (30 / 1.300); câmara hiperbárica radioterapia (s/d / s/d).
-Top buscas: efeitos colaterais da radioterapia (30 / 1.300); radioterapia efeitos colaterais tardios (10 / 170); efeitos tardios da radioterapia pélvica (10 / 90); efeitos tardios da radioterapia (10 / 30); efeitos tardios da radioterapia de cabeça e pescoço (10 / 10).
+Top buscas: efeitos colaterais da radioterapia (30 / 1.300); radioterapia efeitos colaterais tardios (10 / 170); efeitos tardios da radioterapia pélvica (10 / 90); efeitos tardios da radioterapia na pelve (10 / 50); efeitos tardios da radioterapia (10 / 30).
 O site não tem página nem post do tema.
 Falta: lacuna. Formato sugerido: post (informacional); pergunta GEO: definição.
 
@@ -167,7 +167,7 @@ Sementes saídas de: site/llms.txt; página /perguntas-frequentes/ (osteomielite
 |---|---|---|---|---|---|
 | Osteomielite | 3.070 | 79.990 | -8% | LACUNA | post (informacional) |
 | Gangrena e fascite necrosante | 1.990 | 92.640 | +33% | LACUNA | post (informacional) |
-| Infecção de pele, músculo e ferida operatória | 200 | 4.500 | -16% | LACUNA | post (informacional) |
+| Infecção de pele, músculo e ferida operatória | 210 | 4.510 | -16% | LACUNA | post (informacional) |
 
 ### Osteomielite (DF 3.070 · Brasil 79.990 · -8%)
 
@@ -185,7 +185,7 @@ Perguntas reais: síndrome de fournier como pega (como fazer, 50 / 2.900); sínd
 O site não tem página nem post do tema.
 Falta: lacuna. Formato sugerido: post (informacional); pergunta GEO: como fazer.
 
-### Infecção de pele, músculo e ferida operatória (DF 200 · Brasil 4.500 · -16%)
+### Infecção de pele, músculo e ferida operatória (DF 210 · Brasil 4.510 · -16%)
 
 Termos sozinhos: infecção de ferida operatória (10 / 170); infecção na cirurgia (10 / 50).
 Top buscas: ferida infeccionada (40 / 2.400); infecção dos ossos (40 / 1.600); infecção de ferida operatória (10 / 90); ferida infeccionada na perna (10 / 70); infecção ferida operatoria (10 / 50).
@@ -284,13 +284,13 @@ Sementes saídas de: página /feridas-que-nao-cicatrizam/; marketing/conteudo/bm
 
 | Tema | DF | Brasil | Tend. | Site | Formato |
 |---|---|---|---|---|---|
-| Ferida que não cicatriza | 2.710 | 39.850 | -5% | tem página | página comercial |
+| Ferida que não cicatriza | 2.690 | 39.810 | -5% | tem página | página comercial |
 | Escara e lesão por pressão | 2.380 | 45.910 | -3% | LACUNA | post (informacional) |
-| Curativo e cicatrização | 1.060 | 33.500 | +8% | LACUNA | post (informacional) |
-| Pé diabético | 850 | 14.790 | -14% | tem página | página comercial |
+| Curativo e cicatrização | 1.060 | 33.750 | +7% | LACUNA | post (informacional) |
+| Pé diabético | 840 | 14.680 | -14% | tem página | página comercial |
 | Úlcera venosa e ferida na perna | 820 | 25.090 | -5% | LACUNA | post (informacional) |
 
-### Ferida que não cicatriza (DF 2.710 · Brasil 39.850 · -5%)
+### Ferida que não cicatriza (DF 2.690 · Brasil 39.810 · -5%)
 
 Termos sozinhos: ferida que não cicatriza (20 / 1.000); câmara hiperbárica para feridas (10 / 30).
 Top buscas: ferida de diabete (40 / 1.900); feridas aberta (30 / 1.600); ferida diabete (30 / 1.300); lesão tissular profunda (30 / 880); ferida no pe (20 / 1.600).
@@ -306,14 +306,14 @@ Perguntas reais: escaras o que é (definição, 50 / 4.400); escara o que e (def
 O site não tem página nem post do tema; "escara" aparece em: página https://hiperbaricabrasilia.com.br/feridas-que-nao-cicatrizam/.
 Falta: lacuna. Formato sugerido: post (informacional); pergunta GEO: definição.
 
-### Curativo e cicatrização (DF 1.060 · Brasil 33.500 · +8%)
+### Curativo e cicatrização (DF 1.060 · Brasil 33.750 · +7%)
 
 Termos sozinhos: curativo (480 / 27.100); cicatrização de feridas (20 / 880).
 Top buscas: curativo (480 / 27.100); cicatrização por segunda intenção (50 / 1.900); curativo especial (10 / 590); cicatrizacao (10 / 480); cicatrização por primeira intenção (10 / 390).
 O site não tem página nem post do tema; "curativo especial" aparece em: página https://hiperbaricabrasilia.com.br/.
 Falta: lacuna. Formato sugerido: post (informacional); pergunta GEO: definição.
 
-### Pé diabético (DF 850 · Brasil 14.790 · -14%)
+### Pé diabético (DF 840 · Brasil 14.680 · -14%)
 
 Termos sozinhos: pé diabético (320 / 12.100); pé diabético tratamento (20 / 590); úlcera diabética (10 / 590); câmara hiperbárica pé diabético (s/d / s/d).
 Top buscas: pé diabético (70 / 2.900); pe de diabetico (50 / 1.900); ferida em diabetico (30 / 1.300); diabetes pe rachado (20 / 880); pé diabético tratamento (20 / 590).
@@ -335,7 +335,7 @@ Sementes saídas de: páginas início, convênios, perguntas frequentes, unidade
 | Tema | DF | Brasil | Tend. | Site | Formato |
 |---|---|---|---|---|---|
 | Câmara hiperbárica e oxigenoterapia (geral) | 3.040 | 74.990 | +0% | tem página | página comercial |
-| O que é e para que serve | 590 | 10.780 | -5% | tem página | página comercial |
+| O que é e para que serve | 620 | 11.060 | -5% | tem página | página comercial |
 | Preço da sessão | 350 | 4.960 | -12% | LACUNA | página comercial |
 | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 | +2% | tem página | página comercial |
 | Número e duração das sessões | 80 | 1.350 | -5% | LACUNA | post (informacional) |
@@ -351,7 +351,7 @@ Perguntas reais: câmara hiperbárica onde encontrar (recomendação, 10 / 10).
 O site já tem: página "Unidade Asa Sul" https://hiperbaricabrasilia.com.br/hiperbarica-asa-sul/; página "Unidade Taguatinga" https://hiperbaricabrasilia.com.br/hiperbarica-taguatinga/.
 Falta: nada. Formato sugerido: página comercial; pergunta GEO: recomendação.
 
-### O que é e para que serve (DF 590 · Brasil 10.780 · -5%)
+### O que é e para que serve (DF 620 · Brasil 11.060 · -5%)
 
 Termos sozinhos: câmara hiperbárica para que serve (90 / 2.900); o que é câmara hiperbárica (10 / 720); câmara hiperbárica benefícios (10 / 170); oxigenoterapia hiperbárica indicações (10 / 10).
 Top buscas: câmara hiperbarica para que serve (90 / 2.900); hiperbárica o que é (70 / 1.900); o que é hiperbárica (50 / 1.900); para que serve a câmara hiperbárica (20 / 720); o que é camara hiperbárica (10 / 720).
@@ -433,36 +433,35 @@ Falta: nada. Formato sugerido: página comercial; pergunta GEO: definição.
 | 19 | Oxigenoterapia hiperbárica onde fazer em Brasília? | recomendação | 10 | 20 | página https://hiperbaricabrasilia.com.br/hiperbarica-asa-sul/ | sim |
 | 20 | Câmara hiperbárica onde encontrar em Brasília? | recomendação | 10 | 10 | página https://hiperbaricabrasilia.com.br/hiperbarica-asa-sul/ | sim |
 
-**(b) O que o fluxo mensal "JORGE · IA · citação mensal" já mede** (15 perguntas desta marca, lidas de `Jorge_Claude_VsCode/scripts/n8n/geo-citacao.py`, só leitura). O fluxo conta citação no texto e nas fontes da resposta, então pergunta de definição também mede se a IA usa o site como fonte.
+**(b) O que o fluxo mensal "JORGE · IA · citação mensal" já mede** (19 perguntas desta marca, lidas de `Jorge_Claude_VsCode/scripts/n8n/geo-citacao.py`, só leitura). O fluxo conta citação no texto e nas fontes da resposta, então pergunta de definição também mede se a IA usa o site como fonte.
 
 | Pergunta do fluxo | Tema | DF | Brasil |
 |---|---|---|---|
 | Onde fazer oxigenoterapia hiperbárica em Brasília? | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 |
-| Câmara hiperbárica em Brasília | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 |
+| Escaras o que é? | Escara e lesão por pressão | 2.380 | 45.910 |
 | Melhor clínica de medicina hiperbárica no DF | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 |
-| Oxigenoterapia hiperbárica para ferida que não cicatriza em Brasília | Ferida que não cicatriza | 2.710 | 39.850 |
-| Câmara hiperbárica para pé diabético em Brasília | Pé diabético | 850 | 14.790 |
+| Oxigenoterapia hiperbárica para ferida que não cicatriza em Brasília | Ferida que não cicatriza | 2.690 | 39.810 |
+| Câmara hiperbárica para pé diabético em Brasília | Pé diabético | 840 | 14.680 |
 | Oxigenoterapia hiperbárica no pós-operatório de cirurgia plástica em Brasília | Pós-operatório e cirurgia plástica (geral) | 60 | 130 |
-| Clínica de oxigenoterapia hiperbárica que atende plano de saúde em Brasília | Convênio e plano de saúde | 50 | 160 |
-| Como escolher uma clínica de câmara hiperbárica em Brasília? | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 |
-| Oxigenoterapia hiperbárica para lesão de radioterapia em Brasília | Efeito tardio da radioterapia | 80 | 1.620 |
-| Tratamento em câmara hiperbárica para mergulhador em Brasília | Mergulho (geral) | 20 | 110 |
-| O que é oxigenoterapia hiperbárica e onde fazer em Brasília? | O que é e para que serve | 590 | 10.780 |
-| Câmara hiperbárica para surdez súbita em Brasília | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 |
+| Câmara hiperbárica onde encontrar em Brasília? | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 |
+| Síndrome de fournier como pega? | Gangrena e fascite necrosante | 1.990 | 92.640 |
+| Oxigenoterapia hiperbárica para lesão de radioterapia em Brasília | Efeito tardio da radioterapia | 90 | 1.670 |
+| Camara hiperbarica quanto custa? | Preço da sessão | 350 | 4.960 |
+| O que é oxigenoterapia hiperbárica e onde fazer em Brasília? | O que é e para que serve | 620 | 11.060 |
+| Ferida na perna o que pode ser? | Úlcera venosa e ferida na perna | 820 | 25.090 |
 | Medicina hiperbárica em Brasília: quantas sessões e onde fazer? | Número e duração das sessões | 80 | 1.350 |
-| Clínica hiperbárica com médico especialista em Brasília | Onde fazer em Brasília (Asa Sul e Taguatinga) | 170 | 1.150 |
+| Camara hiperbárica como funciona? | Como funciona e tipos de câmara | 70 | 540 |
 | Oxigenoterapia hiperbárica para osteomielite em Brasília | Osteomielite | 3.070 | 79.990 |
+| Radiodermite o que é? | Radiodermite | 190 | 2.360 |
+| Cistite actínica o que é? | Cistite e proctite actínica | 100 | 1.530 |
+| Onde fazer atestado médico para mergulho em Brasília? | Aptidão para mergulho | 0 | 0 |
+| Onde fazer câmara hiperbárica abdominoplastia em Brasília? | Hiperbárica na abdominoplastia | 0 | 0 |
 
 **Perguntas fortes que ficaram de fora e a troca proposta** (sai a de tema repetido, sem tema ou de menor busca; entra a pergunta forte de tema que o fluxo não mede). Só proposta: o fluxo não foi mexido.
 
 | Sai | Entra | Tema que entra | DF | Brasil |
 |---|---|---|---|---|
-| Câmara hiperbárica em Brasília | Escaras o que é? | Escara e lesão por pressão | 2.380 | 45.910 |
-| Como escolher uma clínica de câmara hiperbárica em Brasília? | Síndrome de fournier como pega? | Gangrena e fascite necrosante | 1.990 | 92.640 |
-| Câmara hiperbárica para surdez súbita em Brasília | Ferida na perna o que pode ser? | Úlcera venosa e ferida na perna | 820 | 25.090 |
-| Clínica hiperbárica com médico especialista em Brasília | Camara hiperbárica como funciona? | Como funciona e tipos de câmara | 70 | 540 |
-| Tratamento em câmara hiperbárica para mergulhador em Brasília | Camara hiperbarica quanto custa? | Preço da sessão | 350 | 4.960 |
-| Clínica de oxigenoterapia hiperbárica que atende plano de saúde em Brasília | Câmara hiperbárica onde encontrar em Brasília? | Câmara hiperbárica e oxigenoterapia (geral) | 3.040 | 74.990 |
+| Câmara hiperbárica onde encontrar em Brasília? | Câmara hiperbárica onde encontrar em Brasília? | Câmara hiperbárica e oxigenoterapia (geral) | 3.040 | 74.990 |
 
 ## Como usar no site (proposta, nada publicado)
 
@@ -473,7 +472,7 @@ Para cada página e post que já existe: os termos do título e do H1 (o termo s
 **/convenios/** (página; título atual: "Convênios"; tema: Convênio e plano de saúde)
 - Título e H1 com: câmara hiperbárica sus (10 / 140) + câmara hiperbárica convênio (10 / 30)
 - Subtítulos (H2): câmara hiperbárica plano de saúde
-- Repetir no texto: hiperbarica, camara
+- Repetir no texto: camara, hiperbarica
 
 **/feridas-que-nao-cicatrizam/** (página; título atual: "Feridas que não cicatrizam e pé diabético"; tema: Ferida que não cicatriza)
 - Título e H1 com: ferida que não cicatriza (20 / 1.000) + câmara hiperbárica para feridas (10 / 30)
@@ -498,7 +497,7 @@ Para cada página e post que já existe: os termos do título e do H1 (o termo s
 **/pos-operatorio-cirurgia-plastica/** (página; título atual: "Pós-operatório de cirurgia plástica"; tema: Pós-operatório e cirurgia plástica (geral))
 - Título e H1 com: câmara hiperbárica cirurgia plástica (10 / 20) + câmara hiperbárica pós operatório (10 / 10)
 - Subtítulos (H2): câmara hiperbárica após cirurgia plástica; cicatrização ferida cirurgica
-- Repetir no texto: camara, hiperbarica, cicatrizacao, plastica, cirurgia, cirurgica
+- Repetir no texto: camara, hiperbarica, cicatrizacao, cirurgia, plastica, cirurgica
 
 
 **Viram página nova ou reforço de página:** Preço da sessão (título com: câmara hiperbárica valor, câmara hiperbárica preço).
@@ -539,7 +538,7 @@ Para cada página e post que já existe: os termos do título e do H1 (o termo s
 | machucado na mão | 10 | 320 | feridas |
 | machucado no braço | 10 | 320 | feridas |
 
-Total sem tema: 83.
+Total sem tema: 82.
 
 ## Descartadas pelo planejador da pasta (11)
 
