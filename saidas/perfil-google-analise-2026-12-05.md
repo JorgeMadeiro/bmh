@@ -236,3 +236,7 @@ ler hoje: `metadata.hasVoiceOfMerchant = true` nas duas unidades e `pendingMask`
 serviceItems`; Taguatinga em `latlng`). **A troca de categoria (item 5) também está na lista de campos sensíveis**, embora acrescentar
 pese menos que trocar. Sugestão: ligar a Verifications API no console (clique do Jorge) antes das categorias e do endereço, aplicar
 uma unidade por vez e conferir `hasVoiceOfMerchant` e `pendingMask` no dia seguinte.
+
+## Aplicado em 05/12/2026, 08:51 (o Jorge: "aplica")
+
+Nas duas unidades, lido de volta pela API: botão Agendar para wa.me/556133466005 com a mensagem do perfil; fechado em 25/12 e 01/01; descrição nova com "inclusive de cirurgia plástica" (Asa Sul 708, Taguatinga 743 caracteres); serviços com "câmara hiperbárica" (Asa Sul 11, Taguatinga 7). O Google marca as edições como pendentes de análise (hasPendingEdits). Lição: o campo languageCode no rótulo do serviço faz a API responder 500; sem ele, aceita. Não aplicado: categorias e endereço de Taguatinga (risco de nova verificação), avaliação para mergulho (confirmar).
