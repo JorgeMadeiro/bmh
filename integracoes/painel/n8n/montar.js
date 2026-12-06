@@ -564,7 +564,8 @@ const comMonta = (arq) => ler('../../plantoes/monta-mes.js') + '\n' + ler(arq);
 function fluxoPlantoes() {
   x = 0;
   const n = {
-    agenda_: no('Dia 1 às 8h', 'n8n-nodes-base.scheduleTrigger', 1.2, { rule: { interval: [{ field: 'cronExpression', expression: '0 8 1 * *' }] } }),
+    // 8h17, fora da hora cheia (06/12/2026): em 01/12 seis fluxos do n8n disparavam às 8h00 e este foi pulado sem registro
+    agenda_: no('Dia 1 às 8h17', 'n8n-nodes-base.scheduleTrigger', 1.2, { rule: { interval: [{ field: 'cronExpression', expression: '17 8 1 * *' }] } }),
     manual: no('Manual', 'n8n-nodes-base.webhook', 2, { path: 'bmh-plantoes-mes', options: {} }, { webhookId: crypto.randomUUID() }),
     mes: codigo('Qual mês', '../../plantoes/n8n/qual-mes.js'),
     // agenda do iGut dia a dia (03/11/2026): dia sem sessão não vira lacuna; a tarde da lacuna sai pela última sessão + 1h30
@@ -586,7 +587,7 @@ function fluxoPlantoes() {
     msg: codigo('Mensagem de divergências', '../../plantoes/n8n/mensagem.js'),
     tg: no('Telegram · divergências', 'n8n-nodes-base.telegram', 1.2, { chatId: CHAT, text: '={{ $json.texto }}', additionalFields: { appendAttribution: false, parse_mode: 'HTML' }, replyMarkup: 'inlineKeyboard',
       inlineKeyboard: { rows: [{ row: { buttons: [{ text: '✅ Pronto, gerar os e-mails', additionalFields: { callback_data: '={{ $json.botao }}' } }] } }] } }, { credentials: TG }),
-    nota: no('Sobre este fluxo', 'n8n-nodes-base.stickyNote', 1, { content: '## BMH · Plantões · fechamento do mês\n**Traz:** respostas do formulário dos médicos e os horários da agenda do iGut\n**Envia:** aba do mês na planilha e divergências no Telegram\n**Limites:** não recria aba que existe; não inventa plantão\n\nDia 1 às 8h: lê a aba Respostas do formulário dos médicos (Planilha Prestação Serviço Médico), aplica as regras do fechamento (mês do plantão, turnos da BMH, Específico vira manhã + tarde, duplicados, nome e CRM) e cria a aba "MM/AA" com fórmulas; os turnos sem formulário entram no fim da aba, em vermelho, até o Jorge preencher nome e CRM (só onde o iGut tem sessão; a tarde termina na última sessão + 1h30, regra de 03/11/2026). Manda as divergências no Telegram com o botão "Pronto". Não inventa plantão. Manual: /webhook/bmh-plantoes-mes?mes=AAAA-MM (&refazer=1 recria; &prefixo=teste para testar). Código em integracoes/plantoes/.', width: 600, height: 240 }),
+    nota: no('Sobre este fluxo', 'n8n-nodes-base.stickyNote', 1, { content: '## BMH · Plantões · fechamento do mês\n**Traz:** respostas do formulário dos médicos e os horários da agenda do iGut\n**Envia:** aba do mês na planilha e divergências no Telegram\n**Limites:** não recria aba que existe; não inventa plantão\n\nDia 1 às 8h17: lê a aba Respostas do formulário dos médicos (Planilha Prestação Serviço Médico), aplica as regras do fechamento (mês do plantão, turnos da BMH, Específico vira manhã + tarde, duplicados, nome e CRM) e cria a aba "MM/AA" com fórmulas; os turnos sem formulário entram no fim da aba, em vermelho, até o Jorge preencher nome e CRM (só onde o iGut tem sessão; a tarde termina na última sessão + 1h30, regra de 03/11/2026). Manda as divergências no Telegram com o botão "Pronto". Não inventa plantão. Manual: /webhook/bmh-plantoes-mes?mes=AAAA-MM (&refazer=1 recria; &prefixo=teste para testar). Código em integracoes/plantoes/.', width: 600, height: 240 }),
   };
   const cx = {}; liga(cx, n.agenda_.name, n.mes.name); liga(cx, n.manual.name, n.mes.name);
   for (const [a, b] of [[n.mes, n.dias], [n.dias, n.ag], [n.ag, n.hor], [n.hor, n.resp], [n.resp, n.abas], [n.abas, n.monta], [n.monta, n.existe], [n.avisoExiste, n.tgExiste], [n.cria, n.pedidos], [n.pedidos, n.valores], [n.valores, n.formata], [n.formata, n.msg], [n.msg, n.tg]]) liga(cx, a.name, b.name);
@@ -1179,7 +1180,14 @@ function fluxoAvaliacoes() {
     const f = comVigia(chave, monta());
     if (!/^BMH · /.test(f.name)) throw new Error('nome sem BMH');
     let id = IDS.fluxos[chave];
-    if (id) { await api('workflows/' + id, 'PUT', f); console.log('atualizado:', f.name, id); }
+    // a Central põe "Central · cópia do Telegram" depois de cada envio ao Telegram (monta.py, 09/11/2026); o PUT daqui
+    // apagava esses nós (06/12/2026, plantões). Se o fluxo no ar tinha, devolve pelo mesmo script da Central.
+    const COPIA = path.join(process.env.HOME, 'Downloads/Central_Claude/scripts/telegram-copia/monta.py');
+    if (id) { const vivo = await api('workflows/' + id, 'GET'); const copia = (vivo.nodes || []).find((n) => n.name.startsWith('Central · cópia do Telegram'));
+      if (copia && fs.existsSync(COPIA)) { const sub = copia.parameters?.workflowId?.value;
+        const r = JSON.parse(require('child_process').execFileSync('python3', [COPIA, 'acrescenta', sub], { input: JSON.stringify(f) }).toString());
+        f.nodes = r.nodes; f.connections = r.connections; console.log('  cópia do Telegram da Central mantida'); }
+      await api('workflows/' + id, 'PUT', f); console.log('atualizado:', f.name, id); }
     else { const r = await api('workflows', 'POST', f); id = IDS.fluxos[chave] = r.id; console.log('criado:', f.name, id); }
     fs.writeFileSync(path.join(RAIZ, 'n8n-ids.json'), JSON.stringify(IDS, null, 1));
     if (tagBMH) await api(`workflows/${id}/tags`, 'PUT', [{ id: tagBMH.id }]);

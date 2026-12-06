@@ -18,7 +18,7 @@
 
 ## Fluxos (n8n)
 
-1. **"BMH · Plantões · fechamento do mês"** (`QaQ4SIaS2neUfUuS`), dia 1 às 8h: lê Respostas, aplica as regras
+1. **"BMH · Plantões · fechamento do mês"** (`QaQ4SIaS2neUfUuS`), dia 1 às 8h17 (era 8h; em 01/12/2026 foi pulado junto de outros 5 fluxos das 8h00): lê Respostas, aplica as regras
    (`monta-mes.js`: mês da data do plantão; Específico vira manhã + tarde; duplicados pelo médico, fica o envio mais
    recente; nome mais longo e CRM mais frequente), cria a aba "MM/AA" (com as lacunas em vermelho no fim) com fórmulas (separador `;`, a
    planilha é pt-BR), e manda as divergências no Telegram com o botão **"Pronto, gerar os e-mails"**. Se a aba já existe,
