@@ -69,6 +69,20 @@
 - Lição: a instância Madeiro da Evolution não guarda as mensagens dos grupos (só envia); para ler o grupo, exportar a
   conversa pelo celular.
 
+## Novembro/2026 (06/12/2026)
+
+- 15 lacunas na aba "11/26", todas completadas com o Jorge (nome e CRM de cada turno ditos por ele; cópias da aba antes
+  de cada passo em `dados/plantoes/`). A saída da tarde das lacunas seguiu a regra de 03/11 (última sessão finalizada no
+  iGut + 1h30), lida só nos dias das lacunas por fluxo temporário, já apagado: rápido, ao contrário da leitura do mês
+  inteiro que travou o fechamento.
+- Um turno estava com a unidade trocada no formulário; corrigido na aba do mês. A aba Respostas continua com o erro (só
+  o Jorge mexe nela): se a aba de novembro for refeita, o erro volta.
+- Aba reorganizada com `pedidosPlanilha` (lacunas preenchidas dentro do bloco de cada médico, sem a seção de lacunas);
+  total conferido igual antes e depois. Cobertura: todos os turnos do mês com médico.
+- E-mails: o texto saiu do fluxo de e-mails, mas o Telegram fechou a conexão no último nó; os rascunhos ficaram em
+  arquivo `.eml` em `dados/plantoes/` (Gmail ainda não autorizado). Mensagem de conferência por médico, com cada turno,
+  entrada e saída, mandada para a conversa do próprio número do Jorge pela instância Madeiro.
+
 ## Falta
 
 - Gmail: ativar a API do Gmail no projeto e rodar `python3 scripts/gmail-autorizar.py` (entrar com jorgemadeiro@hiperbaricabrasilia.com.br) (escopo só gmail.compose);
