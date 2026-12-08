@@ -190,8 +190,3 @@ desde 13/11). Painel: nó "Meta extras (tabela)" depois de "Meta (tabela)"; cart
 como na Nexo (custo por visita só de anúncio com otimização de distribuição). Cópias de antes em `dados/n8n-copias/20261208-*`.
 Conferido pela API (fluxos ligados, gravação com sucesso, tabela preenchida: nov/dez 23 conversas com 2ª mensagem e 79 visitas ao perfil);
 a página não foi aberta (login do `.env` não entra).
-
-**Públicos do Meta (08/12/2026, o mesmo da Nexo):** nós "Meta · públicos" e "Meta · conjuntos ativos" (credencial `BMH · Meta Instagram
-(token)`, só leitura) depois de "Meta extras (tabela)"; bloco "Públicos do Meta" na página. Mudança direto no fluxo no ar, igual ao
-repositório (`montar.js`, `monta-os-dados.js`, `pagina.html`); cópia de antes em `dados/n8n-copias/20261208-painel-pagina-antes-publicos.json`.
-Não aberto no navegador (login do `.env` não entra).
