@@ -169,3 +169,12 @@ iGut mês a mês, diferença de até 2%). Convênio = alguma sessão pelo plano;
 cortesia e voucher. Mostra: média de sessões e a divisão em faixas fechadas, 1 a 4, 5 a 9 e 10 ou mais sessões (Jorge, 01/12/2026; resumo dos 3 meses fechados mais
 recentes; tabela por mês de início, últimos 6 meses), e "Da avaliação à 1ª sessão" no período escolhido (BMH_conversoes,
 desde 20/10/2026, particular ou convênio pelo convênio da avaliação). Não depende do filtro de anúncio; só contagens na página.
+
+## Venda perdida, origem marcada e CPV (08/12/2026, pedido do Jorge, o mesmo da Nexo)
+
+Dados da planilha da mentoria que faltavam no painel ("tudo isso vale para Nexo e BMH"). Em "Todas as origens", com a base do funil:
+**Não marcaram** (venda perdida = leads da triagem que procuraram menos os que marcaram avaliação, com a taxa e seta; menor é melhor) e
+**Com origem marcada** (avaliações marcadas com origem ÷ total). CPC e Clique → contato dizem que no Google o clique é a visita ao site
+(CPV) e a conversão da página. Mudança só no nó da página, pela API, depois de conferir que o nó no ar era igual ao `pagina.html` do
+repositório; cópia de antes em `dados/n8n-copias/20261208-painel-pagina-antes-venda-perdida.json`. Conferido pela API (o nó traz os
+cartões, fluxo ligado) e pela sintaxe; **não aberto no navegador**: o login `PAINEL_BMH_*` do `.env` não entra mais no painel (401).

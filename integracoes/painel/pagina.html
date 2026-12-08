@@ -411,6 +411,10 @@ function desenhar() {
       ${num('Pedidos de rota', int(d.site.rotas), '"como chegar" no site', delta(d.site.rotas, d.site.rotas_ant, false, int))}
       ${d.funil ? num('Pessoas que procuraram', int((k.pessoas || {}).pessoas), 'leads que chegaram no funil Triagem do Kommo (não conta paciente em tratamento) · desde ' + br(d.funil.desde), cobre('pessoas') ? delta((k.pessoas || {}).pessoas, (d.kommo_pessoas_ant || {}).pessoas, false, int) : '') : ''}
       ${d.funil ? num('Marcaram avaliação', int((k.pessoas || {}).agendaram), 'avaliação marcada no iGut no período, de qualquer origem', cobre('pessoas') ? delta((k.pessoas || {}).agendaram, (d.kommo_pessoas_ant || {}).agendaram, false, int) : '') : ''}
+      ${d.funil ? (() => { const P = k.pessoas || {}, PA = d.kommo_pessoas_ant || {}, perd = P.pessoas ? Math.max(0, P.pessoas - (P.agendaram || 0)) : null, perdA = PA.pessoas ? Math.max(0, PA.pessoas - (PA.agendaram || 0)) : null;
+        // Venda perdida (08/12/2026, Jorge, planilha da mentoria; o mesmo da Nexo): leads da triagem que não marcaram avaliação
+        return num('Não marcaram', int(perd), perd != null ? `venda perdida: ${pct(div(perd, P.pessoas))} dos leads que procuraram` : '', cobre('pessoas') ? delta(div(perd, P.pessoas), div(perdA, PA.pessoas), true, pct) : ''); })() : ''}
+      ${G.ag.total ? num('Com origem marcada', pct(div(G.ag.total - (G.ag.sem || 0), G.ag.total)), `${int(G.ag.total - (G.ag.sem || 0))} de ${int(G.ag.total)} avaliações marcadas chegaram com origem (anúncio, site, Instagram, perfil do Google); o resto, sem origem`, '') : ''}
       ${d.avaliacoes ? num('Avaliações na agenda', int(d.avaliacoes.atual.ag), 'marcadas para os dias do período · ' + Object.entries(d.avaliacoes.atual.unidades).map(([u, x]) => u + ' ' + int(x.ag)).join(' · ') + (d.fim > d.avaliacoes.ate ? ' · até ' + br(d.avaliacoes.ate) : ''), delta(d.avaliacoes.atual.ag, d.avaliacoes.anterior.ag, false, int)) : ''}
       ${d.avaliacoes ? num('Avaliações realizadas', int(d.avaliacoes.atual.feitas), pct(div(d.avaliacoes.atual.feitas, d.avaliacoes.atual.ag)) + ' das agendadas · ' + Object.entries(d.avaliacoes.atual.unidades).map(([u, x]) => u + ' ' + int(x.feitas)).join(' · '), delta(d.avaliacoes.atual.feitas, d.avaliacoes.anterior.feitas, false, int)) : ''}
       ${num('Sessões no iGut', d.atendidos_total == null ? '—' : int(d.atendidos_total), d.atendidos_total == null ? 'entra com o iGut no n8n' : 'sessões realizadas, todas as origens' + (d.produzido_total != null ? ' · produzido ' + brl0(d.produzido_total) + (d.produzido_total_ant ? ' (' + brl0(d.produzido_total_ant) + ' antes)' : '') : ''), d.atendidos_total == null ? '' : delta(d.atendidos_total, d.atendidos_total_ant, false, int))}
@@ -672,10 +676,10 @@ function secaoMetricas(x) {
     ${et(3, 'Clicaram', 'interesse', `
       ${num('Cliques', int(cliques), 'no anúncio', delta(cliques, cliquesA, false, int, true))}
       ${num('CTR', pct(ctr), 'cliques ÷ exibições', delta(ctr, ctrA, false, pct))}
-      ${num('CPC', brl(cpc), 'custo por clique', delta(cpc, cpcA, true, brl))}`)}
+      ${num('CPC', brl(cpc), 'custo por clique · no Google, cada clique é uma visita ao site (CPV)', delta(cpc, cpcA, true, brl))}`)}
     ${et(4, 'Chamaram', 'WhatsApp ou ligação', `
       ${num('Contatos', int(contatos), 'conversas, cliques no WhatsApp e ligações', delta(contatos, contatosA, false, int))}
-      ${num('Clique → contato', pct(txC), 'contatos ÷ cliques', delta(txC, txCA, false, pct))}
+      ${num('Clique → contato', pct(txC), 'contatos ÷ cliques · no Google, é a conversão da página', delta(txC, txCA, false, pct))}
       ${num('Custo por contato (CPL)', brl(cpl), 'investimento ÷ contatos', delta(cpl, cplA, true, brl))}`)}
     ${E.dados.bmh && E.dados.funil ? (() => {   // BMH (19/11/2026): pelo funil comercial, conversas de anúncio (Google e Meta) que marcaram avaliação
       const F = E.dados.funil.atual, pago = F.canais.filter((r) => (r.p === 'google' || r.p === 'meta') && naPlat(r.p)), cv = pago.reduce((t, r) => t + r.conversas, 0), ag5 = pago.reduce((t, r) => t + r.ag, 0);
