@@ -149,6 +149,18 @@ const avaliacaoInicio = (() => { const av = eventos.filter((e) => e.evento === '
     const lim = DateTime.fromISO(e.dia).plus({ days: 60 }).toISODate(), d = (ini[e.paciente_id] || []).filter((x) => x >= e.dia && x <= lim).sort()[0];
     for (const k of [t, 'total']) { const o = (r[k] ||= { av: 0, ini: 0, mesmo: 0, ate3: 0, depois: 0 }); o.av++; if (!d) continue; o.ini++; const g = DateTime.fromISO(d).diff(DateTime.fromISO(e.dia), 'days').days; if (g === 0) o.mesmo++; else if (g <= 3) o.ate3++; else o.depois++; } }
   return { ...r, desde: '2026-10-20' }; })();
+// Públicos do Meta (08/12/2026, Jorge: "no painel"): lidos na hora (nós "Meta · públicos" e "Meta · conjuntos ativos"), com tamanho,
+// situação e onde cada um está em uso (incluído ou excluído nos conjuntos ligados desta conta). Só nomes e contagens do Meta.
+let publicos = null; try {
+  const pa = $('Meta · públicos').first().json || {}, cj = $('Meta · conjuntos ativos').first().json || {};
+  if (Array.isArray(pa.data)) {
+    const uso = {};
+    for (const a of (cj.data || [])) { const cn = (a.campaign && a.campaign.name) || ''; if (typeof doConta === 'function' && !doConta(cn)) continue;
+      for (const [k, l] of [['inclui', a.targeting && a.targeting.custom_audiences], ['exclui', a.targeting && a.targeting.excluded_custom_audiences]])
+        for (const c of (l || [])) (uso[c.id] ||= []).push({ k, camp: cn, conj: a.name || '', verba: Number(a.daily_budget || 0) / 100 }); }
+    publicos = pa.data.map(p => ({ nome: p.name || '', tipo: p.subtype || '', min: Number(p.approximate_count_lower_bound), max: Number(p.approximate_count_upper_bound),
+      dias: p.retention_days, ok: !!(p.delivery_status && p.delivery_status.code === 200), situacao: (p.delivery_status && p.delivery_status.description) || '', uso: uso[p.id] || [] }));
+  } } catch (e) { publicos = null; }
 return [{ json: {
   ok: true, gerado_em: $now.toISO(), inicio: P.inicio, fim: P.fim, conta: { id: 'bmh', nome: 'BMH · Brasília Medicina Hiperbárica' }, contas: [{ id: 'bmh', nome: 'BMH · Brasília Medicina Hiperbárica' }],
   anuncios, anuncios_ant, origens, origens_ant, atendidos_total: igutEntre(P.inicio, P.fim), atendidos_total_ant: igutEntre(P.ant.inicio, P.ant.fim), produzido_total: produzidoEntre(P.inicio, P.fim), produzido_total_ant: produzidoEntre(P.ant.inicio, P.ant.fim), geral: comFunil ? { atual: geralDe(P.inicio, P.fim), anterior: geralDe(P.ant.inicio, P.ant.fim) } : null,
@@ -159,7 +171,7 @@ return [{ json: {
   mes: { inicio: P.mes_inicio, gasto: mesGasto, teto, dia: P.mes_dia, dias: P.mes_dias, fim: P.fim, hoje: P.fim >= P.ontem, projecao: mesGasto / P.mes_dia * P.mes_dias, plataformas: [] },
   guardiao: { modo: cfg.guardiao_modo_teto === 'real' || cfg.guardiao_modo_pausa === 'real' ? 'real' : 'simulacao', acoes: linhas('Guardião (tabela)').filter(r => r.data >= desde3 && r.data <= gFim).sort((a, b) => b.data.localeCompare(a.data))
     .map(r => ({ data: r.data, regra: r.regra, plataforma: r.plataforma, alvo: r.alvo, acao: r.acao, valor_antes: r.valor_antes, valor_novo: r.valor_novo, modo: r.modo, resultado: r.resultado, detalhe: r.detalhe })) }, horas: comFunil ? gradeConversas(P.inicio, P.fim) : { grade, total: totalH }, organico: orgLinhas(P.inicio, P.fim, origens), organico_ant: orgLinhas(P.ant.inicio, P.ant.fim, origens_ant), organico_tot,
-  meta_alcance: [], google_parcela, avisos, anuncios_atualizado: ultimaGravacao,
+  meta_alcance: [], publicos, google_parcela, avisos, anuncios_atualizado: ultimaGravacao,
   funil, avaliacoes, tratamentos, avaliacao_inicio: avaliacaoInicio, bmh: true, mede_agendamento: cfg.mede_agendamento === 'sim', mede_atendimento: cfg.mede_atendimento === 'sim',
   site: { visitas: visitas(TA), visitas_ant: visitas(TB), rotas: rotas.atual, rotas_ant: rotas.anterior },
   avisos_fontes: [

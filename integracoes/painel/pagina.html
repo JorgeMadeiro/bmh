@@ -405,6 +405,8 @@ function desenhar() {
 
     ${secaoMetricas({ ads, adsA, pagos, pagosA, gasto, gastoA, contatos, contatosA, ag, agA, cp, cpA, M, MA, dias, naLacuna: naLacuna || lacunaAnt || !cobre('origem'), num, d })}
 
+    ${E.plataforma === 'google' ? '' : blocoPublicos(d.publicos)}
+
     ${d.bmh ? `<section class="grupo"><div class="cab"><h2>Todas as origens</h2><span class="sub fino">anúncio e orgânico juntos · não muda com os filtros</span></div><div class="nums">
       ${num('Contatos', int(soma(d.anuncios, 'contatos') + soma(d.anuncios, 'ligacoes') + (d.origens || []).filter(o => o.p === 'organico').length), 'anúncio + cliques no WhatsApp sem anúncio', delta(soma(d.anuncios, 'contatos') + soma(d.anuncios, 'ligacoes') + (d.origens || []).filter(o => o.p === 'organico').length, soma(d.anuncios_ant, 'contatos') + soma(d.anuncios_ant, 'ligacoes') + (d.origens_ant || []).filter(o => o.p === 'organico').length, false, int))}
       ${num('Visitas ao site', int(d.site.visitas), 'todas as origens (Analytics)', delta(d.site.visitas, d.site.visitas_ant, false, int))}
@@ -577,6 +579,25 @@ function desenharOrganico() {
   graficos.push(new Chart($('g-org'), { data: { labels: ds.map(brCurto), datasets: canais.map((c, i) => ({ type: 'bar', label: c, data: ds.map(dd => conv.filter(o => o.d === dd && o.camp === c).length), backgroundColor: cor(cores[i % cores.length]), stack: 's', borderRadius: 3 })) },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { color: txt, boxWidth: 12, padding: 10, font: { family: 'Inter', size: 12 } } } },
       scales: { x: { stacked: true, ticks: { color: txt, maxRotation: 0, autoSkip: true, maxTicksLimit: celular ? 5 : 10, font: { size: 11 } }, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { color: txt, precision: 0, maxTicksLimit: 5, font: { size: 11 } }, grid: { color: grid } } } } }));
+}
+
+// Públicos do Meta (08/12/2026, Jorge): o que existe na conta, o tamanho, se dá para usar e onde está em uso hoje.
+function blocoPublicos(P) {
+  if (!P) return '';
+  const TIPO = { WEBSITE: 'Pixel (site e eventos)', IG_BUSINESS: 'Instagram', ENGAGEMENT: 'Facebook ou vídeo', VIDEO: 'Vídeo', CUSTOM: 'Lista', LOOKALIKE: 'Semelhante', OFFLINE_CONVERSION: 'Lista offline' };
+  const tam = p => !(p.min > 20) ? 'o Meta não mostra' : p.min === 1000 && p.max === 1000 ? 'menos de 1.000' : int(p.min) + ' a ' + int(p.max);
+  const jan = p => p.dias ? p.dias + ' dias' : 'sem prazo';
+  const usoTxt = p => !p.uso.length ? '<small class="nulo">não está em uso</small>' : [...new Set(p.uso.map(u => (u.k === 'inclui' ? 'inclui em ' : 'exclui em ') + u.camp))].map(x => `<small>${x}</small>`).join('<br>');
+  const L = P.slice().sort((a, b) => (b.uso.length > 0) - (a.uso.length > 0) || (TIPO[a.tipo] || a.tipo).localeCompare(TIPO[b.tipo] || b.tipo) || a.nome.localeCompare(b.nome));
+  const emUso = P.filter(p => p.uso.length).length, peq = P.filter(p => !p.ok).length;
+  const porTipo = {}; for (const p of P) porTipo[TIPO[p.tipo] || p.tipo] = (porTipo[TIPO[p.tipo] || p.tipo] || 0) + 1;
+  const aberto = (E.abre || {}).publicos;
+  return `<section class="bloco"><div class="cab"><h3>Públicos do Meta</h3><div class="opcoes"><button class="link" data-abre="publicos" aria-expanded="${!!aberto}">${aberto ? 'Esconder' : 'Mostrar'}</button></div><span class="sub fino">o que existe na conta, o tamanho, se dá para usar e onde está em uso hoje · lido na hora</span></div>
+    <p class="sub">${int(P.length)} públicos: ${Object.entries(porTipo).map(([t, n]) => `${t} ${int(n)}`).join(' · ')}. <b>${int(emUso)}</b> em uso nos conjuntos ligados; <b>${int(peq)}</b> pequenos demais para usar. Semelhante (lookalike): ${int(porTipo['Semelhante'] || 0)}.</p>
+    <div id="corpo-publicos" ${aberto ? '' : 'hidden'}><div class="rolagem"><table><thead><tr><th class="txt">Público</th><th class="txt">Tipo</th><th>Tamanho</th><th>Janela</th><th class="txt">Situação</th><th class="txt">Em uso</th></tr></thead><tbody>
+    ${L.map(p => `<tr><td class="txt">${p.nome}</td><td class="txt">${TIPO[p.tipo] || p.tipo}</td><td>${tam(p)}</td><td>${jan(p)}</td><td class="txt">${p.ok ? 'pronto' : '<b>pequeno demais</b>'}</td><td class="txt">${usoTxt(p)}</td></tr>`).join('')}
+    </tbody></table></div></div>
+  </section>`;
 }
 
 function secaoMetricas(x) {
