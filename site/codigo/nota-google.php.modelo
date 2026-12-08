@@ -1,27 +1,102 @@
 /**
- * BMH · nota do Google (14/10/2026). Mostra a nota e o número de avaliações de cada unidade, como estão no Perfil da
- * Empresa no Google. Quem busca é o n8n (fluxo "BMH · Perfil do Google · nota para o site"); aqui o WordPress pergunta
- * no máximo 2 vezes por dia, pelo agendador dele, e guarda a resposta. A página só lê o que está guardado (não espera
- * o n8n), e se o n8n falhar fica o último número bom; sem nenhum guardado, vale o "padrao" escrito na página.
+ * BMH · nota do Google (14/10/2026; refeito em 08/12/2026 no jeito da Nexo). Mostra a nota e o número de avaliações de
+ * cada unidade, como estão no Perfil da Empresa no Google. Quem lê o Google é o n8n (fluxo "BMH · Perfil do Google · nota
+ * para o site"); o WordPress busca o número no n8n e guarda. A página só lê o que está guardado (não espera o n8n), e se
+ * o n8n falhar fica o último número bom; sem nenhum guardado, vale o "padrao" escrito na página.
+ *
+ * O que mudou em 08/12/2026 (o número parava no site):
+ *  1. Quem pede a atualização é o n8n, às 6h41 e às 18h41, por POST /wp-json/bmh/v1/nota-google. Antes dependia só do
+ *     agendador do WordPress, que só roda quando uma visita passa pelo PHP (com o cache do LiteSpeed, quase nunca).
+ *     O agendador do WordPress continua como reserva.
+ *  2. Mudou a nota ou o total: limpa o cache do LiteSpeed das páginas que usam o shortcode (e da home). Antes o número
+ *     novo ficava guardado, mas a página em cache continuava mostrando o antigo.
+ * A rota não recebe dado nenhum: só manda o site buscar no endereço fixo abaixo, no máximo uma vez a cada 10 minutos
+ * (igual à da Nexo). GET devolve o que está guardado (só nota, total e a hora), sem chave.
  * Uso: [bmh_nota_google unidade="asa-sul|taguatinga|todas" campo="nota|total" padrao="4,8"]
- * Guardado no plugin Code Snippets. Para desfazer: desligar este código no painel (a página volta ao "padrao").
+ * Guardado no plugin Code Snippets (snippet 8). Para desfazer: colar de volta a cópia de antes
+ * (dados/copias-site-2026-12-08/snippet-8-antes-nota-agenda.json, fora do git) ou desligar este código (a página volta
+ * ao "padrao").
  */
+function bmh_nota_google_numeros( $d ) {
+	if ( ! is_array( $d ) ) {
+		return array();
+	}
+	return array(
+		(float) ( $d['asa_sul']['nota'] ?? 0 ),
+		(int) ( $d['asa_sul']['total'] ?? 0 ),
+		(float) ( $d['taguatinga']['nota'] ?? 0 ),
+		(int) ( $d['taguatinga']['total'] ?? 0 ),
+	);
+}
+function bmh_nota_google_limpa_cache() {
+	global $wpdb;
+	$ids = $wpdb->get_col( $wpdb->prepare(
+		"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_content LIKE %s LIMIT 50",
+		'%' . $wpdb->esc_like( '[bmh_nota_google' ) . '%'
+	) );
+	foreach ( $ids as $id ) {
+		do_action( 'litespeed_purge_post', (int) $id );
+	}
+	do_action( 'litespeed_purge_url', home_url( '/' ) );
+	return count( $ids );
+}
 function bmh_nota_google_atualiza() {
 	$r = wp_remote_get( '__URL__', array( 'timeout' => 30 ) );
-	if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
-		return;
+	if ( is_wp_error( $r ) ) {
+		return array( 'ok' => false, 'erro' => $r->get_error_message() );
+	}
+	$codigo = (int) wp_remote_retrieve_response_code( $r );
+	if ( 200 !== $codigo ) {
+		return array( 'ok' => false, 'erro' => 'n8n respondeu ' . $codigo );
 	}
 	$d = json_decode( wp_remote_retrieve_body( $r ), true );
-	if ( empty( $d['asa_sul']['total'] ) || empty( $d['taguatinga']['total'] ) ) {
-		return;
+	$n = bmh_nota_google_numeros( $d );
+	if ( ! $n || $n[0] < 1 || $n[0] > 5 || $n[2] < 1 || $n[2] > 5 || $n[1] < 10 || $n[3] < 10 ) {
+		return array( 'ok' => false, 'erro' => 'resposta fora do formato' );
 	}
-	update_option( 'bmh_nota_google', $d, false );
+	$antes = get_option( 'bmh_nota_google' );
+	$mudou = bmh_nota_google_numeros( $antes ) !== $n;
+	update_option( 'bmh_nota_google', array(
+		'atualizado' => isset( $d['atualizado'] ) ? sanitize_text_field( (string) $d['atualizado'] ) : gmdate( 'c' ),
+		'asa_sul'    => array( 'nota' => $n[0], 'total' => $n[1] ),
+		'taguatinga' => array( 'nota' => $n[2], 'total' => $n[3] ),
+	), false );
+	$paginas = $mudou ? bmh_nota_google_limpa_cache() : 0;
+	return array(
+		'ok'         => true,
+		'mudou'      => $mudou,
+		'paginas_limpas' => $paginas,
+		'asa_sul'    => array( 'nota' => $n[0], 'total' => $n[1] ),
+		'taguatinga' => array( 'nota' => $n[2], 'total' => $n[3] ),
+	);
 }
 add_action( 'bmh_nota_google_evento', 'bmh_nota_google_atualiza' );
 add_action( 'init', function () {
 	if ( ! wp_next_scheduled( 'bmh_nota_google_evento' ) ) {
 		wp_schedule_event( time() + 30, 'twicedaily', 'bmh_nota_google_evento' );
 	}
+} );
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'bmh/v1', '/nota-google', array(
+		'methods'             => array( 'GET', 'POST' ),
+		'permission_callback' => '__return_true',
+		'callback'            => function ( $pedido ) {
+			$g        = get_option( 'bmh_nota_google' );
+			$guardado = is_array( $g ) ? array(
+				'atualizado' => $g['atualizado'] ?? null,
+				'asa_sul'    => $g['asa_sul'] ?? null,
+				'taguatinga' => $g['taguatinga'] ?? null,
+			) : null;
+			if ( 'POST' !== $pedido->get_method() ) {
+				return array( 'ok' => true, 'guardado' => $guardado );
+			}
+			if ( get_transient( 'bmh_nota_google_trava' ) ) {
+				return array( 'ok' => true, 'pulado' => 'atualizado há menos de 10 minutos', 'guardado' => $guardado );
+			}
+			set_transient( 'bmh_nota_google_trava', 1, 10 * MINUTE_IN_SECONDS );
+			return bmh_nota_google_atualiza();
+		},
+	) );
 } );
 add_shortcode( 'bmh_nota_google', function ( $a ) {
 	$a = shortcode_atts( array( 'unidade' => 'todas', 'campo' => 'nota', 'padrao' => '' ), $a );

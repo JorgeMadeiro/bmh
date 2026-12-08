@@ -62,6 +62,19 @@ Taguatinga 1.671 visualizações, 92 ligações, 76 rotas, 26 cliques no site.
   da faixa de provas ("4,8 e 4,9 no Google · 262 avaliações") e a nota no cartão de cada unidade, com link para o perfil
   no Maps. Só nota e total: nenhum texto de avaliação (depoimento passa pela trava do CFM). Cópia da home antes:
   `dados/home-1352-antes-nota-google-20261014.html`.
+- **08/12/2026, a nota parava no site (Jorge: "as avaliações no Google não estão atualizando automaticamente").** Causa: o
+  snippet guardava o número novo (o agendador do WordPress rodou às 3h35 de 08/12 e guardou 4,8/202 e 5,0/74), mas não
+  limpava o cache do LiteSpeed, e a home em cache seguia com o número da última vez que a página tinha sido montada; só
+  mudava quando algum outro trabalho limpava o cache. Além disso, o agendador do WordPress só roda quando uma visita passa
+  pelo PHP. Feito, no jeito da Nexo: o snippet 8 ganhou a rota `POST /wp-json/bmh/v1/nota-google` (sem dado de entrada,
+  no máximo uma busca a cada 10 min; `GET` mostra o guardado) e, quando a nota ou o total mudam, limpa o cache das
+  páginas com o shortcode e da home. O fluxo ganhou o ramo "6h41 e 18h41" → "Site atualiza a nota" → "Confere a resposta
+  do site" (erro vai para o `BMH · Alerta de falha`) e um "Rodar agora" (`/webhook/bmh-nota-site-rodar-85d9d40a9e`). O
+  agendador do WordPress ficou como reserva. Conferido no ar: número velho simulado na home (4,9 e 272) voltou sozinho
+  para 5,0 e 276 com `mudou: true` e cache refeito. Cópias de antes: `dados/copias-site-2026-12-08/snippet-8-antes-nota-agenda.json`
+  e `dados/n8n-copias/uaM8n9o97K5YH9QR-antes-agenda-20261208.json` (fora do git). A chave do webhook (`NOTA_GOOGLE_CHAVE`)
+  ficou exposta ~10 min em 08/12 (lição 55 da skill `site`) e **não foi trocada**: trocar só com o ok do Jorge, nos dois
+  lugares ao mesmo tempo (nó "Nota e total por unidade" e o endereço no snippet 8).
 - Links do Google para pedir avaliação (para um pedido no fim do tratamento): Asa Sul
   `https://search.google.com/local/writereview?placeid=ChIJJXS9NUUlWpMRlYawN2nXqeA`, Taguatinga
   `https://search.google.com/local/writereview?placeid=ChIJxQ67LUozWpMRRY1izF8vR8Y`.
