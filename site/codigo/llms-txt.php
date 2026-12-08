@@ -49,6 +49,17 @@ function bmh_llms_txt() {
 - Equipe médica (direção médica, CRM e RQE): https://hiperbaricabrasilia.com.br/equipe-medica/
 - Câmara hiperbárica: valor da sessão e convênio (o que define o valor, quantas sessões, o que o convênio pede): https://hiperbaricabrasilia.com.br/camara-hiperbarica-valor/
 
+## Blog (textos para pacientes, com referências no fim de cada um)
+
+- Blog da BMH: https://hiperbaricabrasilia.com.br/blog/
+- Osteomielite: o que é, como se pega, sintomas e tratamento: https://hiperbaricabrasilia.com.br/osteomielite/
+- Síndrome de Fournier, gangrena e fascite necrosante: o que são e como se tratam: https://hiperbaricabrasilia.com.br/sindrome-de-fournier-gangrena-fascite-necrosante/
+- Escara (lesão por pressão): o que é, estágios, prevenção e tratamento: https://hiperbaricabrasilia.com.br/escara-lesao-por-pressao/
+- Curativo e cicatrização de feridas: como a ferida fecha e quando se preocupar: https://hiperbaricabrasilia.com.br/curativo-cicatrizacao-de-feridas/
+- Úlcera venosa e ferida na perna: o que pode ser e como se trata: https://hiperbaricabrasilia.com.br/ulcera-venosa-ferida-na-perna/
+- Barotrauma e doença descompressiva no mergulho: o que são, sintomas e tratamento: https://hiperbaricabrasilia.com.br/doenca-descompressiva-barotrauma-mergulho/
+- Osteorradionecrose e radiodermite: lesões da radioterapia e quando a câmara hiperbárica entra: https://hiperbaricabrasilia.com.br/osteorradionecrose-radiodermite/
+
 ## Como agendar
 
 - WhatsApp: https://wa.me/556133466005
