@@ -11,8 +11,11 @@ const adRow = r => ({ p: 'google', d: r.dia, camp: r.campanha, grupo: r.grupo, a
   gasto: num(r.gasto), impr: num(r.impressoes), cliques: num(r.cliques), contatos: num(r.contatos), ligacoes: num(r.ligacoes), atend_plat: 0, plat_ag: 0, plat_cp: 0 });
 // Meta (03/11/2026): uma linha por anúncio e dia; contato = conversa iniciada. O teto do mês segue só o do Google (o da Meta não foi decidido)
 let metaAds = []; try { metaAds = linhas('Meta (tabela)').filter(r => r.tipo === 'anuncio'); } catch (e) {}
-const metaRow = r => ({ p: 'meta', d: r.dia, camp: r.campanha, grupo: r.conjunto, ad_id: 'm' + r.ad_id, ad: r.anuncio, link: '',
-  gasto: num(r.gasto), impr: num(r.impressoes), cliques: num(r.cliques_link), contatos: num(r.conversas), ligacoes: 0, atend_plat: 0, plat_ag: 0, plat_cp: 0 });
+// Extras do Meta (08/12/2026, Jorge, planilha da mentoria): conexão (2ª mensagem da pessoa), visitas ao perfil do Instagram e a
+// otimização do conjunto (o tipo da campanha), da BMH_meta_extra_dia pela mesma chave dia|ad_id
+const metaX = {}; try { for (const r of linhas('Meta extras (tabela)')) metaX[r.chave] = r; } catch (e) {}
+const metaRow = r => { const x = metaX[r.chave] || {}; return { p: 'meta', d: r.dia, camp: r.campanha, grupo: r.conjunto, ad_id: 'm' + r.ad_id, ad: r.anuncio, link: '',
+  gasto: num(r.gasto), impr: num(r.impressoes), cliques: num(r.cliques_link), contatos: num(r.conversas), conv2: num(x.conversas_2a), perfil: num(x.visitas_perfil), otim: x.otimizacao || '', ligacoes: 0, atend_plat: 0, plat_ag: 0, plat_cp: 0 }; };
 const doPeriodo = (a, b) => [...ads.filter(r => entre(r.dia, a, b)).map(adRow), ...metaAds.filter(r => entre(r.dia, a, b)).map(metaRow)];
 const anuncios = doPeriodo(P.inicio, P.fim), anuncios_ant = doPeriodo(P.ant.inicio, P.ant.fim);
 const ultimaGravacao = ads.map(r => r.atualizado_em || '').sort().pop() || '';

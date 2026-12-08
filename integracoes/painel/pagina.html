@@ -607,6 +607,15 @@ function secaoMetricas(x) {
   const cpm = impr ? gasto / impr * 1000 : null, cpmA = imprA ? gastoA / imprA * 1000 : null;
   const ctr = div(cliques, impr), ctrA = div(cliquesA, imprA), cpc = div(gasto, cliques), cpcA = div(gastoA, cliquesA);
   const txC = div(contatos, cliques), txCA = div(contatosA, cliquesA), cpl = div(gasto, contatos), cplA = div(gastoA, contatosA);
+  // Conexão e visitas ao perfil (08/12/2026, Jorge, planilha da mentoria; o mesmo da Nexo). Conexão = conversas em que a pessoa mandou a
+  // 2ª mensagem ÷ conversas iniciadas (régua do próprio Meta; o Google não tem). Custo por visita: só anúncios cuja otimização no Meta é
+  // de distribuição (visita ao perfil, alcance, ThruPlay, exibições, engajamento): a etapa sai do tipo da campanha, não do nome.
+  const OTIM_DISTRIB = /^(VISIT_INSTAGRAM_PROFILE|REACH|THRUPLAY|IMPRESSIONS|POST_ENGAGEMENT|AD_RECALL_LIFT|PROFILE_VISIT)$/;
+  const soM = l => l.filter(a => a.p === 'meta'), conM = soma(soM(ads), 'contatos'), conMA = soma(soM(adsA), 'contatos');
+  const conex = div(soma(soM(ads), 'conv2'), conM), conexA = div(soma(soM(adsA), 'conv2'), conMA);
+  const perfil = soma(soM(ads), 'perfil'), perfilA = soma(soM(adsA), 'perfil');
+  const gPerf = l => { const f = soM(l).filter(a => OTIM_DISTRIB.test(a.otim || '')); return { g: soma(f, 'gasto'), v: soma(f, 'perfil') }; };
+  const GP = gPerf(ads), GPA = gPerf(adsA), cpv = div(GP.g, GP.v), cpvA = div(GPA.g, GPA.v);
   // Agendamento e atendimento: taxas sobre as conversas com origem de anúncio; custos só com o investimento dos dias medidos
   const txAg = div(ag, pagos.length), txAgA = div(agA, pagosA.length), cpAg = div(M.gasto, M.ag), cpAgA = div(MA.gasto, MA.ag);
   const txCp = div(cp, ag), txCpA = div(cpA, agA), cpCp = div(M.gasto, M.cp), cpCpA = div(MA.gasto, MA.cp);
@@ -676,10 +685,12 @@ function secaoMetricas(x) {
     ${et(3, 'Clicaram', 'interesse', `
       ${num('Cliques', int(cliques), 'no anúncio', delta(cliques, cliquesA, false, int, true))}
       ${num('CTR', pct(ctr), 'cliques ÷ exibições', delta(ctr, ctrA, false, pct))}
+      ${!verMeta || !perfil ? '' : num('Visitas ao perfil (Instagram)', int(perfil), GP.v ? `custo por visita ${brl(cpv)} nas campanhas que levam ao perfil (distribuição)` : 'vindas dos anúncios do Meta', delta(perfil, perfilA, false, int, true))}
       ${num('CPC', brl(cpc), 'custo por clique · no Google, cada clique é uma visita ao site (CPV)', delta(cpc, cpcA, true, brl))}`)}
     ${et(4, 'Chamaram', 'WhatsApp ou ligação', `
       ${num('Contatos', int(contatos), 'conversas, cliques no WhatsApp e ligações', delta(contatos, contatosA, false, int))}
       ${num('Clique → contato', pct(txC), 'contatos ÷ cliques · no Google, é a conversão da página', delta(txC, txCA, false, pct))}
+      ${!verMeta || !conM ? '' : num('Conexão (Meta)', pct(conex), `${int(soma(soM(ads), 'conv2'))} de ${int(conM)} conversas tiveram a 2ª mensagem da pessoa (contagem do Meta; o Google não tem)`, delta(conex, conexA, false, pct))}
       ${num('Custo por contato (CPL)', brl(cpl), 'investimento ÷ contatos', delta(cpl, cplA, true, brl))}`)}
     ${E.dados.bmh && E.dados.funil ? (() => {   // BMH (19/11/2026): pelo funil comercial, conversas de anúncio (Google e Meta) que marcaram avaliação
       const F = E.dados.funil.atual, pago = F.canais.filter((r) => (r.p === 'google' || r.p === 'meta') && naPlat(r.p)), cv = pago.reduce((t, r) => t + r.conversas, 0), ag5 = pago.reduce((t, r) => t + r.ag, 0);

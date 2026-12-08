@@ -178,3 +178,15 @@ Dados da planilha da mentoria que faltavam no painel ("tudo isso vale para Nexo 
 (CPV) e a conversão da página. Mudança só no nó da página, pela API, depois de conferir que o nó no ar era igual ao `pagina.html` do
 repositório; cópia de antes em `dados/n8n-copias/20261208-painel-pagina-antes-venda-perdida.json`. Conferido pela API (o nó traz os
 cartões, fluxo ligado) e pela sintaxe; **não aberto no navegador**: o login `PAINEL_BMH_*` do `.env` não entra mais no painel (401).
+
+## Conexão e visitas ao perfil do Meta (08/12/2026, "pode fazer a mudança da BMH")
+
+A chave da BMH não cria coluna na `BMH_meta_anuncios_dia` (Forbidden), então os extras foram para uma tabela nova da BMH,
+**`BMH_meta_extra_dia`** (`lQFJap3Pr9MVigoP`; chave `dia|ad_id`, `conversas_2a`, `visitas_perfil`, `otimizacao`). O "BMH · Meta · números
+do dia" (`0FskpyELgh7nBqF0`) pede também `instagram_profile_visits` e `optimization_goal` e grava os extras pelos nós "Só anúncios
+(extras)" e "Grava extras" (mudança feita direto no fluxo no ar: o `monta-numeros-meta.py` geraria junto uma versão nova da verba que
+nunca subiu; antes de rodar o montador, levar esses dois nós e a linha do `Monta as linhas` para ele). Recarregado desde 08/11 (25 linhas,
+desde 13/11). Painel: nó "Meta extras (tabela)" depois de "Meta (tabela)"; cartões **Visitas ao perfil (Instagram)** e **Conexão (Meta)**
+como na Nexo (custo por visita só de anúncio com otimização de distribuição). Cópias de antes em `dados/n8n-copias/20261208-*`.
+Conferido pela API (fluxos ligados, gravação com sucesso, tabela preenchida: nov/dez 23 conversas com 2ª mensagem e 79 visitas ao perfil);
+a página não foi aberta (login do `.env` não entra).
