@@ -4,7 +4,9 @@
      dados estruturados com geo, CEP, sameAs e nome do perfil do Google). Versão anterior:
      site/paginas/fontes/antes-2026-10-15/. Fontes das frases: marketing/conteudo/
      bmh-pagina-unidades-e-referencias-2026-10-15/fontes.md. Monta com scripts/montar-pagina.js.
-     O link do perfil do Google (cid) fica SÓ no JSON (sameAs): link visível para google.com/maps conta como rota. -->
+     O link do perfil do Google (cid) fica SÓ no JSON (sameAs): link visível para google.com/maps conta como rota.
+     08/12/2026 (Clarity, ok do Jorge): telefone do topo abre o WhatsApp da unidade, endereço da lista abre o Google Maps e
+     "Agendar na unidade" repetido depois dos dados e fotos. Cópia de antes: dados/copias-site-2026-12-08-design/. -->
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zcZiVbJ.woff2" crossorigin>
 <style>
 /* Letra declarada aqui, sem a folha do Google Fonts que travava a primeira tela. Se o Google mudar a versão (v20),
@@ -20,6 +22,9 @@ body{background:#fff}
 .bmh{--navy:#002375;--deep:#00143F;--ink:#142033;--txt:#2B3850;--muted:#4A5568;--oxy:#34A9CF;--oxyt:#1A6E93;--mist:#EEF5FA;--line:#DCE5EE;--light:#9EDCF0;
   font-family:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .bmh *{box-sizing:border-box}
+/* 08/12/2026: o Astra põe ".entry-content ul,ol{padding:revert}" no <head> e vencia o padding:0 das listas da BMH (40 px de recuo
+   no celular, nos dados das unidades, nos passos e na lista de convênios) */
+.entry-content .bmh :is(.bmh-fatos,.bmh-dir,.bmh-dirs,.bmh-ind,.bmh-planos,.bmh-steps){padding:0}
 .bmh a{color:var(--navy)}
 .bmh a,.bmh a:hover,.bmh a:focus,.bmh a:visited,.entry-content .bmh a{text-decoration:none!important;-webkit-text-decoration:none!important;box-shadow:none}
 .bmh img{max-width:100%;height:auto;display:block}
@@ -256,6 +261,12 @@ body{background:#fff}
 .bmh-fotos .bmh-fig--larga{grid-column:1/-1}
 .bmh-fotos .bmh-fig--larga img{aspect-ratio:3/2}
 .bmh-duas{display:grid;gap:28px}
+/* 08/12/2026 (Clarity): telefone do topo e endereço das unidades são links; botão repetido depois dos dados e fotos */
+.bmh .bmh-hero__hora a{color:#fff;font-weight:700;border-bottom:1px solid var(--oxy)}
+.bmh .bmh-fatos span a.bmh-rota{color:var(--navy);border-bottom:1px solid var(--oxy)}
+.bmh-unid-cta{margin-top:32px}
+.bmh-unid-cta .bmh-btn{width:100%}
+@media (min-width:860px){.bmh-unid-cta{margin-top:48px}.bmh-unid-cta .bmh-btn{width:auto}}
 @media (min-width:860px){
   .bmh-hero--int .bmh-w{display:block;padding-top:56px;padding-bottom:64px}
   .bmh-hero--int h1{font-size:50px;max-width:900px}
@@ -271,10 +282,11 @@ body{background:#fff}
 <div class="bmh">
 <!-- Mês temático (15/10/2026, Jorge: "pode fazer de todos os meses já"): só cor, sem texto novo. No dia 1º de cada mês liga
      a classe bmh-mes-tematico e as cores da campanha do mês (hora de Brasília). Mudar campanha ou cor = mudar esta tabela
-     (molde _molde/cabecalho.html e home-v2.html) e reenviar as páginas. Contraste das etiquetas conferido (mínimo 5,2). -->
+     (molde _molde/cabecalho.html e home-v2.html) e reenviar as páginas. Contraste das etiquetas conferido (mínimo 5,2).
+     Dezembro sem tema desde 08/12/2026 (decisão do Jorge, como a Nexo): mês fora da tabela = sem linha, laço nem etiqueta. -->
 <script>(function(){try{var T={1:['#9E9E9E','#E0E0E0','#616161'],2:['#6A1B9A','#CE93D8','#6A1B9A'],3:['#8E44AD','#D7BDE2','#7D3C98'],4:['#29B6F6','#B3E5FC','#01579B'],
 5:['#F9A825','#FFE082','#8A5A00'],6:['#E53935','#EF9A9A','#B71C1C'],7:['#F9A825','#FFE082','#8A5A00'],8:['#C9A227','#F1DE9B','#735A0A'],9:['#F9A825','#FFE082','#8A5A00'],
-10:['#E91E63','#F48FB1','#C2185B'],11:['#1E88E5','#90CAF9','#1565C0'],12:['#C62828','#EF9A9A','#B71C1C']};var m=new Date(Date.now()-3*3600*1000).getUTCMonth()+1,c=T[m];if(!c)return;
+10:['#E91E63','#F48FB1','#C2185B'],11:['#1E88E5','#90CAF9','#1565C0']};var m=new Date(Date.now()-3*3600*1000).getUTCMonth()+1,c=T[m];if(!c)return;
 var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setProperty('--bmh-mes',c[0]);r.style.setProperty('--bmh-mes-claro',c[1]);r.style.setProperty('--bmh-mes-etiqueta',c[2])}catch(e){}})();</script>
 <header class="bmh-head"><div class="bmh-w">
 <a class="bmh-logo" href="/"><img src="{{img:bmh-logo.png}}" alt="BMH" width="300" height="159"><span>Brasília Medicina Hiperbárica<small>desde 2004</small></span><span class="bmh-laco" aria-hidden="true"><svg viewBox="0 0 24 36" width="16" height="24" focusable="false"><path fill="var(--bmh-mes,#E91E63)" d="M12 2c-3.3 0-5.5 2.6-5.5 5.6 0 2.3 1.2 4.6 2.8 7.1L3 30l4.2 1.8 4.8-10.6 4.8 10.6L21 30l-6.3-15.3c1.6-2.5 2.8-4.8 2.8-7.1C17.5 4.6 15.3 2 12 2zm0 3.2c1.4 0 2.3 1.1 2.3 2.5 0 1.3-.9 3-2.3 5.2-1.4-2.2-2.3-3.9-2.3-5.2 0-1.4.9-2.5 2.3-2.5z"/></svg></span></a>
@@ -309,7 +321,7 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
 <a class="bmh-btn bmh-btn--oxy bmh-whatsapp" href="{{wa:taguatinga}}">{{svg:wa}}Agendar na unidade Taguatinga</a>
 <a class="bmh-link bmh-rota" href="https://www.google.com/maps/search/?api=1&query=Prime%20Excel%C3%AAncia%20M%C3%A9dica%20Torre%20D%20Setor%20C%20Norte%20Taguatinga%20DF" target="_blank" rel="noopener">Como chegar</a>
 </div>
-<p class="bmh-hero__hora">Telefone e WhatsApp: (61) 3346-6005. A recepção responde todos os dias, das 7h às 19h.</p>
+<p class="bmh-hero__hora">Telefone e WhatsApp: <a class="bmh-whatsapp" href="{{wa:taguatinga}}">(61) 3346-6005</a>. A recepção responde todos os dias, das 7h às 19h.</p>
 </div></section>
 
 <section id="unidade" class="bmh-sec"><div class="bmh-w bmh-duas">
@@ -320,7 +332,7 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
 <p>É a unidade da BMH mais perto de quem mora ou trabalha em Taguatinga, Ceilândia, Samambaia, Águas Claras e Vicente Pires. Assim, quem está nessas regiões não precisa atravessar a cidade todos os dias durante o tratamento.</p>
 </div>
 <ul class="bmh-fatos">
-<li><b>Endereço</b><span>Prédio Prime Excelência Médica, Torre D, Lojas 2 a 5<br>Setor C Norte, Taguatinga, Brasília/DF · CEP 72115-700</span></li>
+<li><b>Endereço</b><span><a class="bmh-rota" href="https://www.google.com/maps/search/?api=1&query=Prime%20Excel%C3%AAncia%20M%C3%A9dica%20Torre%20D%20Setor%20C%20Norte%20Taguatinga%20DF" target="_blank" rel="noopener">Prédio Prime Excelência Médica, Torre D, Lojas 2 a 5<br>Setor C Norte, Taguatinga, Brasília/DF · CEP 72115-700</a></span></li>
 <li><b>Horário</b><span>Todos os dias, inclusive sábado e domingo, das 7h às 19h</span></li>
 <li><b>Telefone e WhatsApp</b><span><a class="bmh-telefone" href="tel:+556133466005">(61) 3346-6005</a></span></li>
 <li><b>Câmaras</b><span>Individuais (monoplace)</span></li>
@@ -344,7 +356,8 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
 <figure class="bmh-fig"><img src="{{img:bmh-taguatinga-consultorio.webp}}" alt="Consultório da avaliação médica na unidade Taguatinga da BMH" width="1000" height="750" loading="lazy"><figcaption>O consultório da avaliação.</figcaption></figure>
 <figure class="bmh-fig"><img src="{{img:bmh-taguatinga-sala.webp}}" alt="Sala de atendimento da unidade Taguatinga da BMH, com maca e pia" width="1000" height="750" loading="lazy"><figcaption>A sala de atendimento.</figcaption></figure>
 </div>
-</div></section>
+</div>
+<div class="bmh-w bmh-unid-cta"><a class="bmh-btn bmh-btn--oxy bmh-whatsapp" href="{{wa:taguatinga}}">{{svg:wa}}Agendar na unidade Taguatinga</a></div></section>
 
 <section id="tratamento" class="bmh-sec bmh-mist"><div class="bmh-w bmh-texto">
 <h2>Oxigenoterapia hiperbárica em Taguatinga: como é o tratamento</h2>
@@ -412,7 +425,7 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
 <div><strong>Taguatinga</strong><br>Prime Excelência Médica, Torre D, Lojas 2 a 5<br>Setor C Norte · CEP 72115-700</div>
 <div><strong>Contato</strong><br><a class="bmh-telefone" href="tel:+556133466005">(61) 3346-6005</a><br><a href="mailto:contato@hiperbaricabrasilia.com.br">contato@hiperbaricabrasilia.com.br</a><br><a href="https://www.instagram.com/hiperbaricabrasilia/" target="_blank" rel="noopener me">Instagram @hiperbaricabrasilia</a></div>
 </div>
-<p class="bmh-foot__links"><a href="/pos-operatorio-cirurgia-plastica/">Pós-operatório</a> · <a href="/feridas-que-nao-cicatrizam/">Feridas e pé diabético</a> · <a href="/convenios/">Convênios</a> · <a href="/equipe-medica/">Equipe médica</a> · <a href="/perguntas-frequentes/">Perguntas frequentes</a> · <a href="/hiperbarica-asa-sul/">Unidade Asa Sul</a> · <a href="/hiperbarica-taguatinga/">Unidade Taguatinga</a></p>
+<p class="bmh-foot__links"><a href="/pos-operatorio-cirurgia-plastica/">Pós-operatório</a> · <a href="/feridas-que-nao-cicatrizam/">Feridas e pé diabético</a> · <a href="/convenios/">Convênios</a> · <a href="/equipe-medica/">Equipe médica</a> · <a href="/perguntas-frequentes/">Perguntas frequentes</a> · <a href="/camara-hiperbarica-valor/">Valor da sessão</a> · <a href="/hiperbarica-asa-sul/">Unidade Asa Sul</a> · <a href="/hiperbarica-taguatinga/">Unidade Taguatinga</a></p>
 <p class="bmh-foot__legal">Responsáveis técnicos: Asa Sul, Dr. Hélio Ivan, CRM-DF 8164, RQE 26705 · Taguatinga, Dr. Alberto Jorge, CRM-DF 7248, RQE 14575 · Diretor médico: Dr. Jorge Madeiro, CRM-DF 31687, RQE 26863 · <a href="/politica-de-privacidade/">Política de privacidade</a></p>
 </div></footer>
 

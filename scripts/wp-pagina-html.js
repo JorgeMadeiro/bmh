@@ -14,7 +14,7 @@
  *        --seo-titulo "..." --seo-desc "..." --resumo "..." --categorias 2,3 [--id 123]
  *        o mesmo, como POST do blog (05/12/2026): sempre RASCUNHO, comentários fechados
  *
- * Marcas que o arquivo usa:  {{img:arquivo}}  {{wa:chave}}  {{svg:wa}}  {{svg:tel}}  {{planos}}  {{schema}}
+ * Marcas que o arquivo usa:  {{img:arquivo}}  {{wa:chave}}  {{wa:chave|nome}} (frase com {nome})  {{svg:wa}}  {{svg:tel}}  {{planos}}  {{schema}}
  *
  * TRAVAS:
  *  - nunca mexe em página do Elementor;
@@ -48,6 +48,12 @@ function monta(html, imagem) {
   html = html.replace(/<!--[\s\S]*?-->\s*/, '');
   html = html.replace('{{planos}}', JSON.stringify(planos)).replace('{{schema}}', schema);
   html = html.replace(/\{\{img:([^}]+)\}\}/g, (_, n) => imagem(n));
+  // frase com {nome} preenchido na montagem (08/12/2026, lista de /convenios/): {{wa:convenio_nome|Bradesco Saúde}}
+  html = html.replace(/\{\{wa:([a-z_]+)\|([^}]+)\}\}/g, (_, k, v) => {
+    const f = require('../integracoes/origem/frases.json').frases.find((x) => x.chave === k);
+    if (!f || !f.mensagem.includes('{nome}')) throw new Error('frase com nome desconhecida: ' + k);
+    return `https://wa.me/${NUMERO}?text=${encodeURIComponent(f.mensagem.replace('{nome}', v.trim()))}`;
+  });
   html = html.replace(/\{\{wa:([a-z]+)\}\}/g, (_, k) => {
     if (!MENSAGENS[k]) throw new Error('mensagem de WhatsApp sem chave: ' + k);
     return `https://wa.me/${NUMERO}?text=${encodeURIComponent(MENSAGENS[k])}`;

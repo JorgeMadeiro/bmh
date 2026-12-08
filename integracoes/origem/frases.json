@@ -92,6 +92,16 @@
       "utm_content": "site: convênio"
     },
     {
+      "chave": "convenio_nome",
+      "_sobre": "08/12/2026: cada nome da lista de /convenios/ abre o WhatsApp com o plano (e a busca da home). Mesma origem do botão 'Confirmar o meu convênio'.",
+      "mensagem": "Olá! Quero confirmar o meu convênio: {nome}.",
+      "inicio": "Olá! Quero confirmar o meu convênio",
+      "origem": "site",
+      "utm_source": "site",
+      "utm_medium": "whatsapp",
+      "utm_content": "site: convênio"
+    },
+    {
       "chave": "anuncio_google",
       "mensagem": "Ola! Vim pelo anuncio da BMH no Google e gostaria de agendar uma avaliacao.",
       "inicio": "Olá! Vim pelo anúncio da BMH no Google",

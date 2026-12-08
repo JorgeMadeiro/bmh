@@ -5,6 +5,8 @@
      memória e em site/dados/convenios.json (busca da home). Perguntas geradas de uma lista só, iguais nos dados estruturados.
      SEO (SEOPress): título "Convênios da câmara hiperbárica em Brasília | BMH"
      descrição "A BMH atende 50 convênios na câmara hiperbárica em Brasília, nas unidades Asa Sul e Taguatinga. Procure o seu plano e confirme pelo WhatsApp."
+     08/12/2026: cada plano da lista é um link do WhatsApp com o nome (frase convenio_nome); com a busca achando um plano só,
+     o "Confirmar pelo WhatsApp" leva o nome dele. Cópia de antes: dados/copias-site-2026-12-08-design/pages-1400.json.
      Busca: funciona sem JavaScript (a lista inteira está no HTML; o campo só aparece com JavaScript). O script não usa o "e" duplo do JavaScript (o WordPress quebra). -->
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zcZiVbJ.woff2" crossorigin>
 <style>
@@ -21,6 +23,9 @@ body{background:#fff}
 .bmh{--navy:#002375;--deep:#00143F;--ink:#142033;--txt:#2B3850;--muted:#4A5568;--oxy:#34A9CF;--oxyt:#1A6E93;--mist:#EEF5FA;--line:#DCE5EE;--light:#9EDCF0;
   font-family:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .bmh *{box-sizing:border-box}
+/* 08/12/2026: o Astra põe ".entry-content ul,ol{padding:revert}" no <head> e vencia o padding:0 das listas da BMH (40 px de recuo
+   no celular, nos dados das unidades, nos passos e na lista de convênios) */
+.entry-content .bmh :is(.bmh-fatos,.bmh-dir,.bmh-dirs,.bmh-ind,.bmh-planos,.bmh-steps){padding:0}
 .bmh a{color:var(--navy)}
 .bmh a,.bmh a:hover,.bmh a:focus,.bmh a:visited,.entry-content .bmh a{text-decoration:none!important;-webkit-text-decoration:none!important;box-shadow:none}
 .bmh img{max-width:100%;height:auto;display:block}
@@ -257,6 +262,12 @@ body{background:#fff}
 .bmh-fotos .bmh-fig--larga{grid-column:1/-1}
 .bmh-fotos .bmh-fig--larga img{aspect-ratio:3/2}
 .bmh-duas{display:grid;gap:28px}
+/* 08/12/2026 (Clarity): telefone do topo e endereço das unidades são links; botão repetido depois dos dados e fotos */
+.bmh .bmh-hero__hora a{color:#fff;font-weight:700;border-bottom:1px solid var(--oxy)}
+.bmh .bmh-fatos span a.bmh-rota{color:var(--navy);border-bottom:1px solid var(--oxy)}
+.bmh-unid-cta{margin-top:32px}
+.bmh-unid-cta .bmh-btn{width:100%}
+@media (min-width:860px){.bmh-unid-cta{margin-top:48px}.bmh-unid-cta .bmh-btn{width:auto}}
 @media (min-width:860px){
   .bmh-hero--int .bmh-w{display:block;padding-top:56px;padding-bottom:64px}
   .bmh-hero--int h1{font-size:50px;max-width:900px}
@@ -274,8 +285,12 @@ body{background:#fff}
 .bmh .bmh-filtro .bmh-res{margin-top:12px;font-size:16px;color:var(--txt)}
 .bmh .bmh-filtro .bmh-conv__p{margin-top:10px}
 .bmh-planos{list-style:none;margin:22px 0 0;padding:0;columns:2;column-gap:16px}
-.bmh-planos li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.3;color:var(--navy)}
+.bmh-planos li{break-inside:avoid;border-bottom:1px solid var(--line);font-weight:700;font-size:16px;line-height:1.3}
 .bmh-planos li[hidden]{display:none}
+/* 08/12/2026: cada plano abre o WhatsApp com o nome dele (frase convenio_nome, mesma origem do botão do topo) */
+.bmh .bmh-planos a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 0;color:var(--navy)}
+.bmh-planos a svg{width:18px;height:18px;flex:none;color:var(--oxyt)}
+.bmh-planos a:hover span,.bmh-planos a:focus span{color:var(--oxyt)}
 .bmh-planos small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 #autorizacao .bmh-steps li{background:var(--mist)}
 @media (min-width:600px){.bmh-planos{columns:3;column-gap:24px}}
@@ -290,10 +305,11 @@ body{background:#fff}
 <div class="bmh">
 <!-- Mês temático (15/10/2026, Jorge: "pode fazer de todos os meses já"): só cor, sem texto novo. No dia 1º de cada mês liga
      a classe bmh-mes-tematico e as cores da campanha do mês (hora de Brasília). Mudar campanha ou cor = mudar esta tabela
-     (molde _molde/cabecalho.html e home-v2.html) e reenviar as páginas. Contraste das etiquetas conferido (mínimo 5,2). -->
+     (molde _molde/cabecalho.html e home-v2.html) e reenviar as páginas. Contraste das etiquetas conferido (mínimo 5,2).
+     Dezembro sem tema desde 08/12/2026 (decisão do Jorge, como a Nexo): mês fora da tabela = sem linha, laço nem etiqueta. -->
 <script>(function(){try{var T={1:['#9E9E9E','#E0E0E0','#616161'],2:['#6A1B9A','#CE93D8','#6A1B9A'],3:['#8E44AD','#D7BDE2','#7D3C98'],4:['#29B6F6','#B3E5FC','#01579B'],
 5:['#F9A825','#FFE082','#8A5A00'],6:['#E53935','#EF9A9A','#B71C1C'],7:['#F9A825','#FFE082','#8A5A00'],8:['#C9A227','#F1DE9B','#735A0A'],9:['#F9A825','#FFE082','#8A5A00'],
-10:['#E91E63','#F48FB1','#C2185B'],11:['#1E88E5','#90CAF9','#1565C0'],12:['#C62828','#EF9A9A','#B71C1C']};var m=new Date(Date.now()-3*3600*1000).getUTCMonth()+1,c=T[m];if(!c)return;
+10:['#E91E63','#F48FB1','#C2185B'],11:['#1E88E5','#90CAF9','#1565C0']};var m=new Date(Date.now()-3*3600*1000).getUTCMonth()+1,c=T[m];if(!c)return;
 var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setProperty('--bmh-mes',c[0]);r.style.setProperty('--bmh-mes-claro',c[1]);r.style.setProperty('--bmh-mes-etiqueta',c[2])}catch(e){}})();</script>
 <header class="bmh-head"><div class="bmh-w">
 <a class="bmh-logo" href="/"><img src="{{img:bmh-logo.png}}" alt="BMH" width="300" height="159"><span>Brasília Medicina Hiperbárica<small>desde 2004</small></span><span class="bmh-laco" aria-hidden="true"><svg viewBox="0 0 24 36" width="16" height="24" focusable="false"><path fill="var(--bmh-mes,#E91E63)" d="M12 2c-3.3 0-5.5 2.6-5.5 5.6 0 2.3 1.2 4.6 2.8 7.1L3 30l4.2 1.8 4.8-10.6 4.8 10.6L21 30l-6.3-15.3c1.6-2.5 2.8-4.8 2.8-7.1C17.5 4.6 15.3 2 12 2zm0 3.2c1.4 0 2.3 1.1 2.3 2.5 0 1.3-.9 3-2.3 5.2-1.4-2.2-2.3-3.9-2.3-5.2 0-1.4.9-2.5 2.3-2.5z"/></svg></span></a>
@@ -334,7 +350,7 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
 <section id="lista" class="bmh-sec"><div class="bmh-w">
 <div class="bmh-texto">
 <h2 id="lista-titulo">Os 50 convênios atendidos</h2>
-<p>A lista vale para as duas unidades e está em ordem alfabética.</p>
+<p>A lista vale para as duas unidades e está em ordem alfabética. Toque no seu plano: o WhatsApp abre com o nome dele, e a recepção confirma.</p>
 </div>
 <div class="bmh-filtro" id="bmh-filtro" hidden>
 <label for="bmh-busca">Procure o seu plano</label>
@@ -343,56 +359,56 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
 <p class="bmh-conv__p">A recepção confere o seu plano antes de agendar. <a class="bmh-whatsapp" href="{{wa:convenio}}">Confirmar pelo WhatsApp</a></p>
 </div>
 <ul class="bmh-planos" id="bmh-planos" aria-labelledby="lista-titulo">
-<li data-nome="AFEB" data-busca="afeb associacao dos funcionarios das empresas brasal brasal">AFEB<small>Associação dos Funcionários das Empresas Brasal</small></li>
-<li data-nome="Affego Saúde" data-busca="affego saude afego">Affego Saúde</li>
-<li data-nome="Amil" data-busca="amil">Amil</li>
-<li data-nome="Assefaz" data-busca="assefaz fundacao assefaz">Assefaz<small>Fundação Assefaz</small></li>
-<li data-nome="Banco Central do Brasil" data-busca="banco central do brasil bacen">Banco Central do Brasil</li>
-<li data-nome="Bradesco Saúde" data-busca="bradesco saude">Bradesco Saúde</li>
-<li data-nome="CAEME" data-busca="caeme">CAEME</li>
-<li data-nome="Caesan" data-busca="caesan">Caesan</li>
-<li data-nome="Camed Saúde" data-busca="camed saude">Camed Saúde</li>
-<li data-nome="Capesesp" data-busca="capesesp">Capesesp</li>
-<li data-nome="Care Plus" data-busca="care plus">Care Plus</li>
-<li data-nome="Casembrapa" data-busca="casembrapa embrapa">Casembrapa</li>
-<li data-nome="Cassi" data-busca="cassi banco do brasil">Cassi</li>
-<li data-nome="CNTI" data-busca="cnti">CNTI</li>
-<li data-nome="Codevasf" data-busca="codevasf">Codevasf</li>
-<li data-nome="Conab" data-busca="conab">Conab</li>
-<li data-nome="E-Vida" data-busca="e vida">E-Vida</li>
-<li data-nome="Fascal" data-busca="fascal">Fascal</li>
-<li data-nome="Funsa" data-busca="funsa">Funsa</li>
-<li data-nome="Fusex" data-busca="fusex fundo de saude do exercito exercito">Fusex<small>Fundo de Saúde do Exército</small></li>
-<li data-nome="GEAP Saúde" data-busca="geap saude">GEAP Saúde</li>
-<li data-nome="Golden Cross" data-busca="golden cross">Golden Cross</li>
-<li data-nome="Gravia" data-busca="gravia">Gravia</li>
-<li data-nome="Inas" data-busca="inas instituto de assistencia a saude do servidor do df gdf saude">Inas<small>Instituto de Assistência à Saúde do Servidor do DF, GDF Saúde</small></li>
-<li data-nome="Life Empresarial Saúde" data-busca="life empresarial saude">Life Empresarial Saúde</li>
-<li data-nome="Mediservice" data-busca="mediservice">Mediservice</li>
-<li data-nome="NotreDame Intermédica" data-busca="notredame intermedica gndi">NotreDame Intermédica</li>
-<li data-nome="Omint Saúde" data-busca="omint saude">Omint Saúde</li>
-<li data-nome="Petrobras" data-busca="petrobras saude petrobras">Petrobras</li>
-<li data-nome="Plan-Assiste" data-busca="plan assiste mpu">Plan-Assiste</li>
-<li data-nome="PMDF" data-busca="pmdf policia militar do distrito federal">PMDF<small>Polícia Militar do Distrito Federal</small></li>
-<li data-nome="Postal Saúde" data-busca="postal saude correios">Postal Saúde<small>Correios</small></li>
-<li data-nome="Prevent Senior" data-busca="prevent senior">Prevent Senior</li>
-<li data-nome="Proasa" data-busca="proasa programa adventista de saude">Proasa<small>Programa Adventista de Saúde</small></li>
-<li data-nome="Pró-Saúde" data-busca="pro saude">Pró-Saúde</li>
-<li data-nome="Real Grandeza" data-busca="real grandeza">Real Grandeza</li>
-<li data-nome="Saúde BRB" data-busca="saude brb">Saúde BRB</li>
-<li data-nome="Saúde Caixa" data-busca="saude caixa caixa economica">Saúde Caixa</li>
-<li data-nome="Serpro" data-busca="serpro">Serpro</li>
-<li data-nome="SIS Senado Federal" data-busca="sis senado federal">SIS Senado Federal</li>
-<li data-nome="Smile Saúde" data-busca="smile saude">Smile Saúde</li>
-<li data-nome="STF-Med" data-busca="stf med">STF-Med</li>
-<li data-nome="STJ" data-busca="stj superior tribunal de justica">STJ<small>Superior Tribunal de Justiça</small></li>
-<li data-nome="STM" data-busca="stm superior tribunal militar">STM<small>Superior Tribunal Militar</small></li>
-<li data-nome="SulAmérica Saúde" data-busca="sulamerica saude">SulAmérica Saúde</li>
-<li data-nome="TJDFT" data-busca="tjdft">TJDFT</li>
-<li data-nome="TRF Pró-Social" data-busca="trf pro social">TRF Pró-Social</li>
-<li data-nome="TRT" data-busca="trt">TRT</li>
-<li data-nome="TST Saúde" data-busca="tst saude">TST Saúde</li>
-<li data-nome="Unafisco Saúde" data-busca="unafisco saude">Unafisco Saúde</li>
+<li data-nome="AFEB" data-busca="afeb associacao dos funcionarios das empresas brasal brasal"><a class="bmh-whatsapp" href="{{wa:convenio_nome|AFEB}}"><span>AFEB<small>Associação dos Funcionários das Empresas Brasal</small></span>{{svg:wa}}</a></li>
+<li data-nome="Affego Saúde" data-busca="affego saude afego"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Affego Saúde}}"><span>Affego Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="Amil" data-busca="amil"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Amil}}"><span>Amil</span>{{svg:wa}}</a></li>
+<li data-nome="Assefaz" data-busca="assefaz fundacao assefaz"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Assefaz}}"><span>Assefaz<small>Fundação Assefaz</small></span>{{svg:wa}}</a></li>
+<li data-nome="Banco Central do Brasil" data-busca="banco central do brasil bacen"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Banco Central do Brasil}}"><span>Banco Central do Brasil</span>{{svg:wa}}</a></li>
+<li data-nome="Bradesco Saúde" data-busca="bradesco saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Bradesco Saúde}}"><span>Bradesco Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="CAEME" data-busca="caeme"><a class="bmh-whatsapp" href="{{wa:convenio_nome|CAEME}}"><span>CAEME</span>{{svg:wa}}</a></li>
+<li data-nome="Caesan" data-busca="caesan"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Caesan}}"><span>Caesan</span>{{svg:wa}}</a></li>
+<li data-nome="Camed Saúde" data-busca="camed saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Camed Saúde}}"><span>Camed Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="Capesesp" data-busca="capesesp"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Capesesp}}"><span>Capesesp</span>{{svg:wa}}</a></li>
+<li data-nome="Care Plus" data-busca="care plus"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Care Plus}}"><span>Care Plus</span>{{svg:wa}}</a></li>
+<li data-nome="Casembrapa" data-busca="casembrapa embrapa"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Casembrapa}}"><span>Casembrapa</span>{{svg:wa}}</a></li>
+<li data-nome="Cassi" data-busca="cassi banco do brasil"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Cassi}}"><span>Cassi</span>{{svg:wa}}</a></li>
+<li data-nome="CNTI" data-busca="cnti"><a class="bmh-whatsapp" href="{{wa:convenio_nome|CNTI}}"><span>CNTI</span>{{svg:wa}}</a></li>
+<li data-nome="Codevasf" data-busca="codevasf"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Codevasf}}"><span>Codevasf</span>{{svg:wa}}</a></li>
+<li data-nome="Conab" data-busca="conab"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Conab}}"><span>Conab</span>{{svg:wa}}</a></li>
+<li data-nome="E-Vida" data-busca="e vida"><a class="bmh-whatsapp" href="{{wa:convenio_nome|E-Vida}}"><span>E-Vida</span>{{svg:wa}}</a></li>
+<li data-nome="Fascal" data-busca="fascal"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Fascal}}"><span>Fascal</span>{{svg:wa}}</a></li>
+<li data-nome="Funsa" data-busca="funsa"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Funsa}}"><span>Funsa</span>{{svg:wa}}</a></li>
+<li data-nome="Fusex" data-busca="fusex fundo de saude do exercito exercito"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Fusex}}"><span>Fusex<small>Fundo de Saúde do Exército</small></span>{{svg:wa}}</a></li>
+<li data-nome="GEAP Saúde" data-busca="geap saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|GEAP Saúde}}"><span>GEAP Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="Golden Cross" data-busca="golden cross"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Golden Cross}}"><span>Golden Cross</span>{{svg:wa}}</a></li>
+<li data-nome="Gravia" data-busca="gravia"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Gravia}}"><span>Gravia</span>{{svg:wa}}</a></li>
+<li data-nome="Inas" data-busca="inas instituto de assistencia a saude do servidor do df gdf saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Inas}}"><span>Inas<small>Instituto de Assistência à Saúde do Servidor do DF, GDF Saúde</small></span>{{svg:wa}}</a></li>
+<li data-nome="Life Empresarial Saúde" data-busca="life empresarial saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Life Empresarial Saúde}}"><span>Life Empresarial Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="Mediservice" data-busca="mediservice"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Mediservice}}"><span>Mediservice</span>{{svg:wa}}</a></li>
+<li data-nome="NotreDame Intermédica" data-busca="notredame intermedica gndi"><a class="bmh-whatsapp" href="{{wa:convenio_nome|NotreDame Intermédica}}"><span>NotreDame Intermédica</span>{{svg:wa}}</a></li>
+<li data-nome="Omint Saúde" data-busca="omint saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Omint Saúde}}"><span>Omint Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="Petrobras" data-busca="petrobras saude petrobras"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Petrobras}}"><span>Petrobras</span>{{svg:wa}}</a></li>
+<li data-nome="Plan-Assiste" data-busca="plan assiste mpu"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Plan-Assiste}}"><span>Plan-Assiste</span>{{svg:wa}}</a></li>
+<li data-nome="PMDF" data-busca="pmdf policia militar do distrito federal"><a class="bmh-whatsapp" href="{{wa:convenio_nome|PMDF}}"><span>PMDF<small>Polícia Militar do Distrito Federal</small></span>{{svg:wa}}</a></li>
+<li data-nome="Postal Saúde" data-busca="postal saude correios"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Postal Saúde}}"><span>Postal Saúde<small>Correios</small></span>{{svg:wa}}</a></li>
+<li data-nome="Prevent Senior" data-busca="prevent senior"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Prevent Senior}}"><span>Prevent Senior</span>{{svg:wa}}</a></li>
+<li data-nome="Proasa" data-busca="proasa programa adventista de saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Proasa}}"><span>Proasa<small>Programa Adventista de Saúde</small></span>{{svg:wa}}</a></li>
+<li data-nome="Pró-Saúde" data-busca="pro saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Pró-Saúde}}"><span>Pró-Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="Real Grandeza" data-busca="real grandeza"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Real Grandeza}}"><span>Real Grandeza</span>{{svg:wa}}</a></li>
+<li data-nome="Saúde BRB" data-busca="saude brb"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Saúde BRB}}"><span>Saúde BRB</span>{{svg:wa}}</a></li>
+<li data-nome="Saúde Caixa" data-busca="saude caixa caixa economica"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Saúde Caixa}}"><span>Saúde Caixa</span>{{svg:wa}}</a></li>
+<li data-nome="Serpro" data-busca="serpro"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Serpro}}"><span>Serpro</span>{{svg:wa}}</a></li>
+<li data-nome="SIS Senado Federal" data-busca="sis senado federal"><a class="bmh-whatsapp" href="{{wa:convenio_nome|SIS Senado Federal}}"><span>SIS Senado Federal</span>{{svg:wa}}</a></li>
+<li data-nome="Smile Saúde" data-busca="smile saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Smile Saúde}}"><span>Smile Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="STF-Med" data-busca="stf med"><a class="bmh-whatsapp" href="{{wa:convenio_nome|STF-Med}}"><span>STF-Med</span>{{svg:wa}}</a></li>
+<li data-nome="STJ" data-busca="stj superior tribunal de justica"><a class="bmh-whatsapp" href="{{wa:convenio_nome|STJ}}"><span>STJ<small>Superior Tribunal de Justiça</small></span>{{svg:wa}}</a></li>
+<li data-nome="STM" data-busca="stm superior tribunal militar"><a class="bmh-whatsapp" href="{{wa:convenio_nome|STM}}"><span>STM<small>Superior Tribunal Militar</small></span>{{svg:wa}}</a></li>
+<li data-nome="SulAmérica Saúde" data-busca="sulamerica saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|SulAmérica Saúde}}"><span>SulAmérica Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="TJDFT" data-busca="tjdft"><a class="bmh-whatsapp" href="{{wa:convenio_nome|TJDFT}}"><span>TJDFT</span>{{svg:wa}}</a></li>
+<li data-nome="TRF Pró-Social" data-busca="trf pro social"><a class="bmh-whatsapp" href="{{wa:convenio_nome|TRF Pró-Social}}"><span>TRF Pró-Social</span>{{svg:wa}}</a></li>
+<li data-nome="TRT" data-busca="trt"><a class="bmh-whatsapp" href="{{wa:convenio_nome|TRT}}"><span>TRT</span>{{svg:wa}}</a></li>
+<li data-nome="TST Saúde" data-busca="tst saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|TST Saúde}}"><span>TST Saúde</span>{{svg:wa}}</a></li>
+<li data-nome="Unafisco Saúde" data-busca="unafisco saude"><a class="bmh-whatsapp" href="{{wa:convenio_nome|Unafisco Saúde}}"><span>Unafisco Saúde</span>{{svg:wa}}</a></li>
 </ul>
 <p class="bmh-mais">Não achou o seu plano? A lista muda de tempos em tempos. <a class="bmh-link bmh-whatsapp" href="{{wa:convenio}}">Pergunte à recepção</a></p>
 </div></section>
@@ -464,7 +480,7 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
 <div><strong>Taguatinga</strong><br>Prime Excelência Médica, Torre D, Lojas 2 a 5<br>Setor C Norte · CEP 72115-700</div>
 <div><strong>Contato</strong><br><a class="bmh-telefone" href="tel:+556133466005">(61) 3346-6005</a><br><a href="mailto:contato@hiperbaricabrasilia.com.br">contato@hiperbaricabrasilia.com.br</a><br><a href="https://www.instagram.com/hiperbaricabrasilia/" target="_blank" rel="noopener me">Instagram @hiperbaricabrasilia</a></div>
 </div>
-<p class="bmh-foot__links"><a href="/pos-operatorio-cirurgia-plastica/">Pós-operatório</a> · <a href="/feridas-que-nao-cicatrizam/">Feridas e pé diabético</a> · <a href="/convenios/">Convênios</a> · <a href="/equipe-medica/">Equipe médica</a> · <a href="/perguntas-frequentes/">Perguntas frequentes</a> · <a href="/hiperbarica-asa-sul/">Unidade Asa Sul</a> · <a href="/hiperbarica-taguatinga/">Unidade Taguatinga</a></p>
+<p class="bmh-foot__links"><a href="/pos-operatorio-cirurgia-plastica/">Pós-operatório</a> · <a href="/feridas-que-nao-cicatrizam/">Feridas e pé diabético</a> · <a href="/convenios/">Convênios</a> · <a href="/equipe-medica/">Equipe médica</a> · <a href="/perguntas-frequentes/">Perguntas frequentes</a> · <a href="/camara-hiperbarica-valor/">Valor da sessão</a> · <a href="/hiperbarica-asa-sul/">Unidade Asa Sul</a> · <a href="/hiperbarica-taguatinga/">Unidade Taguatinga</a></p>
 <p class="bmh-foot__legal">Responsáveis técnicos: Asa Sul, Dr. Hélio Ivan, CRM-DF 8164, RQE 26705 · Taguatinga, Dr. Alberto Jorge, CRM-DF 7248, RQE 14575 · Diretor médico: Dr. Jorge Madeiro, CRM-DF 31687, RQE 26863 · <a href="/politica-de-privacidade/">Política de privacidade</a></p>
 </div></footer>
 
@@ -509,6 +525,8 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
   var itens = lista.getElementsByTagName('li');
   var chaves = [];
   for (var i = 0; i < itens.length; i++) { chaves.push(limpa(itens[i].getAttribute('data-busca'))); }
+  var conf = caixa.querySelector('.bmh-conv__p a');
+  var padrao = conf ? conf.getAttribute('href') : '';
   caixa.hidden = false;
   campo.addEventListener('input', function () {
     var q = limpa(campo.value);
@@ -519,6 +537,11 @@ var r=document.documentElement;r.classList.add('bmh-mes-tematico');r.style.setPr
       if (mostra) { achados.push(itens[j].getAttribute('data-nome')); }
     }
     res.className = achados.length > 0 ? 'bmh-res bmh-res--ok' : 'bmh-res';
+    if (conf) {
+      var unico = null;
+      if (achados.length === 1) { for (var u = 0; u < itens.length; u++) { if (!itens[u].hidden) { unico = itens[u].getElementsByTagName('a')[0]; } } }
+      conf.setAttribute('href', unico ? unico.getAttribute('href') : padrao);
+    }
     if (q.length < 2) { res.className = 'bmh-res'; res.textContent = ''; return; }
     var unimed = q.length >= 3 ? ('unimed'.indexOf(q) === 0 || q.indexOf('unimed') !== -1) : false;
     if (unimed) {

@@ -1,5 +1,6 @@
 <!-- wa-da-pagina: duvida -->
-<!-- BMH · página do blog (fonte), RASCUNHO de 05/12/2026. Monta com scripts/montar-pagina.js blog.
+<!-- BMH · página do blog (fonte), 05/12/2026, publicada em 08/12/2026 (pedido 255). Monta com scripts/montar-pagina.js blog.
+     08/12/2026: duas linhas (Jorge), "Para pacientes" (categoria 11) e "Para médicos" (categoria 12), cada uma com o seu Loop de consulta.
      Endereço: /blog/. A lista dos posts é um bloco nativo "Loop de consulta" (Query Loop) no meio da página: ela se atualiza
      sozinha quando um post é publicado (lição 40 da skill site). Enquanto não houver post publicado, mostra o aviso.
      SEO: título "Blog da BMH: feridas, infecções e oxigenoterapia hiperbárica" · descrição "Textos da BMH sobre feridas, infecções graves, mergulho e lesões da radioterapia, e onde a oxigenoterapia hiperbárica entra no tratamento." -->
@@ -12,6 +13,10 @@
 .bmh-blog-lista .wp-block-post-title a{color:var(--navy);text-decoration:none}
 .bmh-blog-lista .wp-block-post-excerpt{margin-top:8px;color:var(--txt);font-size:16px;line-height:1.55}
 .bmh-blog-lista .wp-block-post-excerpt__more-link{font-weight:700;color:var(--oxyt)}
+.bmh-blog-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.bmh-blog-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--navy);border-radius:999px;font-weight:700;font-size:16px;color:var(--navy)}
+.bmh .bmh-blog-med{margin-top:48px}
+.bmh-blog-lista .wp-block-query-no-results p,.bmh-blog-lista>p{color:var(--txt);margin-top:14px}
 </style>
 <div class="bmh">
 {{molde:cabecalho}}
@@ -27,10 +32,11 @@
 </div></section>
 
 <section id="textos" class="bmh-sec"><div class="bmh-w">
-<div class="bmh-texto"><h2>Textos mais recentes</h2></div>
+<nav class="bmh-blog-nav" aria-label="Linhas do blog"><a href="#pacientes">Para pacientes</a><a href="#medicos">Para médicos</a></nav>
+<div class="bmh-texto" id="pacientes"><h2>Para pacientes</h2><p>Doenças e situações em que a câmara hiperbárica pode entrar no tratamento, o que esperar e quando procurar o médico.</p></div>
 <!-- /wp:html -->
 
-<!-- wp:query {"queryId":1,"query":{"perPage":20,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"bmh-blog-lista"} -->
+<!-- wp:query {"queryId":1,"query":{"perPage":30,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"taxQuery":{"category":[11]}},"className":"bmh-blog-lista"} -->
 <div class="wp-block-query bmh-blog-lista"><!-- wp:post-template -->
 <!-- wp:post-title {"isLink":true,"level":3} /-->
 <!-- wp:post-excerpt {"moreText":"Ler o texto"} /-->
@@ -38,12 +44,30 @@
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p>Os primeiros textos estão em preparação.</p>
+<p>Os primeiros textos para pacientes estão em preparação.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->
 
 <!-- wp:html -->
+<div class="bmh-texto bmh-blog-med" id="medicos"><h2>Para médicos</h2><p>Indicação, evidência e encaminhamento para a oxigenoterapia hiperbárica, para o médico que acompanha o paciente.</p></div>
+<!-- /wp:html -->
+
+<!-- wp:query {"queryId":2,"query":{"perPage":30,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"taxQuery":{"category":[12]}},"className":"bmh-blog-lista"} -->
+<div class="wp-block-query bmh-blog-lista"><!-- wp:post-template -->
+<!-- wp:post-title {"isLink":true,"level":3} /-->
+<!-- wp:post-excerpt {"moreText":"Ler o texto"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Os primeiros textos para médicos estão em preparação. Para encaminhar um paciente agora, fale com a recepção pelo WhatsApp.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query -->
+
+<!-- wp:html -->
+<a class="bmh-btn bmh-btn--line bmh-whatsapp" href="{{wa:cirurgiao}}" style="margin-top:22px">Encaminhar um paciente</a>
 <p class="bmh-mais"><a class="bmh-link" href="/perguntas-frequentes/">Ver as perguntas frequentes sobre a câmara hiperbárica</a></p>
 </div></section>
 
