@@ -24,7 +24,7 @@ function decideMeta(E) {
   const tetoTxt = [cfg['meta_teto_mes_' + E.hoje.slice(0, 7)], cfg.meta_teto_mes].find(v => v !== undefined && v !== null && String(v).trim() !== '');
   const TETO = tetoTxt === undefined ? null : Number(String(tetoTxt).replace(',', '.'));
   const DA_CASA = new Set(['Meta', ...String(cfg.meta_alteracoes_da_casa || 'Claude BMH').split(',').map(s => s.trim()).filter(Boolean)]);
-  const REPETE_EM_7 = new Set(['meta_frequencia', 'meta_anuncio_problema']);   // o resto aparece todo dia enquanto durar
+  const REPETE_EM_7 = new Set(['meta_frequencia', 'meta_anuncio_problema', 'regua_1000_segue', 'fila_vazia', 'reserva_falta']);   // o resto aparece todo dia enquanto durar
 
   const num = v => Number(v) || 0;
   const brl = v => 'R$ ' + num(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -133,6 +133,10 @@ function decideMeta(E) {
     }
   }
 
+  // (9) Régua de dezembro e troca pela verba (09/12/2026: decidida para a Nexo e levada à BMH, o Jorge: "pode colocar na BMH também").
+  // Só pausa e liga ANÚNCIO, em modo real (BMH_config meta_regua_modo = simulacao desliga); nunca mexe em verba.
+  for (const a of reguaMeta(E, { ativos, campAtiva, CONV })) add(a);
+
   // Trava de continuidade (Jorge, 20/10/2026): antes de `meta_no_ar_ate`, nenhuma proposta deixa a conta sem anúncio rodando.
   // Se as pausas propostas desligariam o último conjunto ligado, viram aviso.
   if (NO_AR_ATE && E.hoje <= NO_AR_ATE) {
@@ -153,6 +157,111 @@ function decideMeta(E) {
   const desde = maisDias(E.hoje, -7);
   const visto = new Set((E.registro || []).filter(r => r.plataforma === 'meta' && r.data >= desde && r.data < E.hoje).map(r => r.regra + '|' + r.alvo_id));
   return out.filter(a => !(REPETE_EM_7.has(a.regra) && visto.has(a.regra + '|' + a.alvo_id)));
+}
+// Régua de dezembro e troca pela verba (09/12/2026). As mesmas regras do guardião da Nexo (7Fd3ceQbmAz0Przl), com a média da BMH:
+//   captação: ao passar de 1.000 exibições, conversa acima da média dos conjuntos de mensagem da BMH nos 30 dias E CTR "todos" abaixo de
+//   1% → sai; conversa cara com CTR de 1% ou mais → segue. Remarketing (conjunto com público personalizado que não seja só semelhante):
+//   conversa acima da média → sai, sem a exceção do CTR. Toda semana (500+ exibições nos 7 dias e nos 7 anteriores): CTR caiu 30% ou
+//   mais, ou frequência acima de 2,5 → cansou. Distribuição (visita ao perfil): 1,5× a média do custo por visita, +30% na semana ou
+//   frequência acima de 2,5.
+//   Troca (decisões A e "pela verba"): "sai" liga a reserva "[fila]" do conjunto e pausa; sem reserva pausa mesmo sendo o único.
+//   "Cansou": conjunto até R$ 20/dia troca direta; acima, troca suave (a reserva entra junto; com 1.000 exibições fica quem agendou mais,
+//   empate pela conversa mais barata com CTR de 1% ou mais; se em 5 dias ela não chegar a 1.000, o antigo pausa 2 dias e volta).
+//   Sem reserva no cansaço, o atual fica. Conjunto ativo sem anúncio no ar e com reserva: a reserva entra. Um anúncio por conjunto por dia.
+function reguaMeta(E, ctx) {
+  const cfg = E.cfg || {}, out = [];
+  const num = v => Number(v) || 0;
+  const lista = r => (r && Array.isArray(r.data)) ? r.data : [];
+  const brl = v => 'R$ ' + num(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct2 = v => (v * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
+  const real = cfg.meta_regua_modo !== 'simulacao' && !E.teste;
+  const acao = (a) => ({ hoje: E.hoje, teste: !!E.teste, plataforma: 'meta', tipo: 'anuncio', alvo_id: '', alvo: '', valor_antes: '', valor_novo: '', detalhe: '',
+    ...a, modo: real && a.acao !== 'avisar' ? 'real' : 'simulacao', resultado: a.acao === 'avisar' ? 'aviso' : (real ? 'aplicado' : 'simulado') });
+  const add = a => out.push(acao(a));
+  const conv = x => num(((x.actions || []).find(a => a.action_type === ctx.CONV) || {}).value);
+  const lead = x => num(((x.actions || []).find(a => a.action_type === 'onsite_conversion.lead') || {}).value);
+  const visitas = x => num(x.instagram_profile_visits);
+  const ads = lista(E.anuncios), conjs = lista(E.conjuntos);
+  const ativosC = ctx.ativos.filter(c => ctx.campAtiva.has(c.campaign_id));
+  const porId = l => Object.fromEntries(lista(l).map(x => [x.ad_id, x]));
+  const V = porId(E.adVida), S7 = porId(E.ad7), S14 = porId(E.ad14);
+  const c30 = lista(E.conj30);
+  const ehMsg = c => c.optimization_goal === 'CONVERSATIONS' || /WHATSAPP|MESSAGING/.test(String(c.destination_type || ''));
+  const l30m = c30.filter(x => /CONVERSATIONS|REPLIES/.test(x.optimization_goal || '')), cv30 = l30m.reduce((s, x) => s + conv(x), 0);
+  const media = cv30 ? l30m.reduce((s, x) => s + num(x.spend), 0) / cv30 : null;
+  const l30d = c30.filter(x => x.optimization_goal === 'VISIT_INSTAGRAM_PROFILE'), vi30 = l30d.reduce((s, x) => s + visitas(x), 0);
+  const mediaV = vi30 ? l30d.reduce((s, x) => s + num(x.spend), 0) / vi30 : null;
+  const tipoPub = Object.fromEntries(lista(E.publicos).map(p => [p.id, p.subtype || '']));
+  const rmkt = new Set(conjs.filter(c => ((c.targeting || {}).custom_audiences || []).some(x => tipoPub[x.id] !== 'LOOKALIKE')).map(c => c.id));
+  const msg = new Set(ativosC.filter(ehMsg).map(c => c.id)), dist = new Set(ativosC.filter(c => c.optimization_goal === 'VISIT_INSTAGRAM_PROFILE').map(c => c.id));
+  const R = [];
+  for (const a of ads.filter(x => x.effective_status === 'ACTIVE' && (msg.has(x.adset_id) || dist.has(x.adset_id)))) {
+    const v = V[a.id] || {}, s7 = S7[a.id] || {}, s14 = S14[a.id] || {};
+    const imp = num(v.impressions), imp7 = num(s7.impressions), ip = num(s14.impressions) - imp7, f7 = num(s7.frequency);
+    const base = { alvo_id: a.id, alvo: a.name, acao: 'avisar' };
+    if (msg.has(a.adset_id)) {
+      if (media && imp >= 1000 && imp - imp7 < 1000) {
+        const cv = conv(v), custo = cv ? num(v.spend) / cv : null, ctr = imp ? num(v.clicks) / imp : 0, caro = !cv || custo > media, ehR = rmkt.has(a.adset_id);
+        if (caro && (ehR || ctr < 0.01)) R.push({ k: 'sai', a, ...base, regra: 'regua_1000', valor_antes: custo ? brl(custo) : 'sem conversa',
+          detalhe: `"${a.name}" sai. Em ${imp} exibições, conversa a ${custo ? brl(custo) : 'nenhuma'} (média da BMH ${brl(media)}) e CTR ${pct2(ctr)}${ehR ? ' (remarketing: sem a exceção do CTR)' : ', abaixo de 1%'}` });
+        else if (caro) add({ ...base, regra: 'regua_1000_segue', valor_antes: custo ? brl(custo) : 'sem conversa',
+          detalhe: `"${a.name}" tem conversa cara (${custo ? brl(custo) : 'nenhuma'}, média ${brl(media)}), mas CTR ${pct2(ctr)} de 1% ou mais: segue` });
+      }
+      if (imp7 >= 500 && ip >= 500) { const c7 = num(s7.clicks) / imp7, cA = (num(s14.clicks) - num(s7.clicks)) / ip;
+        if (cA > 0 && c7 < cA * 0.7) R.push({ k: 'troca', a, ...base, regra: 'regua_cansaco', valor_antes: pct2(cA), valor_novo: pct2(c7), detalhe: `"${a.name}" cansou. CTR caiu de ${pct2(cA)} para ${pct2(c7)} (mais de 30%) contra a semana anterior` }); }
+      if (imp7 >= 500 && f7 > 2.5) R.push({ k: 'troca', a, ...base, regra: 'regua_frequencia', valor_antes: f7.toFixed(1), detalhe: `"${a.name}" cansou. Frequência ${f7.toFixed(1).replace('.', ',')} em 7 dias, acima de 2,5` });
+    } else {
+      const cpv = (g, x) => num(x) ? num(g) / num(x) : null;
+      if (mediaV && imp >= 1000 && imp - imp7 < 1000) { const c = cpv(v.spend, v.instagram_profile_visits);
+        if (c == null || c > 1.5 * mediaV) R.push({ k: 'sai', a, ...base, regra: 'regua_dist_1000', valor_antes: c ? brl(c) : 'sem visita', detalhe: `"${a.name}" sai. Em ${imp} exibições, visita ao perfil a ${c ? brl(c) : 'nenhuma'} (média ${brl(mediaV)})` }); }
+      if (imp7 >= 500 && ip >= 500) { const c7 = cpv(s7.spend, s7.instagram_profile_visits), cA = cpv(num(s14.spend) - num(s7.spend), num(s14.instagram_profile_visits) - num(s7.instagram_profile_visits));
+        if (c7 && cA && c7 > cA * 1.3) R.push({ k: 'troca', a, ...base, regra: 'regua_dist_custo', valor_antes: brl(cA), valor_novo: brl(c7), detalhe: `"${a.name}" cansou. Visita ao perfil subiu de ${brl(cA)} para ${brl(c7)}` }); }
+      if (imp7 >= 500 && f7 > 2.5) R.push({ k: 'troca', a, ...base, regra: 'regua_dist_frequencia', valor_antes: f7.toFixed(1), detalhe: `"${a.name}" cansou. Frequência ${f7.toFixed(1).replace('.', ',')} em 7 dias, acima de 2,5` });
+    }
+  }
+  // resolver por conjunto
+  const reg = (E.registro || []).filter(r => r.plataforma === 'meta');
+  const dias = d => Math.floor((Date.parse(E.hoje) - Date.parse(String(d).slice(0, 10))) / 864e5);
+  const verbaDe = cid => num((conjs.find(c => c.id === cid) || {}).daily_budget) / 100;
+  const filaDe = L => L.filter(x => x.status === 'PAUSED' && /\[fila\]/i.test(x.name || '')).sort((x, y) => x.name.localeCompare(y.name, 'pt-BR'));
+  const emSuave = new Set();
+  const fechadas = new Set(reg.filter(r => r.regra === 'troca_suave_fim').map(r => String(r.valor_antes)));
+  for (const s of reg.filter(r => r.regra === 'troca_suave' && r.acao === 'ativar' && r.resultado === 'aplicado')) {
+    const novoId = String(s.alvo_id), velhoId = String(s.valor_antes); if (fechadas.has(novoId)) continue;
+    const novo = ads.find(x => x.id === novoId), velho = ads.find(x => x.id === velhoId); if (!novo || !velho) continue;
+    emSuave.add(novo.adset_id);
+    const vN = V[novoId] || {}, vV = S7[velhoId] || {}, impN = num(vN.impressions), impV = num(vV.impressions);
+    if (impN >= 1000) { let ganha;
+      if (dist.has(novo.adset_id)) { const cN = visitas(vN) ? num(vN.spend) / visitas(vN) : Infinity, cV = visitas(vV) ? num(vV.spend) / visitas(vV) : Infinity; ganha = cN <= cV; }
+      else { const aN = lead(vN) / impN, aV = impV ? lead(vV) / impV : 0;
+        if (aN !== aV) ganha = aN > aV;
+        else { const ok = x => num(x.impressions) && num(x.clicks) / num(x.impressions) >= 0.01, cc = x => conv(x) ? num(x.spend) / conv(x) : Infinity; ganha = ok(vN) && (!ok(vV) || cc(vN) <= cc(vV)); } }
+      const perde = ganha ? velho : novo, fica = ganha ? novo : velho;
+      add({ regra: 'troca_suave_fim', acao: 'pausar', alvo_id: perde.id, alvo: perde.name, valor_antes: novoId, detalhe: `troca suave decidida (reserva com ${impN} exibições): fica "${fica.name}", sai "${perde.name}"` });
+    } else { const trava = reg.find(r => r.regra === 'troca_suave_trava' && String(r.valor_antes) === novoId && r.resultado === 'aplicado');
+      if (!trava && dias(s.data) >= 5 && velho.effective_status === 'ACTIVE') add({ regra: 'troca_suave_trava', acao: 'pausar', alvo_id: velho.id, alvo: velho.name, valor_antes: novoId, detalhe: `a reserva "${novo.name}" tem ${impN} exibições em ${dias(s.data)} dias: o antigo pausa 2 dias` });
+      else if (trava && dias(trava.data) >= 2 && velho.status === 'PAUSED' && !reg.some(r => r.regra === 'troca_suave_volta' && String(r.valor_antes) === novoId))
+        add({ regra: 'troca_suave_volta', acao: 'ativar', alvo_id: velho.id, alvo: velho.name, valor_antes: novoId, detalhe: `fim da pausa de 2 dias; a comparação segue (a reserva tem ${impN} exibições)` }); }
+  }
+  const porConj = {}; for (const r of R) (porConj[r.a.adset_id] ||= []).push(r);
+  for (const [cid, L] of Object.entries(porConj)) {
+    const doConj = ads.filter(x => x.adset_id === cid), ativos = doConj.filter(x => x.effective_status === 'ACTIVE'), fila = filaDe(doConj), verba = verbaDe(cid);
+    L.sort((p, q) => (p.k === 'sai' ? 0 : 1) - (q.k === 'sai' ? 0 : 1)); const r = L[0], b = { regra: r.regra, valor_antes: r.valor_antes || '', valor_novo: r.valor_novo || '' };
+    if (emSuave.has(cid)) { for (const o of L) add({ regra: o.regra, acao: 'avisar', alvo_id: o.a.id, alvo: o.a.name, detalhe: o.detalhe + '. Fica para depois da troca suave em andamento' }); continue; }
+    if (r.k === 'sai') {
+      if (fila.length) { add({ ...b, acao: 'ativar', alvo_id: fila[0].id, alvo: fila[0].name, detalhe: `reserva entra no lugar de "${r.a.name}". ${r.detalhe}` });
+        add({ ...b, acao: 'pausar', alvo_id: r.a.id, alvo: r.a.name, detalhe: `${r.detalhe}. Trocado pela reserva "${fila[0].name}"` }); }
+      else add({ ...b, acao: 'pausar', alvo_id: r.a.id, alvo: r.a.name, detalhe: r.detalhe + '. Pausado sem reserva' + (ativos.length > 1 ? `; os outros ${ativos.length - 1} anúncio(s) seguem` : '; era o único: o conjunto para até entrar uma reserva (a reserva de criativos pede a gravação)') });
+    } else if (!fila.length) add({ ...b, regra: 'fila_vazia', acao: 'avisar', alvo_id: r.a.id, alvo: r.a.name, detalhe: r.detalhe + '. Fica no ar: não há reserva "[fila]" neste conjunto' });
+    else if (verba <= 20) { add({ ...b, acao: 'ativar', alvo_id: fila[0].id, alvo: fila[0].name, detalhe: `reserva entra no lugar de "${r.a.name}" (conjunto de ${brl(verba)}/dia: troca direta). ${r.detalhe}` });
+      add({ ...b, acao: 'pausar', alvo_id: r.a.id, alvo: r.a.name, detalhe: `${r.detalhe}. Trocado pela reserva "${fila[0].name}"` }); }
+    else add({ ...b, regra: 'troca_suave', acao: 'ativar', alvo_id: fila[0].id, alvo: fila[0].name, valor_antes: r.a.id, detalhe: `troca suave (conjunto de ${brl(verba)}/dia): a reserva entra junto com "${r.a.name}"; em 1.000 exibições fica quem agendou mais. ${r.detalhe}` });
+    for (const o of L.slice(1)) add({ regra: o.regra, acao: 'avisar', alvo_id: o.a.id, alvo: o.a.name, detalhe: o.detalhe + '. Fica para amanhã (um por conjunto por dia)' });
+  }
+  for (const c of ativosC) { if (porConj[c.id] || emSuave.has(c.id)) continue;
+    const doConj = ads.filter(x => x.adset_id === c.id); if (!doConj.length || doConj.some(x => x.status === 'ACTIVE')) continue;
+    const fila = filaDe(doConj); if (fila.length) add({ regra: 'reserva_entra', acao: 'ativar', alvo_id: fila[0].id, alvo: fila[0].name, detalhe: `o conjunto "${c.name}" estava sem anúncio no ar: a reserva entra` }); }
+  return out;
 }
 // Verba da conta: o que sobra = menor entre o restante do limite de gastos e o saldo livre (conta pré-paga). Ritmo = soma
 // dos orçamentos diários ligados (reage na hora a uma pausa ou corte; a média de 7 dias levaria uma semana e daria alarme
@@ -223,9 +332,11 @@ function montaMensagem(Q, acoes) {
     '\n\nConferir a conta hoje: conjunto parado não traz paciente.'));
   if (resto.length) {
     const avisos = resto.filter(a => a.acao === 'avisar'), propostas = resto.filter(a => a.acao !== 'avisar');
-    let t = selo + '🛡️ Guardião Meta BMH · ' + dm(Q.hoje) + ' (homologação, simulação)\n';
+    const feitas = propostas.filter(a => a.modo === 'real'), sim = propostas.filter(a => a.modo !== 'real');
+    let t = selo + '🛡️ Guardião Meta BMH · ' + dm(Q.hoje) + '\n';
     if (avisos.length) t += '\n' + avisos.map(a => '• ' + a.detalhe).join('\n') + '\n';
-    if (propostas.length) t += '\nO que eu proporia (nada foi mudado):\n' + propostas.map(a => '• ' + (a.acao === 'pausar' ? `pausar "${a.alvo}": ` : `orçamento de "${a.alvo}": `) + a.detalhe).join('\n') + '\n';
+    if (feitas.length) t += '\nFeito hoje pela régua (anúncio pausado ou ligado):\n' + feitas.map(a => '• ' + (a.acao === 'pausar' ? 'pausado' : 'ligado') + ` "${a.alvo}": ` + a.detalhe).join('\n') + '\n';
+    if (sim.length) t += '\nO que eu proporia (nada foi mudado):\n' + sim.map(a => '• ' + (a.acao === 'pausar' ? `pausar "${a.alvo}": ` : a.acao === 'ativar' ? `ligar "${a.alvo}": ` : `orçamento de "${a.alvo}": `) + a.detalhe).join('\n') + '\n';
     msgs.push(limpa(t));
   }
   return msgs;

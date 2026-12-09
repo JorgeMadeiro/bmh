@@ -61,11 +61,12 @@ seq.append(no('Decide', 'n8n-nodes-base.code', 2, {'jsCode': (
 decide = seq[-1]
 x0 = x
 prepara = no('Prepara o registro', 'n8n-nodes-base.code', 2, {'jsCode': (
-    "// Grava em BMH_guardiao_registro só quando BMH_config guardiao_meta_grava = sim (em homologação não grava, para o painel e o\n"
-    "// resumo das 8h não mostrarem decisão de teste) e nunca na chamada de teste.\n"
+    "// Grava em BMH_guardiao_registro: a régua e as trocas sempre (09/12/2026; o registro guarda a troca suave e o \"não repete em 7\n"
+    "// dias\"); o resto só com BMH_config guardiao_meta_grava = sim. Nunca na chamada de teste.\n"
     "const cfg = Object.fromEntries($('Config').all().map(i => i.json).filter(r => r && r.chave).map(r => [r.chave, r.valor]));\n"
-    "if ($('Quando').first().json.teste || cfg.guardiao_meta_grava !== 'sim') return [];\n"
-    "return $input.all().map(({ json: a }) => ({ json: { chave: [a.hoje, a.regra, a.alvo_id || a.alvo].join('|'), data: a.hoje, regra: a.regra,\n"
+    "if ($('Quando').first().json.teste) return [];\n"
+    "const REGUA = /^(regua_|troca_|reserva_|fila_vazia)/;\n"
+    "return $input.all().filter(({ json: a }) => cfg.guardiao_meta_grava === 'sim' || REGUA.test(a.regra || '')).map(({ json: a }) => ({ json: { chave: [a.hoje, a.regra, a.alvo_id || a.alvo].join('|'), data: a.hoje, regra: a.regra,\n"
     "  plataforma: 'meta', tipo: a.tipo || '', alvo_id: String(a.alvo_id || ''), alvo: a.alvo || '', acao: a.acao, valor_antes: String(a.valor_antes || ''),\n"
     "  valor_novo: String(a.valor_novo || ''), modo: a.modo, resultado: a.resultado, detalhe: a.detalhe || '' } }));\n")})
 colunas = ['chave', 'data', 'regra', 'plataforma', 'tipo', 'alvo_id', 'alvo', 'acao', 'valor_antes', 'valor_novo', 'modo', 'resultado', 'detalhe']
@@ -101,17 +102,49 @@ para = no('Leitura falhou? Para em erro', 'n8n-nodes-base.code', 2, {'jsCode': (
     f"\nconst motivo = falhaDeLeitura($('Decide').all().map(i => i.json), {len(L['leituras'])});\n"
     "if (motivo) throw new Error(motivo);\n"
     "return [{ json: { leituras: 'ok' } }];\n")})
+# Aplica (09/12/2026): só a régua, só anúncio, só pausar ou ligar, em modo real e fora do teste. Nunca verba.
+x = x0
+aplica_se = no('Aplica? (só a régua)', 'n8n-nodes-base.if', 2.2, {'conditions': {'options': {'caseSensitive': True, 'leftValue': '', 'typeValidation': 'loose', 'version': 2},
+    'combinator': 'and', 'conditions': [{'id': uid('c-aplica'), 'leftValue': "={{ $json.modo === 'real' && $json.tipo === 'anuncio' && ['pausar', 'ativar'].includes($json.acao) && !$json.teste }}",
+    'rightValue': '', 'operator': {'type': 'boolean', 'operation': 'true', 'singleValue': True}}]}, 'options': {}})
+aplica = no('Meta · aplica', 'n8n-nodes-base.httpRequest', 4.2, {'method': 'POST', 'url': '=https://graph.facebook.com/' + L['versao'] + '/{{ $json.alvo_id }}',
+    'authentication': 'genericCredentialType', 'genericAuthType': 'httpQueryAuth', 'sendBody': True, 'specifyBody': 'json',
+    'jsonBody': "={{ JSON.stringify($json.acao === 'pausar' ? { status: 'PAUSED' } : { status: 'ACTIVE', name: String($json.alvo || '').replace(/\\s*\\[fila\\]\\s*/ig, ' ').trim() }) }}",
+    'options': {'response': {'response': {'neverError': True, 'responseFormat': 'json'}}}}, credentials=CRED_META)
+confere = no('Confere o Meta', 'n8n-nodes-base.code', 2, {'mode': 'runOnceForEachItem', 'jsCode': (
+    "// Junta a resposta do Meta com a ação e regrava a linha do registro com o resultado de verdade.\n"
+    "const a = $('Aplica? (só a régua)').item.json, r = $json || {};\n"
+    "return { json: { chave: [a.hoje, a.regra, a.alvo_id || a.alvo].join('|'), data: a.hoje, regra: a.regra, plataforma: 'meta', tipo: a.tipo || '',\n"
+    "  alvo_id: String(a.alvo_id || ''), alvo: a.alvo || '', acao: a.acao, valor_antes: String(a.valor_antes || ''), valor_novo: String(a.valor_novo || ''),\n"
+    "  modo: 'real', resultado: r.success === true ? 'aplicado' : 'falhou: ' + JSON.stringify(r.error || r).slice(0, 160), detalhe: a.detalhe || '' } };\n")})
+regres = no('Registra o resultado', 'n8n-nodes-base.dataTable', 1.1, {'operation': 'upsert', 'dataTableId': REGISTRO,
+    'filters': {'conditions': [{'keyName': 'chave', 'keyValue': '={{ $json.chave }}'}]},
+    'columns': {'mappingMode': 'defineBelow', 'value': {c: '={{ $json.' + c + ' }}' for c in colunas}, 'matchingColumns': [],
+                'schema': [{'id': c, 'displayName': c, 'required': False, 'defaultMatch': False, 'display': True, 'type': 'string', 'readOnly': False, 'removed': False} for c in colunas]},
+    'options': {}})
+falhou = no('Aplicação falhou? Para em erro', 'n8n-nodes-base.code', 2, {'jsCode': (
+    "// Se o Meta recusou alguma pausa ou ligação, termina em erro (alerta de falha e BMH_falhas) depois de registrar.\n"
+    "const f = $('Confere o Meta').all().map(i => i.json).filter(a => String(a.resultado).startsWith('falhou'));\n"
+    "if (f.length) throw new Error('guardião Meta: ' + f.length + ' ação(ões) recusada(s) pela Meta. Primeira: ' + f[0].alvo + ' · ' + f[0].resultado);\n"
+    "return [{ json: { aplicadas: $('Confere o Meta').all().length } }];\n")})
+for n in nos:
+    if n['name'] in (aplica_se, aplica, confere, regres, falhou): n['position'][1] = 660
 for n in nos:
     if n['name'] in (prepara, registra): n['position'][1] = -220
     if n['name'] in (monta, telegram, para): n['position'][1] = 220
 nota = no('Sobre este fluxo', 'n8n-nodes-base.stickyNote', 1, {'width': 1100, 'height': 420, 'content': (
-    "## BMH · Meta · guardião diário (homologação)\n"
+    "## BMH · Meta · guardião diário\n"
     "**Traz:** a conta de anúncios do Meta da BMH (`act_327952129944258`): limite de gastos, saldo pré-pago, campanhas, conjuntos, anúncios, "
     "números de ontem, 3 e 7 dias, gasto do mês e alterações de ontem (credencial `BMH · Meta Instagram (token)`, só leitura).\n"
     "**Envia:** uma mensagem no robô BMH alertas com avisos e o que proporia; grava em `BMH_guardiao_registro` (plataforma meta) só com "
     "`guardiao_meta_grava = sim` na `BMH_config`.\n"
-    "**Limites:** só simulação, não aplica nada e não tem botão; nenhuma pausa proposta deixa a conta sem anúncio antes de "
-    "`meta_no_ar_ate` (regra do Jorge, 20/10/2026: a conta não para até 31/10); nunca sobe verba.\n\n"
+    "**Limites:** só a régua aplica (desde 09/12/2026, decisão do Jorge levada da Nexo): pausa ou liga ANÚNCIO, nunca verba nem conjunto; "
+    "o resto (verba da conta, teto, sem conversa em 3 dias) segue só proposta. `meta_regua_modo = simulacao` na `BMH_config` desliga a aplicação. "
+    "Nenhuma pausa de conjunto proposta deixa a conta sem anúncio antes de `meta_no_ar_ate`; nunca sobe verba.\n\n"
+    "**Régua (09/12/2026):** captação sai em 1.000 exibições com conversa acima da média da BMH (30 dias) e CTR todos abaixo de 1%; remarketing "
+    "sai com conversa acima da média; toda semana CTR -30% ou frequência acima de 2,5 = cansou. Troca: ruim liga a reserva \"[fila]\" e pausa "
+    "(sem reserva pausa mesmo sendo o único); cansou até R$ 20/dia troca direta, acima troca suave (1.000 exibições, trava de 5 dias); conjunto "
+    "sem anúncio no ar liga a reserva. Reservas: fluxo `BMH · Meta · reserva de criativos`.\n\n"
     "Regras: verba da conta (o menor entre limite e saldo livre, pela média de 7 dias) com menos de `meta_dias_aviso` (5) dias ou acabando "
     "antes de `meta_no_ar_ate`; conta fora do ar; conjunto ligado desde antes de ontem 12h sem exibição ontem (em mensagem própria); frequência acima de `meta_freq_max` (4) em 7 dias; "
     "anúncio reprovado ou com problema; alteração de quem não está em `meta_alteracoes_da_casa`; conjunto de mensagem com "
@@ -128,7 +161,8 @@ def liga(a, b, saida=0):
     m[saida].append({'node': b, 'type': 'main', 'index': 0})
 for a, b in zip(seq, seq[1:]): liga(a, b)
 liga(manual, 'Quando')
-liga(decide, prepara); liga(decide, monta)
+liga(decide, prepara); liga(decide, monta); liga(decide, aplica_se)
+liga(aplica_se, aplica); liga(aplica, confere); liga(confere, regres); liga(regres, falhou)
 liga(prepara, registra); liga(monta, telegram)
 liga(telegram, para, saida=0)      # mandou: confere se a leitura falhou e, se sim, para em erro
 liga(telegram, explica, saida=1)   # saída 1 = erro (onError continueErrorOutput)
@@ -138,7 +172,7 @@ from _vigia_bmh import nos_vigia, liga_vigia
 nos += nos_vigia('meta_guardiao', 'BMH · Meta · guardião diário', (0, 420))
 liga_vigia(ligacoes, 'Todo dia às 7h35')
 
-fluxo = {'name': 'BMH · Meta · guardião diário (homologação)', 'nodes': nos, 'connections': ligacoes,
+fluxo = {'name': 'BMH · Meta · guardião diário', 'nodes': nos, 'connections': ligacoes,
          'settings': {'executionOrder': 'v1', 'timezone': 'America/Sao_Paulo', 'saveDataSuccessExecution': 'all',
                       'saveDataErrorExecution': 'all', 'errorWorkflow': '7u3CuyjESsHmCtMW', 'executionTimeout': 900}}
 saida = os.path.join(AQUI, 'bmh-meta-guardiao.json')
