@@ -178,3 +178,12 @@
   (`PART_DESDE` no `montar.js`): antes a recepção não marcava (nov/2024 90% sem a marca, dez/2024 25%, depois 0 a 4%), e até
   dez/2024 o particular segue como recebido no ato. Mesmo critério em `financeiro-monta.js`, `financeiro-detalhe.js` e
   `financeiro-paciente.js`; no painel do faturamento, em sessões.
+- **Particular pago pelo crédito do paciente** (Jorge, 08/12/2026): o iGut às vezes deixa a sessão sem a marca de pago com a
+  cobrança quitada (sessão de pacote pago no dia da compra; item da sessão recriado depois da baixa, como nas sessões 506888 e
+  332944). Por paciente, nos meses lidos: cobranças do particular pagas (o maior entre pago e valor, porque a parcelada traz só a
+  1ª parcela no pago) menos as sessões já marcadas = crédito, que cobre as sessões sem marca da mais antiga para a mais nova.
+  Código em `particular-credito.js`, colado pelo `montar.js` nos três nós; o "Meses" passou a ler também o mês anterior de cada
+  pendente antigo. Aplicado no ar em 08/12/2026: saíram do a receber R$ 9.540 (os 9 pacientes conferidos no A Receber do
+  iGut, mais uma sessão de nov/2026 com a cobrança do dia paga); faturado igual, detalhe e pacientes batendo com o resumo.
+  Ficaram R$ 3.200 antigos de verdade (cobrança sem baixa ou sessão sem cobrança). A baixa do particular sai no fim do
+  tratamento, com a nota fiscal (Jorge, 08/12/2026): a receber no mês corrente e no anterior é normal.

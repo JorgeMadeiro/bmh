@@ -11,6 +11,8 @@ const n = (v) => Number(v) || 0, CONTROLE = '2024-11';
 // telemedicina, guia e avaliação da agenda CONSULTAS entram no valor, mas não contam como sessão
 const ehSessao = (x) => /oxigenoterapia/i.test(String(x.TIPO || '') + ' ' + String(x.descricao || '')) || /multiplace|monoplace/i.test(String(x.profissional || ''));
 const UNI = (s) => (/taguatinga/i.test(s || '') ? 'Taguatinga' : /l2 sul|asa sul/i.test(s || '') ? 'Asa Sul' : null);
+// particular pago pelo crédito do paciente (08/12/2026): ver particular-credito.js
+__CREDITO__
 const meses = $('Meses').all().map((i) => i.json.mes), resp = $('BI do mês').all(), agora = $now.toISO();
 const nomeConv = {}; try { const j = $('Convênios').first().json; const l = Array.isArray(j?.data) ? j.data : Array.isArray(j?.data?.Convenio) ? j.data.Convenio : Array.isArray(j) ? j : [];
   for (const c of l) { const o = c.Convenio || c; if (o && o.id != null && (o.nome || o.descricao)) nomeConv[String(o.id)] = String(o.nome || o.descricao).trim(); } } catch (e) {}
@@ -23,7 +25,7 @@ meses.forEach((mes, k) => {
     if (x.e_fatura_sessao) continue;
     const u = UNI(x.nome); if (!u) continue;
     const conv0 = String(x.convenio || nomeConv[String(x.convenio_id)] || '').trim() || 'Sem convênio no iGut', part = /particular/i.test(conv0);
-    if (part && (x.pago === 'S' || mes < '__PART_DESDE__')) continue;
+    if (part && (pagoPart(x) || mes < '__PART_DESDE__')) continue;
     const conv = part ? 'PARTICULAR' : conv0;
     const v = n(x.totalproduzido), g = part ? 0 : n(x.total_glosa), lote = !part && x.lote ? String(x.lote).trim() : '';
     const sit = part ? 'a_receber' : x.pago === 'S' ? 'recebido' : lote ? 'a_receber' : 'a_faturar';

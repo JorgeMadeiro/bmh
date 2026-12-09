@@ -10,6 +10,8 @@ const PART_DESDE = '__PART_DESDE__';   // primeiro mês em que a recepção marc
 // telemedicina, guia e avaliação da agenda CONSULTAS entram no valor, mas não contam como sessão
 const ehSessao = (x) => /oxigenoterapia/i.test(String(x.TIPO || '') + ' ' + String(x.descricao || '')) || /multiplace|monoplace/i.test(String(x.profissional || ''));
 const UNI = (s) => (/taguatinga/i.test(s || '') ? 'Taguatinga' : /l2 sul|asa sul/i.test(s || '') ? 'Asa Sul' : null);
+// particular pago pelo crédito do paciente (08/12/2026): ver particular-credito.js
+__CREDITO__
 const meses = $('Meses').all().map((i) => i.json.mes), resp = $('BI do mês').all(), agora = $now.toISO();
 // sessão sem nome de convênio no BI (raro: 9 em 3 anos): tenta pelo código do convênio na lista do iGut
 const nomeConv = {}; try { const j = $('Convênios').first().json; const l = Array.isArray(j?.data) ? j.data : Array.isArray(j?.data?.Convenio) ? j.data.Convenio : Array.isArray(j) ? j : [];
@@ -27,7 +29,7 @@ meses.forEach((mes, k) => {
     const v = n(x.totalproduzido), g = particular ? 0 : n(x.total_glosa);
     const r = (out[mes + '|' + u + '|' + conv] ||= { chave: mes + '|' + u + '|' + conv, mes, unidade: u, convenio: conv, sessoes: 0, produzido: 0, faturado: 0, a_faturar: 0, recebido: 0, a_receber: 0, glosado: 0, atualizado_em: agora });
     if (ehSessao(x)) r.sessoes++; r.produzido += v;
-    if (particular) { r.faturado += v; if (x.pago === 'S' || mes < PART_DESDE) r.recebido += v; else r.a_receber += v; }
+    if (particular) { r.faturado += v; if (pagoPart(x) || mes < PART_DESDE) r.recebido += v; else r.a_receber += v; }
     else if (x.pago === 'S') { r.faturado += v; r.recebido += v - g; r.glosado += g; }
     else if (x.lote) { r.faturado += v; r.a_receber += v - g; r.glosado += g; }
     else r.a_faturar += v;
