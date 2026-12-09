@@ -3,8 +3,8 @@
 // rodando antes dessa data. Este arquivo é a fonte: o montador (monta-guardiao-meta.py) embute o mesmo texto no nó "Decide" do
 // fluxo e o testa-guardiao-meta.js roda com os dados de verdade pelo cofre. Mudou aqui, monta o fluxo de novo.
 //
-// Só decide: devolve uma linha por aviso ou proposta. Não aplica nada (nesta versão o guardião é só simulação; pausar ou mudar
-// verba sozinho é outra versão, com o "pode" do Jorge e depois de rodadas conferidas).
+// Só decide: devolve uma linha por aviso ou ação. Desde 09/12/2026 aplicam sozinhos (modo real): a régua (pausa e liga anúncio),
+// R$ 40 em 3 dias sem conversa (pausa o conjunto) e o teto do mês (corta ou pausa). Subir verba nunca.
 //
 // Entrada E: hoje, ontem, dia, dias_mes, restantes (dias que faltam no mês, com hoje), teste, cfg (chave → valor da BMH_config),
 // conta, campanhas, conjuntos, anuncios (listas da Graph), ontemConj, tresConj, seteConj (insights por conjunto), dias7
@@ -152,6 +152,11 @@ function decideMeta(E) {
       a.detalhe += ` Não proponho pausar: deixaria a conta sem anúncio antes de ${dm(NO_AR_ATE)} (regra do Jorge).`;
     }
   }
+
+  // Desde 09/12/2026 (o Jorge: "pode ligar na BMH"): R$ 40 em 3 dias sem conversa e teto do mês também aplicam sozinhos, como na
+  // Nexo, no mesmo interruptor da régua (meta_regua_modo = simulacao desliga tudo). O teto só corta verba, nunca sobe.
+  const realBMH = cfg.meta_regua_modo !== 'simulacao' && !E.teste;
+  for (const a of out) if (realBMH && ['meta_sem_conversa_3_dias', 'meta_teto'].includes(a.regra) && ['pausar', 'orcamento'].includes(a.acao)) { a.modo = 'real'; a.resultado = 'aplicado'; }
 
   // Mesmo aviso sobre o mesmo alvo só volta depois de 7 dias (só para frequência e anúncio com problema)
   const desde = maisDias(E.hoje, -7);

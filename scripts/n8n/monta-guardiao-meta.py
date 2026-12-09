@@ -102,14 +102,14 @@ para = no('Leitura falhou? Para em erro', 'n8n-nodes-base.code', 2, {'jsCode': (
     f"\nconst motivo = falhaDeLeitura($('Decide').all().map(i => i.json), {len(L['leituras'])});\n"
     "if (motivo) throw new Error(motivo);\n"
     "return [{ json: { leituras: 'ok' } }];\n")})
-# Aplica (09/12/2026): só a régua, só anúncio, só pausar ou ligar, em modo real e fora do teste. Nunca verba.
+# Aplica (09/12/2026): a régua (pausa ou liga anúncio), sem conversa em 3 dias (pausa conjunto) e teto (pausa ou corta verba). Nunca sobe verba.
 x = x0
 aplica_se = no('Aplica? (só a régua)', 'n8n-nodes-base.if', 2.2, {'conditions': {'options': {'caseSensitive': True, 'leftValue': '', 'typeValidation': 'loose', 'version': 2},
-    'combinator': 'and', 'conditions': [{'id': uid('c-aplica'), 'leftValue': "={{ $json.modo === 'real' && $json.tipo === 'anuncio' && ['pausar', 'ativar'].includes($json.acao) && !$json.teste }}",
+    'combinator': 'and', 'conditions': [{'id': uid('c-aplica'), 'leftValue': "={{ $json.modo === 'real' && !$json.teste && (($json.tipo === 'anuncio' && ['pausar', 'ativar'].includes($json.acao)) || (['conjunto', 'campanha'].includes($json.tipo) && $json.acao === 'pausar') || (String($json.tipo).startsWith('orcamento_') && $json.acao === 'orcamento' && Number($json.valor_novo) > 0 && Number($json.valor_novo) < Number($json.valor_antes))) }}",
     'rightValue': '', 'operator': {'type': 'boolean', 'operation': 'true', 'singleValue': True}}]}, 'options': {}})
 aplica = no('Meta · aplica', 'n8n-nodes-base.httpRequest', 4.2, {'method': 'POST', 'url': '=https://graph.facebook.com/' + L['versao'] + '/{{ $json.alvo_id }}',
     'authentication': 'genericCredentialType', 'genericAuthType': 'httpQueryAuth', 'sendBody': True, 'specifyBody': 'json',
-    'jsonBody': "={{ JSON.stringify($json.acao === 'pausar' ? { status: 'PAUSED' } : { status: 'ACTIVE', name: String($json.alvo || '').replace(/\\s*\\[fila\\]\\s*/ig, ' ').trim() }) }}",
+    'jsonBody': "={{ JSON.stringify($json.acao === 'pausar' ? { status: 'PAUSED' } : $json.acao === 'orcamento' ? { daily_budget: Math.round(Number($json.valor_novo) * 100) } : { status: 'ACTIVE', name: String($json.alvo || '').replace(/\\s*\\[fila\\]\\s*/ig, ' ').trim() }) }}",
     'options': {'response': {'response': {'neverError': True, 'responseFormat': 'json'}}}}, credentials=CRED_META)
 confere = no('Confere o Meta', 'n8n-nodes-base.code', 2, {'mode': 'runOnceForEachItem', 'jsCode': (
     "// Junta a resposta do Meta com a ação e regrava a linha do registro com o resultado de verdade.\n"
@@ -138,8 +138,8 @@ nota = no('Sobre este fluxo', 'n8n-nodes-base.stickyNote', 1, {'width': 1100, 'h
     "números de ontem, 3 e 7 dias, gasto do mês e alterações de ontem (credencial `BMH · Meta Instagram (token)`, só leitura).\n"
     "**Envia:** uma mensagem no robô BMH alertas com avisos e o que proporia; grava em `BMH_guardiao_registro` (plataforma meta) só com "
     "`guardiao_meta_grava = sim` na `BMH_config`.\n"
-    "**Limites:** só a régua aplica (desde 09/12/2026, decisão do Jorge levada da Nexo): pausa ou liga ANÚNCIO, nunca verba nem conjunto; "
-    "o resto (verba da conta, teto, sem conversa em 3 dias) segue só proposta. `meta_regua_modo = simulacao` na `BMH_config` desliga a aplicação. "
+    "**Limites:** aplica sozinho (desde 09/12/2026, o Jorge: \"pode ligar na BMH\"): a régua (pausa ou liga ANÚNCIO), R$ 40 em 3 dias sem conversa "
+    "(pausa o conjunto) e o teto do mês (pausa ou corta verba, só para baixo). Nunca sobe verba. `meta_regua_modo = simulacao` na `BMH_config` desliga tudo. "
     "Nenhuma pausa de conjunto proposta deixa a conta sem anúncio antes de `meta_no_ar_ate`; nunca sobe verba.\n\n"
     "**Régua (09/12/2026):** captação sai em 1.000 exibições com conversa acima da média da BMH (30 dias) e CTR todos abaixo de 1%; remarketing "
     "sai com conversa acima da média; toda semana CTR -30% ou frequência acima de 2,5 = cansou. Troca: ruim liga a reserva \"[fila]\" e pausa "
