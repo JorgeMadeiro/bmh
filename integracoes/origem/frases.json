@@ -111,6 +111,15 @@
       "utm_content": "link do anúncio"
     },
     {
+      "chave": "anuncio_meta",
+      "mensagem": "Olá! Vim pelo anúncio da BMH e quero agendar uma avaliação.",
+      "inicio": "Olá! Vim pelo anúncio da BMH e quero",
+      "origem": "anúncio Meta",
+      "utm_source": "meta",
+      "utm_medium": "anuncio",
+      "utm_content": "meta: anúncio"
+    },
+    {
       "chave": "drjorge",
       "mensagem": "Olá! Vim pelo Instagram do Dr. Jorge e quero saber sobre a câmara hiperbárica.",
       "inicio": "Olá! Vim pelo Instagram do Dr. Jorge",

@@ -84,7 +84,10 @@ for (const c of conjsOrd) {
   if (t === undefined) { avisos.push(`conjunto "${c.name}" sem tema reconhecido pelo nome: reserva não criada`); continue; }
   const ref = ativos[0] || lista.filter(a => !/\[fila\]/i.test(a.name || '')).sort((x, y) => String(y.created_time).localeCompare(String(x.created_time)))[0];
   const rc = (ref || {}).creative || {};
-  const welcome = welcomeDe(rc), ehWhats = t.tipo !== 'dist';
+  // mensagem pronta (o Jorge, 09/12: "pode colocar"): a do anúncio do conjunto; sem ela, a padrão da BMH, que está na lista única
+  // integracoes/origem/frases.json (chave anuncio_meta) e marca a origem "anúncio Meta" no recebedor e no Kommo, além do referral
+  const WELCOME_BMH = "{\"type\": \"VISUAL_EDITOR\", \"version\": 2, \"landing_screen_type\": \"welcome_message\", \"media_type\": \"text\", \"text_format\": {\"customer_action_type\": \"autofill_message\", \"message\": {\"autofill_message\": {\"content\": \"Olá! Vim pelo anúncio da BMH e quero agendar uma avaliação.\"}, \"text\": \"Olá! Seja bem-vindo(a) à BMH Medicina Hiperbárica.\"}}, \"user_edit\": true, \"surface\": \"visual_editor_new\", \"welcome_message_edited\": true, \"has_ai_generated_welcome_message\": false, \"autofill_message_edited\": true, \"is_user_editing\": false, \"performance_booster_enabled\": false}";
+  const welcome = welcomeDe(rc) || (t.tipo !== 'dist' ? WELCOME_BMH : ''), ehWhats = t.tipo !== 'dist';
   // na BMH a origem do anúncio vem do referral do WhatsApp: exige o mesmo botão de WhatsApp; a mensagem pronta vai junto se houver
   if (!ref || (ehWhats && rc.call_to_action_type !== 'WHATSAPP_MESSAGE')) { avisos.push(`conjunto "${c.name}": sem anúncio de WhatsApp para copiar; reserva não criada (sem ele a origem se perde)`); continue; }
   const base = { conjunto_id: c.id, conjunto: c.name, verba: Number(c.daily_budget || (c.campaign || {}).daily_budget || 0) / 100, tema: t.nome, ref: ref.name };
