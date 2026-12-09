@@ -90,16 +90,18 @@ for (const c of conjsOrd) {
   const base = { conjunto_id: c.id, conjunto: c.name, verba: Number(c.daily_budget || (c.campaign || {}).daily_budget || 0) / 100, tema: t.nome, ref: ref.name };
 
   // 1) posts do banco
-  const cand = banco.filter(r => !usados.has(String(r.media_id)) && !escolhidos.has(r.chave) && !(r.perfil === 'drjorge' && r.collab) && !(String(r.legenda || '').length > 40 && legUsadas.has(legChave(r))) && t.perfis.includes(r.perfil) && Number(r.nota || 0) >= NOTA_MIN
+  const cand = banco.filter(r => !usados.has(String(r.media_id)) && !escolhidos.has(r.chave) && !(r.perfil === 'drjorge' && r.collab) && !(String(r.legenda || '').length > 40 && legUsadas.has(legChave(r))) && t.perfis.includes(r.perfil) && Number(r.nota || 0) > 0
       && !FORA.test(r.legenda || '') && (t.temas ? t.temas.includes(r.tema) : t.papeis.includes(r.papel))
       && !(r.perfil === 'drjorge' && r.tema !== H))
     .sort((x, y) => (t.papeis.includes(y.papel) - t.papeis.includes(x.papel)) || (y.perfil === 'bmh') - (x.perfil === 'bmh') || Number(y.nota) - Number(x.nota));
-  for (const p of cand) {
-    if (falta <= 0 || criadas >= MAX_RODADA) break;
-    if (String(p.legenda || '').length > 40 && legUsadas.has(legChave(p))) continue;
+  // o Jorge, 09/12: tema sem post bom não ganha peça nova gerada; usa um dos posts do tema, mesmo abaixo da nota (passo 3b)
+  const usaPost = (p) => {
+    if (falta <= 0 || criadas >= MAX_RODADA) return;
+    if (escolhidos.has(p.chave)) return;
+    if (String(p.legenda || '').length > 40 && legUsadas.has(legChave(p))) return;
     const semPost = p.perfil !== 'bmh';
-    if (semPost && !/^REELS/i.test(p.tipo || '')) continue;
-    if (semPost && !textoDe(rc)) { avisos.push(`"${c.name}": post do Dr. Jorge ${p.link} não usado (o anúncio do conjunto não tem texto para copiar)`); continue; }
+    if (semPost && !/^REELS/i.test(p.tipo || '')) return;
+    if (semPost && !textoDe(rc)) { avisos.push(`"${c.name}": post do Dr. Jorge ${p.link} não usado (o anúncio do conjunto não tem texto para copiar)`); return; }
     const curto = String(p.link || '').split('/').filter(Boolean).pop() || p.media_id;
     const nome = nomeFila(t, `${p.perfil === 'drjorge' ? 'Dr. Jorge' : 'BMH'} ${semPost ? 'sem post' : String(p.tipo || '').toLowerCase()} ${curto} (nota ${Number(p.nota).toFixed(1)})`);
     const anuncio = { name: nome, adset_id: c.id, status: 'PAUSED', tracking_specs: TRACK };
@@ -119,7 +121,8 @@ for (const c of conjsOrd) {
         video: { page_id: rc.object_id || PAGINA, instagram_user_id: IG_NEXO, message: texto, welcome, utm: UTM, validar: modo === 'validar' } });
     }
     escolhidos.add(p.chave); if (String(p.legenda || '').length > 40) legUsadas.add(legChave(p)); falta--; criadas++;
-  }
+  };
+  for (const p of cand) if (Number(p.nota || 0) >= NOTA_MIN) usaPost(p);
   // 2) e 3) anúncio antigo do conjunto que agendou
   if (falta > 0 && criadas < MAX_RODADA) {
     const corte = DateTime.fromISO(hoje).minus({ days: 60 });
@@ -133,7 +136,9 @@ for (const c of conjsOrd) {
       falta--; criadas++;
     }
   }
-  // 4) pedido de gravação
+  // 3b) post do tema abaixo da nota (melhor primeiro): antes de pedir gravação, nunca peça gerada
+  for (const p of cand) if (Number(p.nota || 0) < NOTA_MIN) usaPost(p);
+  // 4) pedido de gravação (só quando o tema não tem nenhum post publicado que sirva)
   if (falta > 0 && criadas < MAX_RODADA && !pediuRecente(c.id)) out.push({ ...base, tipo: 'pedido', falta,
     titulo: `BMH · gravar criativo de ${t.nome.toLowerCase()} para anúncio`,
     contexto: `O conjunto "${c.name}" ficou com ${ALVO - falta} de ${ALVO} reservas e não há post bom da BMH (nem do Dr. Jorge sobre hiperbárica) ainda não usado, nem anúncio antigo que agendou. `
