@@ -46,7 +46,8 @@ TRAVAS = {
     'pós-op genérico (indicação fora da lista?)': r'acelera\w* (a |sua )?recupera|recupera\w* mais r[aá]pid',
 }
 # o que só avisa (a trava do CFM é aviso, não bloqueio; hashtag sai editando a legenda; indicação duvidosa o Jorge decide)
-AVISO = {'hashtag', 'promessa (aviso do CFM)', 'pós-op genérico (indicação fora da lista?)'}
+# 10/12/2026 (Jorge: depoimento "pode colocar, não precisa proibir"): depoimento e caso de paciente só avisam (conferir a autorização por escrito)
+AVISO = {'hashtag', 'promessa (aviso do CFM)', 'pós-op genérico (indicação fora da lista?)', 'depoimento', 'caso de paciente'}
 bloqueia = lambda p: [t for t in p['travas'] if t not in AVISO]
 
 
@@ -100,7 +101,7 @@ json.dump([{k: p.get(k) for k in ('id', 'timestamp', 'formato', 'tema', 'nota', 
 L = [f'# Estoque de criativos da BMH: posts já publicados ({HOJE.strftime("%d/%m/%Y")})', '',
      f'Gerado por `scripts/estoque-criativos.py` (rotina do dia 25). {len(posts)} posts do @hiperbaricabrasilia desde {DESDE[8:]}/{DESDE[5:7]}/{DESDE[:4]}.',
      'Nota = interações ÷ mediana do mesmo formato (2,0 = o dobro do normal). **Apto** = nota 1,5 ou mais e nenhuma trava que bloqueia',
-     '(preço, estética, depoimento, caso de paciente, celebridade, evento). Hashtag, promessa (CFM) e pós-operatório genérico só avisam.',
+     '(preço, estética, celebridade, evento). Hashtag, promessa (CFM), pós-operatório genérico, depoimento e caso de paciente só avisam.',
      'Paciente no vídeo ou na foto o script não vê: conferir pelo link antes de usar (só com autorização por escrito).', '']
 for tema, _ in TEMAS + [('Outro', '')]:
     g = sorted([p for p in posts if p['tema'] == tema and p.get('nota') is not None], key=lambda p: -p['nota'])

@@ -44,8 +44,8 @@ if (adsResp.paging && adsResp.paging.next) avisos.push('a conta tem mais de 400 
 const usados = new Set();
 for (const a of ads) { const c = a.creative || {}; if (c.source_instagram_media_id) usados.add(String(c.source_instagram_media_id)); }
 for (const r of banco) if (r.usado_em) usados.add(String(r.media_id));
-// fora: preço, nome antigo, antes e depois, depoimento e campanha ou evento com data que já passou (Outubro Rosa, aulão, Black Friday)
-const FORA = /R\$\s?\d|antes e depois|depoimento|outubro rosa|novembro azul|setembro amarelo|black friday|aul[ãa]o|inscri[çc][õo]es|vagas limitadas|est[ée]tic|pl[áa]stic|capilar|natal|dia das m[ãa]es|ano novo|fim de ano/i;   // travas da BMH: preço, estética, depoimento, caso, evento ou data
+// fora: preço, nome antigo, antes e depois e campanha ou evento com data que já passou (Outubro Rosa, aulão, Black Friday)
+const FORA = /R\$\s?\d|antes e depois|outubro rosa|novembro azul|setembro amarelo|black friday|aul[ãa]o|inscri[çc][õo]es|vagas limitadas|est[ée]tic|pl[áa]stic|capilar|natal|dia das m[ãa]es|ano novo|fim de ano/i;   // travas da BMH: preço, estética, depoimento, caso, evento ou data
 
 // Tema de cada conjunto, pelo nome do conjunto e da campanha
 const ehDr = (c) => false;   // as campanhas do Dr. Jorge ficam na conta da Nexo
