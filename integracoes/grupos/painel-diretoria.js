@@ -171,10 +171,12 @@ document.getElementById('atu').textContent = 'Atualizado em ' + D.atualizado;
   setTimeout(() => location.reload(), 20000);
 })();
 const convs = [...new Set(D.F.map(r => r[2]))].sort((a, b) => a === 'PARTICULAR' ? -1 : b === 'PARTICULAR' ? 1 : a.localeCompare(b, 'pt-BR'));
-const sel = document.getElementById('conv'); sel.append(new Option('Todos os convênios', '')); convs.forEach(c => sel.append(new Option(c, c)));
+// filtro "Só convênios" (Jorge, 10/12/2026): todos os convênios juntos, sem o particular e sem a cortesia (voucher)
+const SO_CONV = '*convenios', bateC = c => !C || (C === SO_CONV ? !/^PARTICULAR/.test(c) && !/voucher|cortesia/i.test(c) : c === C), nomeC = () => C === SO_CONV ? 'só convênios (sem particular)' : C;
+const sel = document.getElementById('conv'); sel.append(new Option('Todos (particular e convênios)', ''), new Option('Só convênios (sem particular)', SO_CONV)); convs.forEach(c => sel.append(new Option(c, c)));
 const mesAtual = D.hoje.slice(0,7), d0 = new Date(D.hoje + 'T12:00:00'); const anterior = m => { const [a, b] = m.split('-').map(Number); return b === 1 ? (a-1) + '-12' : a + '-' + String(b-1).padStart(2, '0'); };
 const mesFechado = anterior(mesAtual);
-const fin = m => { const r = { s:0,p:0,f:0,af:0,r:0,ar:0,g:0 }; for (const x of D.F) { if (x[0] !== m || (U && x[1] !== U) || (C && x[2] !== C)) continue; r.s+=x[3]; r.p+=x[4]; r.f+=x[5]; r.af+=x[6]; r.r+=x[7]; r.ar+=x[8]; r.g+=x[9]; } return r; };
+const fin = m => { const r = { s:0,p:0,f:0,af:0,r:0,ar:0,g:0 }; for (const x of D.F) { if (x[0] !== m || (U && x[1] !== U) || !bateC(x[2])) continue; r.s+=x[3]; r.p+=x[4]; r.f+=x[5]; r.af+=x[6]; r.r+=x[7]; r.ar+=x[8]; r.g+=x[9]; } return r; };
 const opr = m => { const r = { ag:0,at:0,fa:0,co:0,lu:0,aa:0,af:0,dias:0 }; for (const x of D.O) { if (x[0] !== m || (U && x[1] !== U)) continue; r.ag+=x[2]; r.at+=x[3]; r.fa+=x[4]; r.co+=x[5]; r.lu+=x[6]; r.aa+=x[7]; r.af+=x[8]; r.dias=Math.max(r.dias, x[9]); } return r; };
 const SIT_COL = [null, null, null, 'a_faturar', 'recebido', null, 'a_receber', 'glosado'];
 const SIT_LISTA = { l90: 'a_receber', lFat: 'a_faturar' };
@@ -191,11 +193,11 @@ function abre(sit, meses, conv, rot) {
   // falta marcar vem do detalhe, no a receber (17/11/2026). No faturamento, a cortesia (voucher) também entra no recebido
   const part = sit !== 'recebido' ? [] : D.F.filter(x => (x[2] === 'PARTICULAR' || (FAT && /voucher|cortesia/i.test(x[2]))) && x[7] > 0.5 && x[0] >= CONTROLE)   // antes de nov/2024 não há lista de pacientes (nem entra no total)
     .map(x => [x[0], x[1], x[2] === 'PARTICULAR' ? 'PARTICULAR (sem lote)' : x[2], 'recebido', '-', x[2] === 'PARTICULAR' ? x[3] - (D.arP[x[0] + '|' + x[1]] || 0) : x[3], Math.round(x[7]), '']);
-  const linhas = [...D.X, ...part].filter(x => x[3] === sit && ms.has(x[0]) && (!U || x[1] === U) && (!alvoConv || x[2] === alvoConv || (alvoConv === 'PARTICULAR' && x[2] === 'PARTICULAR (sem lote)')));
+  const linhas = [...D.X, ...part].filter(x => x[3] === sit && ms.has(x[0]) && (!U || x[1] === U) && (alvoConv === SO_CONV ? bateC(x[2]) : !alvoConv || x[2] === alvoConv || (alvoConv === 'PARTICULAR' && x[2] === 'PARTICULAR (sem lote)')));
   const porConv = {}; for (const x of linhas) (porConv[x[2]] ||= []).push(x);
   const total = linhas.reduce((s, x) => s + x[6], 0), sessoes = linhas.reduce((s, x) => s + x[5], 0);
   document.getElementById('dTit').textContent = NOME_SIT[sit] + ' · ' + (conv || rot);
-  document.getElementById('dSub').textContent = [U || 'As duas unidades', conv || C || 'todos os convênios', (FAT ? brl(sessoes) : brl(total) + ' em ' + sessoes.toLocaleString('pt-BR') + (sessoes === 1 ? ' sessão' : ' sessões'))].join(' · ');
+  document.getElementById('dSub').textContent = [U || 'As duas unidades', conv || nomeC() || 'todos os convênios', (FAT ? brl(sessoes) : brl(total) + ' em ' + sessoes.toLocaleString('pt-BR') + (sessoes === 1 ? ' sessão' : ' sessões'))].join(' · ');
   const corpo = document.getElementById('dCorpo'); corpo.replaceChildren();
   if (!linhas.length) corpo.append(el('p', 'Nada nessa situação.', 'sub'));
   Object.entries(porConv).sort((a, b) => b[1].reduce((s, x) => s + x[6], 0) - a[1].reduce((s, x) => s + x[6], 0)).forEach(([c, xs]) => {
@@ -249,7 +251,7 @@ function desenha() {
   const mesesPer = [...ult12]; const tt = el('tr', null, 'tot'); ['Período', mil(tot.p), mil(tot.f), mil(tot.af), mil(tot.r), pct(tot.r, FAT ? tot.pOk : tot.pOk - tot.g), mil(tot.ar), mil(tot.g)].forEach((v, i) => tt.append(celula(v, SIT_COL[i], mesesPer, 'período'))); tf.append(tt, ...linhasMes);
   // atenção: a receber há mais de 90 dias e a faturar atrasado, por convênio
   const corte = new Date(d0); corte.setDate(corte.getDate() - 90); const corteMes = corte.toISOString().slice(0, 7); corteMesG = corteMes;
-  const soma = (filtro, idx, minimo = 1) => { const m = {}; for (const x of D.F) { if ((U && x[1] !== U) || (C && x[2] !== C) || !noPeriodo(x[0]) || !filtro(x[0]) || !x[idx]) continue; m[x[2]] = (m[x[2]] || 0) + x[idx]; } return Object.entries(m).filter(([, v]) => v >= minimo).sort((a, b) => b[1] - a[1]); };
+  const soma = (filtro, idx, minimo = 1) => { const m = {}; for (const x of D.F) { if ((U && x[1] !== U) || !bateC(x[2]) || !noPeriodo(x[0]) || !filtro(x[0]) || !x[idx]) continue; m[x[2]] = (m[x[2]] || 0) + x[idx]; } return Object.entries(m).filter(([, v]) => v >= minimo).sort((a, b) => b[1] - a[1]); };
   const lista = (id, itens, vazio) => { const ul = document.getElementById(id); ul.replaceChildren(); if (!itens.length) { ul.append(el('li', vazio, 'vazio')); return; }
     itens.forEach(([c, v]) => { const li = el('li', null, 'cl'); li.append(el('span', c), el('span', brl(v))); li.onclick = () => abre(SIT_LISTA[id], [...new Set(D.F.map(r => r[0]))].filter(m => m >= CONTROLE && noPeriodo(m) && (id === 'l90' ? m < corteMesG : m < mesFechado)), c, id === 'l90' ? 'há mais de 90 dias' : 'atrasado'); ul.append(li); });
     if (itens.length > 1) { const t = itens.reduce((s, [, v]) => s + v, 0); const li = el('li'); li.append(el('span', 'Total'), el('span', brl(t))); ul.append(li); } };
@@ -258,7 +260,7 @@ function desenha() {
   lista('lFat', soma(m => m >= CONTROLE && m < mesFechado, 6), 'Nada atrasado para faturar.');
   // prazo de recebimento por convênio (média ponderada pelo valor pago)
   const pz = {}; let tv = 0, td = 0;
-  for (const x of D.PZ) { if ((U && x[1] !== U) || (C && x[2] !== C) || !noPeriodo(x[0])) continue; const a = (pz[x[2]] ||= [0, 0]); a[0] += x[3]; a[1] += x[4]; tv += x[3]; td += x[4]; }
+  for (const x of D.PZ) { if ((U && x[1] !== U) || !bateC(x[2]) || !noPeriodo(x[0])) continue; const a = (pz[x[2]] ||= [0, 0]); a[0] += x[3]; a[1] += x[4]; tv += x[3]; td += x[4]; }
   const ulp = document.getElementById('lPrazo'); ulp.replaceChildren();
   // todos os convênios com pagamento no período (20/10/2026: antes só os 10 primeiros, com R$ 1.000 pagos ou mais)
   const itp = Object.entries(pz).filter(([, a]) => a[0] >= 1).sort((a, b) => b[1][1] / b[1][0] - a[1][1] / a[1][0]);
@@ -279,15 +281,15 @@ function desenha() {
   // com convênio no filtro (20/10/2026): sessões, faltas, cobradas e avaliações só dele; dias e lugares são da clínica, e a
   // ocupação vira "quanto da ocupação veio desse convênio" (sessões dele ÷ lugares da clínica)
   const opx = m => { if (!C) return opr(m); const b = opr(m), r = { ag:0,at:0,fa:0,co:0,aa:0,af:0, lu: b.lu, dias: b.dias };
-    for (const x of D.OC) { if (x[0] !== m || x[2] !== C || (U && x[1] !== U)) continue; r.ag+=x[3]; r.at+=x[4]; r.fa+=x[5]; r.co+=x[6]; r.aa+=x[7]; r.af+=x[8]; } return r; };
+    for (const x of D.OC) { if (x[0] !== m || !bateC(x[2]) || (U && x[1] !== U)) continue; r.ag+=x[3]; r.at+=x[4]; r.fa+=x[5]; r.co+=x[6]; r.aa+=x[7]; r.af+=x[8]; } return r; };
   document.getElementById('sOp').textContent = '* mês em andamento, até ontem · Var. ano: sessões contra o mesmo mês do ano anterior · Var. mês: contra o mês anterior · Dias: dias com atendimento'
-    + (C ? ' · ' + C + ': sessões, faltas, cobradas e avaliações só desse convênio; Dias e Por dia contam os dias da clínica; Ocupação = parte da ocupação da clínica que veio desse convênio' : '');
+    + (C ? ' · ' + (C === SO_CONV ? 'Só convênios' : C) + ': sessões, faltas, cobradas e avaliações só desse convênio; Dias e Por dia contam os dias da clínica; Ocupação = parte da ocupação da clínica que veio desse convênio' : '');
   // multiplace × monoplace (22/10/2026): tocar no mês abre uma linha por câmara. Com convênio no filtro, as sessões, faltas e
   // cobradas são só dele; dias e lugares são da câmara, e a ocupação vira a parte da ocupação da câmara que veio desse convênio
   const ORDEM = ['Multiplace|Asa Sul', 'Monoplace|Asa Sul', 'Monoplace|Taguatinga'];
   // no formato de D.OK: [mes, unidade, câmara, agendadas, atendidas, faltas, cobradas, lugares, dias]
-  const cams = m => (C ? D.KC.filter(x => x[0] === m && x[3] === C && (!U || x[1] === U)).map(x => { const k = D.OK.find(y => y[0] === m && y[1] === x[1] && y[2] === x[2]) || [];
-      return [m, x[1], x[2], x[4], x[5], x[6], x[7], k[7] || 0, k[8] || 0]; }) : D.OK.filter(x => x[0] === m && (!U || x[1] === U)))
+  const cams = m => (C ? Object.values(D.KC.filter(x => x[0] === m && bateC(x[3]) && (!U || x[1] === U)).reduce((g, x) => { const a = (g[x[1] + '|' + x[2]] ||= [x[1], x[2], 0, 0, 0, 0]); for (let i = 0; i < 4; i++) a[2 + i] += x[4 + i]; return g; }, {})).map(x => { const k = D.OK.find(y => y[0] === m && y[1] === x[0] && y[2] === x[1]) || [];
+      return [m, x[0], x[1], x[2], x[3], x[4], x[5], k[7] || 0, k[8] || 0]; }) : D.OK.filter(x => x[0] === m && (!U || x[1] === U)))
     .sort((a, b) => ORDEM.indexOf(a[2] + '|' + a[1]) - ORDEM.indexOf(b[2] + '|' + b[1]));
   const camDe = (m, x) => (cams(m).find(y => y[1] === x[1] && y[2] === x[2]) || [])[4] || 0;
   document.getElementById('sOp').textContent += ' · toque na seta do mês para ver multiplace e monoplace · Período: soma dos meses mostrados (Var. ano só dos meses fechados)';
