@@ -351,9 +351,10 @@ return [{ json: { lead_id: String(c.lead_atual || b.lead_id), lead_origem: b.lea
   const marca = gravarEstado('Marca o envio', ['lead_id', 'ultimo_envio_em', 'processado_ate']);
   const ensaio = code('Modo ensaio?', "const c = $('Confere a resposta').first().json; return (c.modo === 'ensaio' || c.envio !== 'whatsapp') ? [{ json: { ...c, nota: JSON.stringify([{ note_type: 'common', params: { text: '🤖 Robô (' + (c.modo === 'ensaio' ? 'ensaio' : 'só nota') + ') responderia:\\n' + c.resposta } }]) } }] : [];", { _y: 560, executeOnce: true });
   const kNota = http('Kommo · nota do ensaio', KOMMO, 'POST', "={{ 'https://bmh.kommo.com/api/v4/leads/' + $json.lead_id + '/notes' }}", '={{ $json.nota }}', { _y: 560 });
-  const envia = code('Modo envio?', "const c = $('Confere a resposta').first().json; return (c.modo !== 'ensaio' && c.envio === 'whatsapp') ? [{ json: { ...c, campo: JSON.stringify({ custom_fields_values: [{ field_id: " + CAMPO_MSG + ", values: [{ value: c.resposta }] }] }), bot: JSON.stringify([{ bot_id: " + BOT_ENVIA + ", entity_id: Number(c.lead_id), entity_type: '2' }]) } }] : [];", { executeOnce: true });
-  const kCampo = http('Kommo · texto no campo', KOMMO, 'PATCH', "={{ 'https://bmh.kommo.com/api/v4/leads/' + $json.lead_id }}", '={{ $json.campo }}');
-  const kBot = http('Kommo · salesbot envia', KOMMO, 'POST', 'https://bmh.kommo.com/api/v2/salesbot/run', "={{ $('Modo envio?').first().json.bot }}");
+  const envia = code('Modo envio?', "const c = $('Confere a resposta').first().json; return (c.modo !== 'ensaio' && c.envio === 'whatsapp') ? [{ json: { ...c, campo: JSON.stringify({ custom_fields_values: [{ field_id: " + CAMPO_MSG + ", values: [{ value: c.resposta }] }] }), bot: JSON.stringify([{ bot_id: " + BOT_ENVIA + ", entity_id: Number(c.lead_id), entity_type: 'leads' }]) } }] : [];", { executeOnce: true });
+  // envio que falha tem que parar o fluxo e chamar o alerta de falha (antes a recusa do Kommo passava como sucesso)
+  const kCampo = http('Kommo · texto no campo', KOMMO, 'PATCH', "={{ 'https://bmh.kommo.com/api/v4/leads/' + $json.lead_id }}", '={{ $json.campo }}', { onError: 'stopWorkflow' });
+  const kBot = http('Kommo · salesbot envia', KOMMO, 'POST', 'https://bmh.kommo.com/api/v4/bots/run', "={{ $('Modo envio?').first().json.bot }}", { onError: 'stopWorkflow' });
   const reg = code('Registra', String.raw`
 const c = $('Confere a resposta').first().json; const agora = $now.setZone('America/Sao_Paulo').toISO();
 if (c.limpar) return [{ json: { lead_id: c.lead_origem, papel: 'zerado', texto: '/limpar', em: agora } }];
