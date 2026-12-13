@@ -11,6 +11,9 @@
 // A forma de pagamento ficou de fora: o caixa do iGut não liga o pagamento ao paciente (favorecido vazio).
 // Só grava o que mudou. Paciente casado pelo "Código do iGut" do lead, depois do contato, depois pelo celular da agenda.
 // Modo na chave `tratamento_kommo_modo` de BMH_config: "ensaio" (padrão) só calcula; "real" grava no Kommo.
+// Também roda no fluxo dos avisos do iGut (webhook): lá existe o nó "Só estes pacientes" e o cálculo mexe só nos leads desses
+// pacientes, com a agenda só deles e sem a produção (o pacote particular fica para as rodadas das 6h47 e 18h47).
+let SO = null; try { const s = $('Só estes pacientes').all(); if (s.length) SO = new Set(s.map((i) => String(i.json.pid))); } catch (e) { SO = null; }
 const cfg = {}; for (const i of $('Config').all()) if (i.json && i.json.chave) cfg[i.json.chave] = i.json.valor;
 const modo = cfg.tratamento_kommo_modo === 'real' ? 'real' : 'ensaio';
 const CF = { convenio: 803196, aval: 803198, feitas: 803200, ultima: 803202, proxima: 803204, camara: 803206, faltas: 803208, valor: 803210, situacao: 803214, pedido: 803216 };
@@ -44,7 +47,7 @@ const DIAS = {};
 for (const i of $('Histórico de pacientes').all()) { const r = i.json || {}; if (!r.paciente_id || !(Number(r.sessoes) > 0)) continue;
   for (const x of String(r.dias || '').split(',').map(Number).filter(Boolean)) (DIAS[r.paciente_id] ||= new Set()).add(r.mes + '-' + String(x).padStart(2, '0')); }
 const FAT = {}; let falhasBI = 0;
-for (const i of $('Produção (BI)').all()) { const j = i.json || {}; if (j.error) { if (!semDados(j.error)) falhasBI++; continue; }
+for (const i of (SO ? [] : $('Produção (BI)').all())) { const j = i.json || {}; if (j.error) { if (!semDados(j.error)) falhasBI++; continue; }
   for (const x of (j.data?.Produzido || [])) { if (x.e_fatura_sessao !== 'S' || !/^particular/.test(sA(x.convenio))) continue;
     (FAT[String(x.paciente_id)] ||= []).push({ d: String(x.data || '').slice(0, 10), cob: Number(x.totalcobrado) || 0, pago: Number(x.totalpago) || 0 }); } }
 if (falhasBI) throw new Error(`A produção do iGut (BI) falhou em ${falhasBI} período(s). Nada foi gravado no Kommo.`);
@@ -68,11 +71,12 @@ const patches = [], exemplos = [];
 
 for (const l of leads) {
   if (!CONV[l.pipeline_id] || l.status_id === 142 || l.status_id === 143 || l.status_id === 114237075 || l.status_id === 114237095) continue;   // Incoming leads: editar faz o Kommo aceitar
-  cont.leads++;
   const cids = (l._embedded?.contacts || []).map((c) => c.id);
   let pid = String(atual(l, ID_IGUT_LEAD) || '');
   if (!pid) for (const c of cids) { const v = (contatos[c]?.custom_fields_values || []).find((f) => f.field_id === ID_IGUT_CONT)?.values?.[0]?.value; if (v) { pid = String(v); break; } }
   if (!pid) for (const c of cids) for (const f of (contatos[c]?.custom_fields_values || [])) if (f.field_code === 'PHONE') for (const v of f.values || []) { const k = chave(v.value); if (!pid && porFone[k]) pid = porFone[k]; }
+  if (SO && !SO.has(pid)) continue;   // fluxo dos avisos: só os pacientes do aviso
+  cont.leads++;
   if (!pid) { cont.sem_paciente++; continue; }
   const ag = (A[pid] || []).sort((a, b) => (a.d + a.h).localeCompare(b.d + b.h));
   const sess = ag.filter((x) => SESS[x.prof]), aval = ag.filter((x) => CONS[x.prof] && /avaliac|telemedic/.test(x.tipo) && !/reserva/.test(x.tipo) && !x.fora);
@@ -103,7 +107,7 @@ for (const l of leads) {
   else if (atual(l, CF.proxima) != null) { poe(CF.proxima, null, 'próxima sessão (limpa)'); cont.limpa_proxima++; }
   if (camara && atual(l, CF.camara) !== EN.camara[camara]) poe(CF.camara, [{ enum_id: EN.camara[camara] }], 'câmara');
   if (faltas != null && (seq.length || av) && (Number(atual(l, CF.faltas)) !== faltas || atual(l, CF.faltas) == null)) poe(CF.faltas, [{ value: faltas }], 'faltas');
-  if (/^particular/.test(sA(convenio)) && inicio) {
+  if (!SO && /^particular/.test(sA(convenio)) && inicio) {
     const fs = (FAT[pid] || []).filter((f) => f.d >= DateTime.fromISO(inicio).minus({ days: 10 }).toISODate());
     const cob = fs.reduce((s, f) => s + f.cob, 0), pago = fs.reduce((s, f) => s + f.pago, 0);
     const sit = cob > 0 ? (pago >= cob - 0.5 ? 'Pago' : pago > 0 ? 'Parcial' : 'A pagar') : (seq.length ? 'A pagar' : '');
@@ -120,6 +124,6 @@ for (const l of leads) {
   if (exemplos.length < 8) exemplos.push({ lead: l.id, muda: quer.map((q) => q[2]).join(', '), sessoes: seq.length, proxima: prox ? prox.d + ' ' + prox.h.slice(0, 5) : '', camara, convenio: convenio ? 'sim' : 'não', faltas });
 }
 
-const resumo = { modo, ...cont, exemplos, quando: agora.toISO() };
+const resumo = { modo, ...(SO ? { so_pacientes: SO.size } : {}), ...cont, exemplos, quando: agora.toISO() };
 const lotes = []; for (let k = 0; k < patches.length; k += 50) lotes.push(patches.slice(k, k + 50));
 return [{ json: { resumo, lotes: modo === 'real' ? lotes : [] } }];

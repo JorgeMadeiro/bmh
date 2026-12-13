@@ -94,25 +94,76 @@ function fluxoJaFoi() {
     connections: liga(nomes, { Agendado: ['Config'], 'Rodar agora': ['Config'], Decide: ['Registra'] }) };
 }
 
+// ───────────── Fluxos 3 e 4: avisos do iGut (webhook) ─────────────
+// O iGut avisa em segundos quando um horário é criado ou mudado (Config › Integrações › Webhooks). O receptor só confere a senha
+// e anota o paciente na fila BMH_igut_fila (uma linha por paciente: recebido_em); a fila, a cada 2 min, recalcula só esses
+// pacientes (agenda só deles) e grava processado_em. Pendente = recebido_em depois de processado_em. Ideia e lições do receptor
+// da Nexo (rajada de 68 avisos derrubou o n8n; paciente "0" é horário vazio).
+const FILA = { __rl: true, value: 'djvSa57z5m9xHJoh', mode: 'id', cachedResultName: 'BMH_igut_fila' };
+const COLS = ['paciente_id', 'evento', 'agendamento_id', 'recebido_em', 'processado_em'];
+const upsertFila = (name, campos) => no(name, 'n8n-nodes-base.dataTable', 1.1, { operation: 'upsert', dataTableId: FILA,
+  filters: { conditions: [{ keyName: 'paciente_id', keyValue: '={{ $json.paciente_id }}' }] },
+  columns: { mappingMode: 'defineBelow', value: Object.fromEntries(campos.map((c) => [c, '={{ $json.' + c + ' }}'])), matchingColumns: [],
+    schema: COLS.map((c) => ({ id: c, displayName: c, required: false, defaultMatch: false, display: true, type: 'string', readOnly: false, removed: !campos.includes(c) })) }, options: {} });
+
+function fluxoReceptor() {
+  const segredo = process.env.BMH_IGUT_WEBHOOK_SECRET; if (!segredo) throw new Error('falta BMH_IGUT_WEBHOOK_SECRET no .env');
+  const hash = crypto.createHash('sha256').update(segredo).digest('hex');   // no fluxo fica só o hash, nunca a senha
+  col = 0;
+  const rec = { ...no('Aviso do iGut', 'n8n-nodes-base.webhook', 2, { httpMethod: 'POST', path: 'bmh-igut-avisos-' + crypto.randomBytes(6).toString('hex'), responseMode: 'onReceived', options: {} }), webhookId: uid() };
+  const n = [
+    no('Hash da senha', 'n8n-nodes-base.crypto', 1, { action: 'hash', type: 'SHA256', value: '={{ $json.body.client_token }}', dataPropertyName: 'h', encoding: 'hex' }),
+    code('Filtra', "// senha certa, horário criado ou mudado, paciente de verdade (\"0\" = horário vazio ou bloqueio)\nconst HASH = '" + hash + "';\nconst out = [];\nfor (const i of $input.all()) {\n  const b = i.json.body || {}; if (i.json.h !== HASH) continue;\n  const ev = String(b.event || ''); if (!/^agendamento\\.(created|updated)$/.test(ev)) continue;\n  const d = b.data || {}; const pid = String(d.paciente_id || '').trim(); if (!/^\\d+$/.test(pid) || pid === '0') continue;\n  out.push({ json: { paciente_id: pid, evento: ev, agendamento_id: String(d.id || ''), recebido_em: $now.setZone('America/Sao_Paulo').toISO() } });\n}\nreturn out;"),
+    upsertFila('Anota na fila', ['paciente_id', 'evento', 'agendamento_id', 'recebido_em']),
+  ];
+  return { name: 'BMH · iGut · receptor de avisos', settings: SETTINGS,
+    nodes: [nota('## BMH · iGut · receptor de avisos\n**Traz:** o aviso do iGut (webhook cadastrado em Config › Integrações › Webhooks: Agendamento Created e Updated) com a senha (client_token)\n**Envia:** uma linha por paciente em BMH_igut_fila (recebido_em); quem trabalha é o fluxo "BMH · iGut · avisos → Kommo"\n**Limites:** aviso sem a senha certa, de paciente "0" ou de outro tipo é ignorado. A senha fica só no .env (BMH_IGUT_WEBHOOK_SECRET) e no iGut; aqui só o hash.\n\nDecisão do Jorge, 13/12/2026 ("pode cadastrar o webhook pelo chrome").'), rec, ...n],
+    connections: liga(['Aviso do iGut', ...n.map((x) => x.name)]) };
+}
+
+function fluxoAvisos() {
+  const base = fluxoTratamento().nodes;   // mesmos nós do fluxo das 6h47, com a agenda só dos pacientes do aviso e sem a produção
+  col = 0; const [ag, ra] = gatilhos('1-59/2 * * * *', 'bmh-igut-avisos-kommo-' + crypto.randomBytes(6).toString('hex')); col = 1;
+  const pega = (nome) => { const x = base.find((k) => k.name === nome); return { ...x, id: uid(), position: pos() }; };
+  const n = [
+    pega('Config'),
+    no('Fila', 'n8n-nodes-base.dataTable', 1.1, {}, { alwaysOutputData: true, executeOnce: true }),
+    code('Só estes pacientes', "// pacientes com aviso novo (recebido_em depois de processado_em), os mais antigos primeiro, até 15 por rodada\nconst rows = $('Fila').all().map((i) => i.json).filter((r) => r.paciente_id && String(r.recebido_em || '') > String(r.processado_em || ''));\nrows.sort((a, b) => String(a.recebido_em).localeCompare(String(b.recebido_em)));\nconst inicio = $now.setZone('America/Sao_Paulo').toISO();\nreturn rows.slice(0, 15).map((r) => ({ json: { pid: String(r.paciente_id), inicio } }));", { executeOnce: true }),
+    code('Pede agenda', "// a agenda do paciente: 45 dias para trás e 30 para a frente, em 2 pedaços (o iGut aceita até 60 dias por paciente)\nconst h = $now.setZone('America/Sao_Paulo').startOf('day'); const out = [];\nfor (const i of $('Só estes pacientes').all()) for (const [a, b] of [[-45, 14], [15, 30]]) out.push({ json: { pid: i.json.pid, ini: h.plus({ days: a }).toISODate(), fim: h.plus({ days: b }).toISODate() } });\nreturn out;", { executeOnce: true }),
+    igut('Agenda (dia a dia)', 'https://api.igut.med.br/v2/consultas/buscar', "={{ JSON.stringify({ 'Paciente.id': $json.pid, 'Agendamento.data': $json.ini, 'Agendamento.data_fim': $json.fim }) }}", { batchSize: 3, batchInterval: 300 }),
+    ...['Histórico de pacientes', 'Leads nas unidades', 'Pede contatos', 'Contatos', 'Pede eventos', 'Eventos de etapa', 'Calcula', 'Só no modo real', 'Grava no Kommo'].map(pega),
+  ];
+  n.find((x) => x.name === 'Fila').parameters = { operation: 'get', dataTableId: FILA, returnAll: true };
+  const marca = code('Marca processado', "return $('Só estes pacientes').all().map((i) => ({ json: { paciente_id: i.json.pid, processado_em: i.json.inicio } }));");
+  const reg = upsertFila('Registra na fila', ['paciente_id', 'processado_em']);
+  marca.position = [n.find((x) => x.name === 'Só no modo real').position[0], 496]; reg.position = [marca.position[0] + 240, 496];
+  return { name: 'BMH · iGut · avisos → Kommo', settings: SETTINGS,
+    nodes: [nota('## BMH · iGut · avisos → Kommo\n**Traz:** os pacientes com aviso novo em BMH_igut_fila (do receptor do webhook), a agenda só deles no iGut, BMH_financeiro_paciente e os leads de Asa Sul e Taguatinga\n**Envia:** o grupo "Tratamento (iGut)" dos leads desses pacientes, como o fluxo das 6h47 e 18h47 (mesmo código, integracoes/kommo/tratamento-calcula.js), menos o pacote particular; marca processado_em na fila\n**Limites:** até 15 pacientes por rodada; modo na chave `tratamento_kommo_modo` de BMH_config\n\nA cada 2 min. Decisão do Jorge, 13/12/2026.'),
+      ag, ra, ...n, marca, reg],
+    connections: liga(n.map((x) => x.name), { Agendado: ['Config'], 'Rodar agora': ['Config'], Calcula: ['Marca processado'], 'Marca processado': ['Registra na fila'] }) };
+}
+
 (async () => {
   const ativar = process.argv.includes('--ativar'), hoje = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const todos = []; let cur = ''; do { const p = await api('workflows?limit=250' + (cur ? '&cursor=' + cur : '')); todos.push(...p.data); cur = p.nextCursor; } while (cur);   // o n8n tem mais de 250 fluxos
   const saida = {};
-  for (const wf of [fluxoTratamento(), fluxoJaFoi()]) {
+  for (const wf of [fluxoTratamento(), fluxoJaFoi(), fluxoReceptor(), fluxoAvisos()]) {
     const ja = todos.find((w) => w.name === wf.name); let id;
     if (ja) {
       const antes = await api('workflows/' + ja.id);
       fs.mkdirSync(path.join(RAIZ, 'dados', 'n8n-copias'), { recursive: true });
       fs.writeFileSync(path.join(RAIZ, 'dados', 'n8n-copias', ja.id + '-antes-' + hoje + '-' + Date.now() + '.json'), JSON.stringify(antes));
       // mantém o caminho do "Rodar agora" e o id do webhook de antes
-      const velho = antes.nodes.find((x) => x.name === 'Rodar agora'), novo = wf.nodes.find((x) => x.name === 'Rodar agora');
-      if (velho && novo) { novo.parameters.path = velho.parameters.path; novo.webhookId = velho.webhookId; }
+      // (vale para todo webhook: o do receptor está cadastrado no iGut e não pode mudar)
+      for (const novo of wf.nodes.filter((x) => x.type === 'n8n-nodes-base.webhook')) {
+        const velho = antes.nodes.find((x) => x.name === novo.name && x.type === novo.type);
+        if (velho) { novo.parameters.path = velho.parameters.path; novo.webhookId = velho.webhookId; } }
       await api('workflows/' + ja.id, 'PUT', { name: wf.name, nodes: wf.nodes, connections: wf.connections, settings: wf.settings }); id = ja.id;
     } else id = (await api('workflows', 'POST', wf)).id;
     await api('workflows/' + id + '/tags', 'PUT', [{ id: TAG_BMH }]);
     if (ativar) await api('workflows/' + id + '/activate', 'POST');
     const lido = await api('workflows/' + id);
-    saida[wf.name] = { id, ativo: lido.active, nos: lido.nodes.length, rodar_agora: lido.nodes.find((x) => x.name === 'Rodar agora').parameters.path };
+    saida[wf.name] = { id, ativo: lido.active, nos: lido.nodes.length, webhook: lido.nodes.find((x) => x.type === 'n8n-nodes-base.webhook')?.parameters.path };
   }
   console.log(JSON.stringify(saida, null, 1));
 })().catch((e) => { console.error(e.message); process.exit(1); });

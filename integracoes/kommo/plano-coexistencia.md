@@ -564,3 +564,14 @@ uma semana sem falha, desligar o aparelho que confirma hoje.
     as três etapas de entrada (114235343, 114237075, 114237095); o lead é conferido até 15 min depois do aceite.
   - Modos em BMH_config: `tratamento_kommo_modo` = real e `ja_foi_paciente_modo` = real (linhas 27 e 28). A API não altera linha:
     para voltar ao ensaio, mudar o valor na tela da tabela no n8n. Construtor: `integracoes/kommo/montar-tratamento.js`.
+- **Aviso do iGut na hora (webhook)** (13/12/2026, Jorge: "Não dá para preencher mais rapido? ... n tem nenhum webhook do igut?" e
+  "pode cadastrar o webhook pelo chrome"). Dois fluxos novos, os de 6h47/18h47 continuam como rede de segurança:
+  - `BMH · iGut · receptor de avisos` (`FUVTjb0QTF4QxKDH`, webhook `bmh-igut-avisos-51fb109acad8`): recebe Agendamento Created e
+    Updated, confere a senha (client_token; no fluxo só o hash, a senha fica no `.env` em `BMH_IGUT_WEBHOOK_SECRET`), ignora paciente
+    "0" (horário vazio ou bloqueio) e anota o paciente em `BMH_igut_fila` (`djvSa57z5m9xHJoh`).
+  - `BMH · iGut · avisos → Kommo` (`dvY6ZFs4Ch9yuNNX`, a cada 2 min): até 15 pacientes da fila por rodada, agenda só deles
+    (45 dias atrás, 30 à frente), mesmo cálculo e mesma gravação do fluxo das 6h47 (modo `tratamento_kommo_modo`), sem a produção.
+    Marca `processado_em` na fila. Etapa do lead não é mexida (Jorge: aguardar o treinamento do Kommo).
+  - Teste de 13/12: aviso com a senha certa entrou e foi processado em menos de 2 min; senha errada e paciente "0" foram ignorados.
+    Fica na fila a linha de teste do paciente fictício 999999990 (a API não apaga linha; inofensiva).
+  - Falta: cadastrar no iGut (Config › Integrações › Webhooks), com o Jorge logado.
