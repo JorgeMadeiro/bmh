@@ -63,7 +63,7 @@ médico confere o seu caso e ajusta o plano (sessões, câmara, tempo e profundi
 "A sessão é R$ 400, e a avaliação com o médico já sai com o seu plano de tratamento. Sem contraindicação, você já faz a
 primeira sessão logo depois dela. Tenho:
 📅 [hoje, 13h, Asa Sul]
-📅 [amanhã, 13h40, Taguatinga]
+📅 [amanhã, 13h20, Taguatinga]
 Qual fica melhor para você?"
 
 **Convênio aceito na unidade:**
@@ -71,8 +71,8 @@ Qual fica melhor para você?"
 📅 … 📅 …
 Qual fica melhor para você?"
 
-- **Horários:** sempre a avaliação logo antes de uma sessão livre, para particular e convênio. Asa Sul: 1 h antes da sessão
-  da coletiva. Taguatinga: 30 min antes da sessão da individual (ex.: 13h40 para 14h10). Quem pode começar no mesmo dia já
+- **Horários:** sempre a avaliação logo antes de uma sessão livre, para particular e convênio, 40 a 50 min antes da sessão
+  nas duas unidades, como a equipe já faz (Jorge, 13/12; ex.: 13h20 para 14h10). Quem pode começar no mesmo dia já
   entra na câmara, e ninguém precisa saber de antemão qual plano começa direto.
 - **Unidade:** os 2 horários podem ser de unidades diferentes, cada um com o nome da unidade, e a pessoa escolhe. Se ela disser
   onde mora ou qual unidade prefere, os horários vêm só daquela. Endereço e estacionamento não entram aqui: vão na confirmação
@@ -80,7 +80,10 @@ Qual fica melhor para você?"
 - **Quer começar hoje** (objeção 18, ver seção 7): nunca "não temos hoje" sozinho. Sem horário hoje na unidade pedida, oferece
   a outra; sem horário hoje em nenhuma, passa na hora para a recepção com a marca "quer começar hoje", para ela ver sessão
   extra. "Vou ver com a equipe um horário para hoje e já te respondo."
-- **Convênio por unidade:** as duas unidades atendem plano; qual plano em qual unidade vem da planilha de convênios.
+- **Convênio por unidade:** as duas unidades atendem plano; qual plano em qual unidade vem da planilha de convênios. A agenda
+  mostra que **Bradesco, Amil e SulAmérica continuam só na Asa Sul**: desde 15/10 todas as avaliações novas desses três foram
+  na Asa Sul (50 Bradesco, 30 Amil, 24 SulAmérica; em Taguatinga, 1 Bradesco em 15/10 e nenhuma depois). Para eles, o robô
+  oferece a Asa Sul e diz que em Taguatinga esse plano não está sendo atendido no momento.
 - **Plano não atendido:** "O [plano] a gente não atende no momento, mas você pode fazer no particular: a sessão é R$ 400,
   e a avaliação já sai com o seu plano de tratamento. Tenho: 📅 … 📅 … Qual fica melhor?" Nunca "infelizmente não
   atendemos" sozinho.
@@ -100,14 +103,15 @@ e confirma.
 - **A avaliação** é "Avaliação sem Custo" na agenda de consultas (CONSULTAS, Asa Sul; CONSULTAS TAGUATINGA): foram 242 no mês,
   em particular e em todos os convênios. O tipo "Avaliação" não apareceu nenhuma vez.
 - **Convênio que paga a avaliação:** aparece como "Consulta Médica" e vira a consulta faturada (código 10101012). Nos últimos
-  90 dias só a Saúde Caixa (9 consultas). [CONFIRMAR COM O JORGE: há outros? Essa lista vai para a planilha de convênios.]
+  12 meses de produção: Saúde Caixa (108 consultas, a última em 07/10) e PLAS/JMU (STM) (10, a última em 06/09). Em
+  13/11 a 13/12 a agenda só tem "Consulta Médica" na Saúde Caixa (3). Essa lista vai para a planilha de convênios.
 - **A primeira sessão fica bloqueada** com o tipo "Reserva de Horário Avaliação" na câmara (MULTIPLACE ou MONOPLACE na Asa Sul,
   MONOPLACE TAGUATINGA), logo depois da avaliação. Quando a pessoa faz a sessão, a reserva vira "Sessão de Oxigenoterapia
   Hiperbárica"; quando não vem, fica desmarcada.
 - **Intervalo que a equipe usa:** na maioria, 40 a 50 min entre a avaliação e a sessão, nas duas unidades (na Asa Sul às vezes
-  60). [CONFIRMAR COM O JORGE: o robô segue 1 h na Asa Sul e 30 min em Taguatinga, como você disse, ou o 40 a 50 min de hoje?]
+  60). O robô segue o mesmo (Jorge, 13/12).
 
-**O robô faz igual:** marca a avaliação ("Avaliação sem Custo"; "Consulta Médica" nos convênios que pagam a avaliação) e
+**O robô faz igual:** marca a avaliação ("Avaliação sem Custo"; "Consulta Médica" na Saúde Caixa e no PLAS/JMU (STM)) e
 bloqueia a sessão seguinte com "Reserva de Horário Avaliação", em particular e em convênio, sem ramificação.
 
 **Mensagem de confirmação** (uma só): dia, hora, unidade, endereço, estacionamento, chegar 20 min antes, roupa entregue na
@@ -189,9 +193,9 @@ Decidido pelo Jorge em 13/12: à vista só com a recepção; quem avalia antes d
 ao plano; na avaliação por vídeo a análise termográfica é feita na primeira ida à clínica; o robô marca a avaliação e bloqueia
 a sessão seguinte, como a equipe faz; por enquanto o robô se apresenta como "assistente virtual da BMH".
 
+Também em 13/12: intervalo de 40 a 50 min nas duas unidades. Pela agenda e pela produção do iGut (o Jorge pediu para ver por
+lá): Bradesco, Amil e SulAmérica só na Asa Sul; a avaliação paga ("Consulta Médica") é da Saúde Caixa e do PLAS/JMU (STM).
+
 Falta:
 1. Textos das etapas 2, 4 e 5 e das respostas da seção 7.
-2. Quais convênios pagam a avaliação ("Consulta Médica"), além da Saúde Caixa.
-3. Quais planos Taguatinga atende agora (vai para a planilha de convênios).
-4. Intervalo entre avaliação e sessão: 1 h na Asa Sul e 30 min em Taguatinga, ou os 40 a 50 min que a equipe usa hoje.
-5. Nome próprio do robô, para depois: Marina (ligada ao mergulho, onde a medicina hiperbárica nasceu), Clara ou Lia.
+2. Nome próprio do robô, para depois: Marina (ligada ao mergulho, onde a medicina hiperbárica nasceu), Clara ou Lia.
