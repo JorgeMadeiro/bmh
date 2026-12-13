@@ -26,6 +26,9 @@ Trocar sem abrir a tabela: fluxo `BMH · Robô · muda o modo` (o caminho do web
 - `?chave=solta&valor=<id do lead>`: tira a pausa de 12 h (o robô volta a responder naquele lead).
 - `?chave=zera&valor=<id do lead>`: tira a pausa e recomeça a conversa (o robô esquece o histórico; serve para teste).
 
+Pelo WhatsApp, quem está em `robo_liberados` pode mandar **/limpar**: o robô apaga a memória daquela conversa, tira a
+pausa e responde "🧹 Memória do robô apagada" (igual à Nexa). Para os outros contatos o /limpar é uma mensagem comum.
+
 ## Quando o robô fica calado
 
 - 12 h depois de passar para a recepção (etiqueta "Robô passou", e "Urgente robô" quando é urgente).
@@ -36,5 +39,6 @@ Trocar sem abrir a tabela: fluxo `BMH · Robô · muda o modo` (o caminho do web
 Preço, cirurgia com pedido de 10 sessões, Bradesco (só Asa Sul), horários (avaliação 40 a 50 min antes de uma
 sessão livre), agendamento de ensaio (nota com os dados, nada no iGut), pergunta clínica com sinal de infecção (passou
 para a recepção, urgente, calou 12 h), três mensagens seguidas (uma resposta só), ferida em diabético (seguiu o
-roteiro), "vou pensar" e mensagem da equipe (calou 12 h). Cada um conferido pela nota no lead 4152970 e pelas tabelas
+roteiro), "vou pensar", mensagem da equipe (calou 12 h) e /limpar (com e sem pausa). Depois disso o envio passou
+para whatsapp, só para o contato do Jorge. Cada um conferido pela nota no lead 4152970 e pelas tabelas
 `BMH_robo_log`, `BMH_robo_conversa` e `BMH_robo_estado`.

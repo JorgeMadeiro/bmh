@@ -249,7 +249,7 @@ for (const m of msgs) {
   const tipo = String(m.type || 'incoming') === 'incoming' ? 'entrada' : 'saida';
   const anexo = m.attachment && (m.attachment.type || m.attachment.link) ? String(m.attachment.type || 'arquivo') : '';
   const texto = String(m.text || '').replace(/[​-‏‪-‮⁠-⁤﻿]/g, '').trim();   // texto escondido não vale (lição 25)
-  out.push({ json: { acao: tipo, modo, envio, lead_id: String(m.entity_id), contato_id: contato, texto: texto.slice(0, 3000), tipo: anexo ? anexo : 'texto', msg_id: String(m.id || ''),
+  out.push({ json: { acao: tipo, modo, envio, teste: liberados.has(contato), lead_id: String(m.entity_id), contato_id: contato, texto: texto.slice(0, 3000), tipo: anexo ? anexo : 'texto', msg_id: String(m.id || ''),
     recebido_em: $now.setZone('America/Sao_Paulo').toISO(), espera: anexo ? 25 : 10 } });
 }
 return out;`);
@@ -275,10 +275,12 @@ const eu = $('Só entradas').all().map((i) => i.json); const meu = eu[eu.length 
 const todas = $('Mensagens do lead').all().map((i) => i.json).filter((r) => r && r.lead_id === meu.lead_id);
 if (todas.some((r) => String(r.recebido_em) > String(meu.recebido_em))) return [];
 const e = $('Estado do lead').all().map((i) => i.json).find((r) => r && r.lead_id) || {};
-if (e.pausado_ate && String(e.pausado_ate) > $now.setZone('America/Sao_Paulo').toISO()) return [];
+// /limpar (só contato da lista de teste): apaga a memória e tira a pausa, como na Nexa
+const limpar = !!meu.teste && /^\/limpar\s*$/i.test(String(meu.texto || '').trim());
+if (!limpar && e.pausado_ate && String(e.pausado_ate) > $now.setZone('America/Sao_Paulo').toISO()) return [];
 const lote = todas.filter((r) => String(r.recebido_em) > String(e.processado_ate || '')).sort((a, b) => String(a.recebido_em).localeCompare(String(b.recebido_em)));
 if (!lote.length) return [];
-return [{ json: { lead_id: meu.lead_id, contato_id: meu.contato_id, modo: meu.modo, envio: meu.envio, textos: lote.map((r) => r.texto).filter(Boolean), tipos: lote.map((r) => r.tipo), ate: lote[lote.length - 1].recebido_em } }];`, { executeOnce: true });
+return [{ json: { lead_id: meu.lead_id, contato_id: meu.contato_id, modo: meu.modo, envio: meu.envio, limpar, textos: lote.map((r) => r.texto).filter(Boolean), tipos: lote.map((r) => r.tipo), ate: lote[lote.length - 1].recebido_em } }];`, { executeOnce: true });
   const kLead = http('Kommo · lead', KOMMO, 'GET', "={{ 'https://bmh.kommo.com/api/v4/leads/' + $json.lead_id + '?with=contacts' }}");
   const lConv = ler('Conversa até agora', 'BMH_robo_conversa', "={{ $('Sou a última?').first().json.lead_id }}");
   const CT = JSON.parse(fs.readFileSync(path.join(RAIZ, 'integracoes', 'kommo', 'ids.json'), 'utf8'));
@@ -287,6 +289,7 @@ const b = $('Sou a última?').first().json; const L = $('Kommo · lead').first()
 let conv = $('Conversa até agora').all().map((i) => i.json).filter((r) => r && r.lead_id === b.lead_id).sort((x, y) => String(x.em).localeCompare(String(y.em)));
 const zi = conv.map((r) => r.papel).lastIndexOf('zerado'); conv = conv.slice(zi + 1).slice(-20);
 const so = b.textos.join('\n').trim();
+if (b.limpar) return [{ json: { ...b, direto: true, output: '🧹 Memória do robô apagada. Pode começar uma conversa nova.' } }];
 // mensagem sem texto (áudio, foto, arquivo, localização) não some: responde pedindo texto (lição 24)
 if (!so) return [{ json: { ...b, direto: true, output: 'Ainda não consigo ouvir áudio nem abrir arquivo por aqui. Pode me escrever em texto?' } }];
 const tags = (L._embedded?.tags || []).map((t) => t.name);
@@ -342,7 +345,9 @@ if (!txt) { resultado = 'resposta vazia'; txt = 'Só um instante, vou confirmar 
 txt = txt.replace(/\s*[—–]\s*/g, ', ').slice(0, 3500);
 const b = $('Sou a última?').first().json, c = $('Contexto').first().json;
 return [{ json: { lead_id: String(c.lead_atual || b.lead_id), lead_origem: b.lead_id, modo: b.modo, envio: b.envio, resposta: txt, ferramentas: usadas.join(','), resultado,
-  ultimo_envio_em: $now.setZone('America/Sao_Paulo').toISO(), processado_ate: b.ate, entrada: b.textos.join('\n') } }];`, { executeOnce: true });
+  ultimo_envio_em: $now.setZone('America/Sao_Paulo').toISO(), processado_ate: b.ate, entrada: b.textos.join('\n'), limpar: !!b.limpar } }];`, { executeOnce: true });
+  const limpaQ = code('Foi /limpar?', "const c = $('Confere a resposta').first().json; return c.limpar ? [{ json: { lead_id: c.lead_origem, pausado_ate: '', motivo: '/limpar' } }] : [];", { _y: 800, executeOnce: true });
+  const limpaE = gravarEstado('Tira a pausa (/limpar)', ['lead_id', 'pausado_ate', 'motivo'], { _y: 800 });
   const marca = gravarEstado('Marca o envio', ['lead_id', 'ultimo_envio_em', 'processado_ate']);
   const ensaio = code('Modo ensaio?', "const c = $('Confere a resposta').first().json; return (c.modo === 'ensaio' || c.envio !== 'whatsapp') ? [{ json: { ...c, nota: JSON.stringify([{ note_type: 'common', params: { text: '🤖 Robô (' + (c.modo === 'ensaio' ? 'ensaio' : 'só nota') + ') responderia:\\n' + c.resposta } }]) } }] : [];", { _y: 560, executeOnce: true });
   const kNota = http('Kommo · nota do ensaio', KOMMO, 'POST', "={{ 'https://bmh.kommo.com/api/v4/leads/' + $json.lead_id + '/notes' }}", '={{ $json.nota }}', { _y: 560 });
@@ -351,16 +356,17 @@ return [{ json: { lead_id: String(c.lead_atual || b.lead_id), lead_origem: b.lea
   const kBot = http('Kommo · salesbot envia', KOMMO, 'POST', 'https://bmh.kommo.com/api/v2/salesbot/run', "={{ $('Modo envio?').first().json.bot }}");
   const reg = code('Registra', String.raw`
 const c = $('Confere a resposta').first().json; const agora = $now.setZone('America/Sao_Paulo').toISO();
+if (c.limpar) return [{ json: { lead_id: c.lead_origem, papel: 'zerado', texto: '/limpar', em: agora } }];
 return [{ json: { lead_id: c.lead_origem, papel: 'pessoa', texto: c.entrada.slice(0, 3000), em: c.processado_ate } }, { json: { lead_id: c.lead_origem, papel: 'robo', texto: c.resposta, em: agora } }];`, { executeOnce: true });
   const gConv = inserir('Guarda a conversa', 'BMH_robo_conversa', TABELAS.BMH_robo_conversa);
   const lg = code('Log', "const c = $('Confere a resposta').first().json; return [{ json: { lead_id: c.lead_origem, em: $now.setZone('America/Sao_Paulo').toISO(), modo: c.modo, ferramentas: c.ferramentas, resultado: c.resultado, detalhe: c.lead_id !== c.lead_origem ? 'respondeu no lead ' + c.lead_id : '' } }];", { executeOnce: true });
   const gLog = inserir('Guarda o log', 'BMH_robo_log', TABELAS.BMH_robo_log);
-  const nodes = [nota('## BMH · Robô · atendimento\n**Traz:** a mensagem do WhatsApp pelo webhook de conta do Kommo (mensagem recebida).\n**Portão:** BMH_config `robo_modo` (desligado, liberados, ensaio, real) e `robo_liberados` (ids de contato; começa só o do Jorge, 9046068).\n**Faz:** junta mensagens seguidas (10 s; 25 s com anexo), só a última execução responde, lê a conversa e o lead, chama a IA (roteiro em integracoes/robo/roteiro-prompt.md) com 5 ferramentas, confere valor em R$ e envia pelo campo 627592 e o salesbot 15128 (em ensaio, só nota).\n**Calado:** 12 h quando a equipe escreve (saída que não é do robô) ou quando passa para a recepção.\nConstrutor: integracoes/robo/montar-robo.js. Decisão do Jorge, 13/12/2026: "aprovado, pode montar o robô".', 900, 300),
-    wh, cfg, le, sSai, sEsp, sEst, sDec, sGrava, sEnt, gMsg, esp, lMsg, lEst, ult, kLead, lConv, ctx, viaIA, direto, agente, modelo, ...tools, confere, marca, ensaio, kNota, envia, kCampo, kBot, reg, gConv, lg, gLog];
+  const nodes = [nota('## BMH · Robô · atendimento\n**Traz:** a mensagem do WhatsApp pelo webhook de conta do Kommo (mensagem recebida).\n**Portão:** BMH_config `robo_modo` (desligado, liberados, ensaio, real) e `robo_liberados` (ids de contato; começa só o do Jorge, 9046068).\n**Faz:** junta mensagens seguidas (10 s; 25 s com anexo), só a última execução responde, lê a conversa e o lead, chama a IA (roteiro em integracoes/robo/roteiro-prompt.md) com 5 ferramentas, confere valor em R$ e envia pelo campo 627592 e o salesbot 15128 (em ensaio, só nota).\n**Calado:** 12 h quando a equipe escreve (saída que não é do robô) ou quando passa para a recepção.\n**/limpar:** só contato da lista de teste; apaga a memória da conversa e tira a pausa.\nConstrutor: integracoes/robo/montar-robo.js. Decisão do Jorge, 13/12/2026: "aprovado, pode montar o robô".', 900, 300),
+    wh, cfg, le, sSai, sEsp, sEst, sDec, sGrava, sEnt, gMsg, esp, lMsg, lEst, ult, kLead, lConv, ctx, viaIA, direto, agente, modelo, ...tools, confere, limpaQ, limpaE, marca, ensaio, kNota, envia, kCampo, kBot, reg, gConv, lg, gLog];
   const conns = [...corrente(wh.name, cfg.name, le.name), [le.name, sSai.name], ...corrente(sSai.name, sEsp.name, sEst.name, sDec.name, sGrava.name),
     [le.name, sEnt.name], ...corrente(sEnt.name, gMsg.name, esp.name, lMsg.name, lEst.name, ult.name, kLead.name, lConv.name, ctx.name), [ctx.name, viaIA.name], [ctx.name, direto.name],
     [viaIA.name, agente.name], [agente.name, confere.name], [direto.name, confere.name], [modelo.name, agente.name, 'ai_languageModel'], ...tools.map((t) => [t.name, agente.name, 'ai_tool']),
-    ...corrente(confere.name, marca.name), [marca.name, ensaio.name], [marca.name, envia.name], [ensaio.name, kNota.name], ...corrente(envia.name, kCampo.name, kBot.name),
+    ...corrente(confere.name, marca.name), ...corrente(confere.name, limpaQ.name, limpaE.name), [marca.name, ensaio.name], [marca.name, envia.name], [ensaio.name, kNota.name], ...corrente(envia.name, kCampo.name, kBot.name),
     [kNota.name, reg.name], [kBot.name, reg.name], ...corrente(reg.name, gConv.name, lg.name, gLog.name)];
   return { name: 'BMH · Robô · atendimento', nodes, connections: liga(conns) };
 }
