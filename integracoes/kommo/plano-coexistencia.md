@@ -538,3 +538,14 @@ uma semana sem falha, desligar o aparelho que confirma hoje.
   9 de 9 conferidos no Kommo. Lista para desfazer: `dados/kommo-limpeza/abre9-20261201.json` (fora do git).
 - **POP REC01 versão 1.1** (01/12/2026): itens 1.10, 8.1 (e 8.1.1), 10.2 (Unidade obrigatória), 11.3, fluxograma, tabela de
   situações (ficha não apareceu; unidade errada) e etiqueta "agendou pelo Kommo". Artifact versão 7; PDF em `dados/pop/`.
+- **Conversa nova abre lead novo quando o anterior está fechado** (13/12/2026, Jorge: "pode colocar para na BMH abrir um lead novo
+  também, pq se não fica no funil perdido"): Configurações › Ferramentas de comunicação › Iniciando conversas passou de "adicione ao
+  perfil existente, ativo ou não" para "adicione ao perfil existente só se estiver em etapa ativa", igual à Nexo. Conferido
+  recarregando a página. Comparação com a Nexo no mesmo dia: Nexo tem respostas lentas (5 min) e nome do remetente ligados e a etapa
+  de leads de entrada desligada; controle de duplicados desligado nas duas.
+- **104 leads de "Em tratamento" para "Concluiu o tratamento"** (13/12/2026, Jorge: "3. sim"; sessões são diárias): sem sessão no
+  iGut desde 09/12 e sem nada marcado até 15/02 (67 Asa Sul, 37 Taguatinga). Nenhum gatilho do Kommo na etapa e o fluxo de mudança
+  de etapa só olha a triagem. 104 de 104 lidos de volta em Concluiu. Lista para desfazer: `dados/kommo-limpeza/concluiu-20261213.json`.
+- **Guia do iGut** (13/12/2026, leitura pela tela `consultas/examesnovo/<agendamento>/`): tem nº da guia, senha, data da autorização
+  e validade da senha; a API (produção, agenda, caixa, convênios, pacientes) não traz nada disso. Nas 16 sessões de convênio de
+  10/12, nº da guia preenchido nas 16 e senha, autorização e validade em só 2.
