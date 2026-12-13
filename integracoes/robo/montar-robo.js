@@ -73,11 +73,13 @@ function fInformacoes() {
 const tema = String($input.first().json.tema || '').toLowerCase();
 const I = BASE.informacoes; const out = {};
 const quer = (re) => re.test(tema) || /tudo|geral/.test(tema);
-if (quer(/valor|preco|pacote|desconto|parcel|pagamento/)) out.valores = [I.valores.sessao, I.valores.pacote, I.valores.parcelamento, I.valores.avaliacao].join(' ');
+// valor da sessão e pacote separados: o pacote só sai quando perguntam (roteiro v3, seção 8; Jorge 13/12: "falou tudo de uma vez")
+if (quer(/valor|preco|parcel|pagamento/)) out.valores = [I.valores.sessao, I.valores.avaliacao, I.valores.parcelamento].join(' ');
+if (quer(/pacote|desconto/)) out.pacote = I.valores.pacote;
 if (quer(/unidade|endereco|estaciona|onde|local/)) out.unidades = Object.values(I.unidades).map((u) => u.nome + ': ' + u.endereco + '. Estacionamento: ' + u.estacionamento + '. Câmaras: ' + u.camaras + '.').join('\n');
 for (const k of ['avaliacao', 'video', 'sessao', 'retorno', 'camaras', 'numero_de_sessoes', 'reembolso', 'vai_operar', 'convenio_processo', 'voucher', 'funcionamento', 'clinica'])
   if (quer(new RegExp(k.split('_')[0].slice(0, 6)))) out[k] = I[k];
-if (!Object.keys(out).length) { out.temas = 'valores, unidades, avaliacao, video, sessao, retorno, camaras, numero_de_sessoes, reembolso, vai_operar, convenio_processo, voucher, funcionamento, clinica'; out.instrucao = 'tema não reconhecido: chame de novo com um destes temas.'; }
+if (!Object.keys(out).length) { out.temas = 'valores, pacote, unidades, avaliacao, video, sessao, retorno, camaras, numero_de_sessoes, reembolso, vai_operar, convenio_processo, voucher, funcionamento, clinica'; out.instrucao = 'tema não reconhecido: chame de novo com um destes temas.'; }
 return [{ json: { ok: true, ...out } }];`);
   return { name: 'BMH · Robô · ferramenta informações', nodes: [nota('## BMH · Robô · ferramenta informações\nDevolve o texto aprovado (base.json) do tema pedido: valores, unidades, avaliação, sessão, reembolso e outros. É o único lugar de onde o robô tira valor e endereço.', 520, 160), g, c], connections: liga(corrente(g.name, c.name)) };
 }
@@ -319,8 +321,8 @@ return [{ json: { ...b, direto: false, prompt, lead_atual: L.id, status: L.statu
   const LEAD = "={{ String($('Contexto').first().json.lead_atual || $('Contexto').first().json.lead_id) }}";
   const fa = (n, d) => "={{ $fromAI('" + n + "', '" + d.replace(/'/g, "\\'") + "', 'string') }}";
   const tools = [
-    ferr('informacoes', ids.inf, 'Textos aprovados da BMH. Use para valores (sessão, pacote, parcelamento, avaliação), unidades (endereço, estacionamento), avaliação, vídeo, sessão, retorno, câmaras, número de sessões, reembolso, vai operar, processo do convênio, voucher, funcionamento. Valor em reais só pode sair daqui.',
-      { tema: fa('tema', 'um destes: valores, unidades, avaliacao, video, sessao, retorno, camaras, numero_de_sessoes, reembolso, vai_operar, convenio_processo, voucher, funcionamento, clinica') }),
+    ferr('informacoes', ids.inf, 'Textos aprovados da BMH. Use para valores (sessão, avaliação, parcelamento), pacote (só quando perguntam de pacote, desconto ou quantas sessões), unidades (endereço, estacionamento), avaliação, vídeo, sessão, retorno, câmaras, número de sessões, reembolso, vai operar, processo do convênio, voucher, funcionamento. Valor em reais só pode sair daqui.',
+      { tema: fa('tema', 'um destes: valores, pacote, unidades, avaliacao, video, sessao, retorno, camaras, numero_de_sessoes, reembolso, vai_operar, convenio_processo, voucher, funcionamento, clinica') }),
     ferr('convenio', ids.conv, 'Diz se a BMH atende o plano de saúde, se é só na Asa Sul e o que dizer. Use sempre que a pessoa disser o plano. Siga a instrucao que voltar.',
       { plano: fa('plano', 'o nome do plano como a pessoa escreveu') }),
     ferr('horarios', ids.hor, 'Horários reais de avaliação, cada um com a primeira sessão livre logo depois. Devolve "sugestao" (linhas 📅 prontas: mande como vieram) e "opcoes". Use quando for oferecer horário.',
