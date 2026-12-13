@@ -109,5 +109,47 @@
   "SP": 495664,
   "SE": 495666,
   "TO": 495668
+ },
+ "campos_tratamento": {
+  "grupo": "leads_22571797191008",
+  "convenio": {
+   "id": 803196
+  },
+  "data_avaliacao": {
+   "id": 803198
+  },
+  "sessoes_feitas": {
+   "id": 803200
+  },
+  "ultima_sessao": {
+   "id": 803202
+  },
+  "proxima_sessao": {
+   "id": 803204
+  },
+  "camara": {
+   "id": 803206,
+   "enums": {
+    "Monoplace": 608516,
+    "Multiplace": 608518
+   }
+  },
+  "faltas": {
+   "id": 803208
+  },
+  "pacote_valor": {
+   "id": 803210
+  },
+  "pacote_situacao": {
+   "id": 803214,
+   "enums": {
+    "Pago": 608530,
+    "Parcial": 608532,
+    "A pagar": 608534
+   }
+  },
+  "pedido_convenio": {
+   "id": 803216
+  }
  }
 }

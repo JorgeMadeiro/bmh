@@ -549,3 +549,18 @@ uma semana sem falha, desligar o aparelho que confirma hoje.
 - **Guia do iGut** (13/12/2026, leitura pela tela `consultas/examesnovo/<agendamento>/`): tem nº da guia, senha, data da autorização
   e validade da senha; a API (produção, agenda, caixa, convênios, pacientes) não traz nada disso. Nas 16 sessões de convênio de
   10/12, nº da guia preenchido nas 16 e senha, autorização e validade em só 2.
+- **Grupo de campos "Tratamento (iGut)" e dois fluxos novos** (13/12/2026, Jorge: "pode criar os campos e montar os fluxos, mas não
+  como retorno... algo como já foi paciente"). 10 campos no lead, só a API preenche (ids em `ids.json`, chave `campos_tratamento`):
+  Convênio, Data da avaliação, Sessões feitas, Última sessão, Próxima sessão, Câmara, Faltas, Pacote particular (valor e situação)
+  e Pedido enviado ao convênio em. A forma de pagamento foi criada e apagada: o caixa do iGut não liga pagamento a paciente.
+  - `BMH · Kommo · tratamento do iGut` (`DNcKE0z9ackRxMT3`, 6h47 e 18h47): agenda (45 dias atrás, 30 à frente), produção e
+    BMH_financeiro_paciente para os leads abertos de Asa Sul e Taguatinga; só grava o que mudou. Ensaio: 97 leads, 83 com mudança,
+    494 valores; modo real gravou e a rodada seguinte achou 0 mudança (conferido também lendo 3 leads no Kommo).
+  - `BMH · Kommo · já foi paciente` (`YUoFdKiVzCLKghbF`, a cada 15 min das 7h às 21h): leads da triagem dos últimos 30 dias, fora de
+    Incoming leads; se o contato já teve lead em tratamento ou concluído, ou sessão no iGut, põe a etiqueta "já foi paciente" e
+    copia unidade, pagamento, código do iGut, CRM, UF e convênio só nos campos vazios. Registro em BMH_passagens (`jafoi|<lead>`).
+  - **Lead em Incoming leads nunca é editado:** no teste de 13/12, a etiqueta posta pela API no lead 6758454 fez o Kommo aceitá-lo
+    (foi para Em qualificação, responsável "Brasília Medicina Hiperbárica") e a API não devolve para a entrada. Os dois fluxos pulam
+    as três etapas de entrada (114235343, 114237075, 114237095); o lead é conferido até 15 min depois do aceite.
+  - Modos em BMH_config: `tratamento_kommo_modo` = real e `ja_foi_paciente_modo` = real (linhas 27 e 28). A API não altera linha:
+    para voltar ao ensaio, mudar o valor na tela da tabela no n8n. Construtor: `integracoes/kommo/montar-tratamento.js`.

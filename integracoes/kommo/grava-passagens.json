@@ -1,0 +1,180 @@
+{
+ "operation": "upsert",
+ "dataTableId": {
+  "__rl": true,
+  "value": "W42mHjSf6OpvXomF",
+  "mode": "id",
+  "cachedResultName": "BMH_passagens"
+ },
+ "filters": {
+  "conditions": [
+   {
+    "keyName": "chave",
+    "keyValue": "={{ $json.chave }}"
+   }
+  ]
+ },
+ "columns": {
+  "mappingMode": "defineBelow",
+  "value": {
+   "chave": "={{ $json.chave }}",
+   "paciente_id": "={{ $json.paciente_id }}",
+   "unidade": "={{ $json.unidade }}",
+   "avaliacao_dia": "={{ $json.avaliacao_dia }}",
+   "avaliacao_hora": "={{ $json.avaliacao_hora }}",
+   "telefone_hash": "={{ $json.telefone_hash }}",
+   "contato_id": "={{ $json.contato_id }}",
+   "lead_triagem": "={{ $json.lead_triagem }}",
+   "lead_unidade": "={{ $json.lead_unidade }}",
+   "acao": "={{ $json.acao }}",
+   "modo": "={{ $json.modo }}",
+   "status": "={{ $json.status }}",
+   "detalhe": "={{ $json.detalhe }}",
+   "atualizado_em": "={{ $json.atualizado_em }}"
+  },
+  "matchingColumns": [],
+  "schema": [
+   {
+    "id": "chave",
+    "displayName": "chave",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "paciente_id",
+    "displayName": "paciente_id",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "unidade",
+    "displayName": "unidade",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "avaliacao_dia",
+    "displayName": "avaliacao_dia",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "avaliacao_hora",
+    "displayName": "avaliacao_hora",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "telefone_hash",
+    "displayName": "telefone_hash",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "contato_id",
+    "displayName": "contato_id",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "lead_triagem",
+    "displayName": "lead_triagem",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "lead_unidade",
+    "displayName": "lead_unidade",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "acao",
+    "displayName": "acao",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "modo",
+    "displayName": "modo",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "status",
+    "displayName": "status",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "detalhe",
+    "displayName": "detalhe",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   },
+   {
+    "id": "atualizado_em",
+    "displayName": "atualizado_em",
+    "required": false,
+    "defaultMatch": false,
+    "display": true,
+    "type": "string",
+    "readOnly": false,
+    "removed": false
+   }
+  ]
+ },
+ "options": {}
+}
