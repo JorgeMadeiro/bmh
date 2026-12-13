@@ -86,8 +86,8 @@ Qual fica melhor para você?"
   atendemos" sozinho.
 - **Vai operar:** a avaliação pode ser antes da cirurgia, para a pessoa já saber como funciona. Particular: oferece horário
   normalmente. Convênio: "Pode sim fazer a avaliação antes, para já conhecer o tratamento. O pedido ao plano só pode ser feito
-  depois da cirurgia, e enquanto ele não autoriza dá para começar no particular. Qual a data da cirurgia?" [CONFIRMAR COM O
-  JORGE: quem avalia antes precisa de nova avaliação depois da cirurgia para o pedido ao plano?]
+  depois da cirurgia, com uma nova avaliação depois da cirurgia, e enquanto ele não autoriza dá para começar no particular.
+  Qual a data da cirurgia?" (Jorge, 13/12: quem avalia antes faz nova avaliação depois, para o pedido ao plano.)
 - **Perguntou se a avaliação é paga:** "A avaliação não tem custo à parte." (Mergulhador e doença descompressiva: recepção.)
 - **Pacote:** só quando a pessoa fala em número de sessões, pacote ou desconto. Texto na seção 8.
 
@@ -96,9 +96,19 @@ Qual fica melhor para você?"
 Escolhido o horário: nome completo, data de nascimento e CPF (para quem é o atendimento), cadastro no iGut, marca a avaliação
 e confirma.
 
-**Tipo no iGut:** a lista tem Avaliação, Avaliação sem Custo, Consulta Médica, Cortesia, Guia/Relatório, Retorno, Sessão de
-Oxigenoterapia Hiperbárica e Telemedicina. O robô marca a avaliação como [CONFIRMAR COM O JORGE: "Avaliação sem Custo" ou
-"Avaliação"] e, se for decidido que já marca a sessão, a "Sessão de Oxigenoterapia Hiperbárica" logo depois.
+**Como a equipe marca hoje no iGut** (agenda de 13/11 a 13/12, 2.419 horários, e produção dos últimos 90 dias; lido em 13/12):
+- **A avaliação** é "Avaliação sem Custo" na agenda de consultas (CONSULTAS, Asa Sul; CONSULTAS TAGUATINGA): foram 242 no mês,
+  em particular e em todos os convênios. O tipo "Avaliação" não apareceu nenhuma vez.
+- **Convênio que paga a avaliação:** aparece como "Consulta Médica" e vira a consulta faturada (código 10101012). Nos últimos
+  90 dias só a Saúde Caixa (9 consultas). [CONFIRMAR COM O JORGE: há outros? Essa lista vai para a planilha de convênios.]
+- **A primeira sessão fica bloqueada** com o tipo "Reserva de Horário Avaliação" na câmara (MULTIPLACE ou MONOPLACE na Asa Sul,
+  MONOPLACE TAGUATINGA), logo depois da avaliação. Quando a pessoa faz a sessão, a reserva vira "Sessão de Oxigenoterapia
+  Hiperbárica"; quando não vem, fica desmarcada.
+- **Intervalo que a equipe usa:** na maioria, 40 a 50 min entre a avaliação e a sessão, nas duas unidades (na Asa Sul às vezes
+  60). [CONFIRMAR COM O JORGE: o robô segue 1 h na Asa Sul e 30 min em Taguatinga, como você disse, ou o 40 a 50 min de hoje?]
+
+**O robô faz igual:** marca a avaliação ("Avaliação sem Custo"; "Consulta Médica" nos convênios que pagam a avaliação) e
+bloqueia a sessão seguinte com "Reserva de Horário Avaliação", em particular e em convênio, sem ramificação.
 
 **Mensagem de confirmação** (uma só): dia, hora, unidade, endereço, estacionamento, chegar 20 min antes, roupa entregue na
 clínica. Depois: questionário de triagem. O lembrete da véspera repete endereço e estacionamento.
@@ -108,7 +118,7 @@ clínica. Depois: questionário de triagem. O lembrete da véspera repete endere
   e 4. Estacionamento do prédio, pago e coberto, ou o gratuito na frente, descoberto.
 
 Presencial é o padrão. Por vídeo só quando a pessoa pede ou não pode vir: "Por vídeo o médico monta o plano, mas a análise
-termográfica só é feita aqui na clínica, na primeira sessão." [CONFIRMAR COM O JORGE: é assim que funciona?]
+termográfica é feita aqui na clínica, na sua primeira ida." (Jorge, 13/12.)
 
 ## 7. Objeções: quais aparecem mais e a resposta (leads novos de 02/11 a 13/12)
 
@@ -170,16 +180,18 @@ plano."
 
 Plano com outro número de sessões (ex.: 7): quem resolve é a recepção depois da avaliação, com o plano na mão; o robô não calcula.
 
-À vista na avulsa (hoje R$ 360 no pix ou dinheiro): [CONFIRMAR COM O JORGE: o robô fala quando perguntam, ou fica só com a
-recepção?]
+À vista na avulsa (hoje R$ 360 no pix ou dinheiro): o robô não fala; fica só com a recepção, como argumento de fechamento
+(Jorge, 13/12).
 
-## 9. Pendências para aprovar
+## 9. Decisões e pendências
 
+Decidido pelo Jorge em 13/12: à vista só com a recepção; quem avalia antes da cirurgia faz nova avaliação depois para o pedido
+ao plano; na avaliação por vídeo a análise termográfica é feita na primeira ida à clínica; o robô marca a avaliação e bloqueia
+a sessão seguinte, como a equipe faz; por enquanto o robô se apresenta como "assistente virtual da BMH".
+
+Falta:
 1. Textos das etapas 2, 4 e 5 e das respostas da seção 7.
-2. Desconto à vista na avulsa: robô ou só recepção.
-3. Quem avalia antes da cirurgia precisa de nova avaliação depois para o pedido ao plano?
-4. Avaliação por vídeo: a análise termográfica é feita na primeira ida à clínica?
-5. Taguatinga também atende Bradesco, Amil e SulAmérica agora? (vai para a planilha de convênios)
-6. No iGut, o robô marca "Avaliação sem Custo" ou "Avaliação"?
-7. O robô marca só a avaliação (proposto) ou também a primeira sessão logo depois?
-8. Nome do robô ou só "assistente virtual da BMH".
+2. Quais convênios pagam a avaliação ("Consulta Médica"), além da Saúde Caixa.
+3. Quais planos Taguatinga atende agora (vai para a planilha de convênios).
+4. Intervalo entre avaliação e sessão: 1 h na Asa Sul e 30 min em Taguatinga, ou os 40 a 50 min que a equipe usa hoje.
+5. Nome próprio do robô, para depois: Marina (ligada ao mergulho, onde a medicina hiperbárica nasceu), Clara ou Lia.
