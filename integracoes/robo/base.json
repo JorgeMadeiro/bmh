@@ -1,0 +1,82 @@
+{
+  "_sobre": "Base do robô de atendimento da BMH: o único lugar de onde saem valores, endereços, regras e convênios (lição 31 da Nexa). Fontes: robo-bmh-regras-da-recepcao.md e robo-bmh-roteiro-comercial-v3.md (aprovado pelo Jorge em 13/12/2026). Mudou algo? Muda aqui e roda o montar-robo.js.",
+  "informacoes": {
+    "clinica": "BMH, Brasília Medicina Hiperbárica: a primeira clínica particular de medicina hiperbárica de Brasília, desde 2004. Duas unidades: Asa Sul e Taguatinga.",
+    "funcionamento": "Sessões todos os dias, inclusive sábado, domingo e feriado. Fechado só em 25/12 e 01/01.",
+    "unidades": {
+      "asa_sul": {
+        "nome": "Asa Sul",
+        "endereco": "SGAS 613, Conjunto E, Bloco A, L2 Sul, Complexo Médico Hospitalar, 1º subsolo",
+        "estacionamento": "estacionamento pago (coberto e descoberto) ou o estacionamento público, gratuito e descoberto",
+        "camaras": "câmara individual e câmara coletiva"
+      },
+      "taguatinga": {
+        "nome": "Taguatinga",
+        "endereco": "Edifício Prime Excelência, perto do Hospital Anchieta, Área Especial Setor C Norte, Torre D, Lote 1, Lojas 2, 3 e 4",
+        "estacionamento": "estacionamento do prédio, pago e coberto, ou o estacionamento gratuito na frente, descoberto",
+        "camaras": "câmaras individuais"
+      }
+    },
+    "valores": {
+      "sessao": "A sessão é R$ 400.",
+      "pacote": "O mais comum é o pacote de 10 sessões: de R$ 4.000 por R$ 3.200, em até 10x sem juros. Tem também o de 5: de R$ 2.000 por R$ 1.700. O número certo de sessões o nosso médico define na avaliação, e aí a equipe te mostra a melhor opção para o seu plano.",
+      "parcelamento": "Dá para parcelar em até 10x sem juros. O pagamento é na clínica, no dia, depois da avaliação.",
+      "avaliacao": "A avaliação não tem custo à parte.",
+      "valores_permitidos": [400, 4000, 3200, 2000, 1700]
+    },
+    "avaliacao": "É a consulta com o nosso médico que monta o plano do seu caso, com a análise termográfica. Dura até 20 minutos, com médico e enfermagem. O pedido do seu médico é o ponto de partida: na avaliação o nosso médico confere o caso e ajusta o plano (sessões, câmara, tempo e profundidade). Não precisa de pedido médico; se tiver, traga.",
+    "video": "Presencial é o padrão. Por vídeo o médico monta o plano, mas a análise termográfica é feita aqui na clínica, na primeira ida.",
+    "sessao": "Em geral a sessão dura 1h30; o tempo certo o médico define no seu plano. A roupa é entregue na clínica. Chegar 20 minutos antes.",
+    "retorno": "Tem retorno com o médico para acompanhar a evolução, em geral por volta da 10ª sessão; o médico ajusta conforme o caso.",
+    "camaras": "São dois tipos de câmara, individual e coletiva; o nosso médico indica a melhor para o caso na avaliação. Taguatinga tem só câmaras individuais.",
+    "numero_de_sessoes": "O número de sessões o nosso médico define na avaliação, para o seu caso. As sessões são todos os dias, inclusive fim de semana.",
+    "reembolso": "A clínica emite nota fiscal e relatório com os dias das sessões, enviados pelo financeiro depois das sessões. O reembolso é pedido pela pessoa ao próprio plano.",
+    "vai_operar": "A avaliação pode ser antes da cirurgia, para já conhecer o tratamento. No convênio, o pedido ao plano só pode ser feito depois da cirurgia, com uma nova avaliação depois dela; enquanto o plano não autoriza, dá para começar no particular.",
+    "convenio_processo": "Você passa pela avaliação com o médico e, no mesmo dia, a clínica pede a autorização ao plano. O tratamento pelo plano começa depois da autorização; quem quer começar antes pode fazer as primeiras sessões no particular. A clínica não promete prazo de autorização.",
+    "voucher": "Voucher de cortesia de cirurgião parceiro vale uma sessão, com o voucher em mãos."
+  },
+  "feriados_fechado": ["12-25", "01-01"],
+  "convenios": [
+    { "nomes": ["amil prata"], "aceita": false },
+    { "nomes": ["seguros unimed", "unimed seguros"], "aceita": true, "igut": 221 },
+    { "nomes": ["unimed"], "aceita": false },
+    { "nomes": ["bradesco"], "aceita": true, "igut": 251, "so_asa_sul": true },
+    { "nomes": ["amil"], "aceita": true, "igut": 205, "so_asa_sul": true, "obs": "a Amil autoriza uma sessão por dia e não atende domingo nem feriado" },
+    { "nomes": ["sulamerica", "sul america"], "aceita": true, "igut": 217, "so_asa_sul": true, "obs": "só algumas redes da SulAmérica: a recepção confere a carteirinha" },
+    { "nomes": ["geap"], "aceita": true, "igut": 212 },
+    { "nomes": ["cassi"], "aceita": true, "igut": 211 },
+    { "nomes": ["saude caixa", "caixa"], "aceita": true, "igut": 218, "avaliacao_paga": true },
+    { "nomes": ["assefaz"], "aceita": true, "igut": 206 },
+    { "nomes": ["fascal"], "aceita": true, "igut": 214 },
+    { "nomes": ["cbmdf", "bombeiro", "corpo de bombeiros"], "aceita": true, "igut": 289, "obs": "no CBMDF a pessoa pede ao plano a guia em nome da BMH (10 sessões) e depois agenda" },
+    { "nomes": ["mediservice"], "aceita": true },
+    { "nomes": ["serpro"], "aceita": true, "igut": 220 },
+    { "nomes": ["tjdft", "pro saude tjdft"], "aceita": true, "igut": 223 },
+    { "nomes": ["saude brb", "brb"], "aceita": true, "igut": 208 },
+    { "nomes": ["plas", "jmu", "stm"], "aceita": true, "igut": 271, "avaliacao_paga": true },
+    { "nomes": ["plan assiste", "mpu", "mpf", "mpt", "mpm"], "aceita": true, "igut": 288 },
+    { "nomes": ["pro ser", "stj"], "aceita": true, "igut": 248 },
+    { "nomes": ["camara dos deputados", "pro saude camara"], "aceita": true, "igut": 281 },
+    { "nomes": ["pf saude", "policia federal"], "aceita": true, "igut": 290 },
+    { "nomes": ["omint"], "aceita": true },
+    { "nomes": ["fusex"], "aceita": true },
+    { "nomes": ["care plus"], "aceita": true },
+    { "nomes": ["stf med", "stf"], "aceita": true },
+    { "nomes": ["proasa"], "aceita": true },
+    { "nomes": ["casembrapa"], "aceita": true },
+    { "nomes": ["notre dame", "notredame", "intermedica"], "aceita": true },
+    { "nomes": ["bacen"], "aceita": true },
+    { "nomes": ["pro social", "trf"], "aceita": true },
+    { "nomes": ["capesesp", "capesaude"], "aceita": true },
+    { "nomes": ["porto seguro", "porto"], "aceita": false },
+    { "nomes": ["medsenior", "med senior"], "aceita": false },
+    { "nomes": ["hapvida"], "aceita": false },
+    { "nomes": ["ipasgo"], "aceita": false },
+    { "nomes": ["plenum"], "aceita": false },
+    { "nomes": ["best senior"], "aceita": false },
+    { "nomes": ["sis senado", "sis"], "aceita": false },
+    { "nomes": ["odonto"], "aceita": false },
+    { "nomes": ["inas", "gdf saude"], "aceita": false, "obs": "suspenso no momento" },
+    { "nomes": ["pmdf", "postal", "e-vida", "evida", "luminar"], "aceita": "conferir" }
+  ]
+}

@@ -106,3 +106,6 @@ dados/**/*.mp3
 *pacientes*.xlsx
 *compradores*.csv
 *clientes*.csv
+
+# caminhos dos webhooks do robô (um deles troca o modo): só no Mac
+integracoes/robo/ids.json
