@@ -283,20 +283,23 @@ const todas = $('Mensagens do lead').all().map((i) => i.json).filter((r) => r &&
 if (todas.some((r) => String(r.recebido_em) > String(meu.recebido_em))) return [];
 const e = $('Estado do lead').all().map((i) => i.json).find((r) => r && r.lead_id) || {};
 // /limpar (só contato da lista de teste): apaga a memória e tira a pausa, como na Nexa
-const limpar = !!meu.teste && /^\/limpar\s*$/i.test(String(meu.texto || '').trim());
+const ehLimpar = (r) => /^\/limpar\s*$/i.test(String(r.texto || '').trim());
+const lote0 = todas.filter((r) => String(r.recebido_em) > String(e.processado_ate || '')).sort((a, b) => String(a.recebido_em).localeCompare(String(b.recebido_em)));
+const iL = meu.teste ? lote0.map(ehLimpar).lastIndexOf(true) : -1; const limpar = iL >= 0;
 if (!limpar && e.pausado_ate && String(e.pausado_ate) > $now.setZone('America/Sao_Paulo').toISO()) return [];
-const lote = todas.filter((r) => String(r.recebido_em) > String(e.processado_ate || '')).sort((a, b) => String(a.recebido_em).localeCompare(String(b.recebido_em)));
-if (!lote.length) return [];
-return [{ json: { lead_id: meu.lead_id, contato_id: meu.contato_id, modo: meu.modo, envio: meu.envio, limpar, textos: lote.map((r) => r.texto).filter(Boolean), tipos: lote.map((r) => r.tipo), ate: lote[lote.length - 1].recebido_em } }];`, { executeOnce: true });
+// com /limpar no lote, vale só o que veio depois dele
+const lote = limpar ? lote0.slice(iL + 1) : lote0;
+if (!lote.length && !limpar) return [];
+return [{ json: { lead_id: meu.lead_id, contato_id: meu.contato_id, modo: meu.modo, envio: meu.envio, limpar, limpar_em: limpar ? lote0[iL].recebido_em : '', puro: limpar && !lote.length, textos: lote.map((r) => r.texto).filter(Boolean), tipos: lote.map((r) => r.tipo), ate: lote0[lote0.length - 1].recebido_em } }];`, { executeOnce: true });
   const kLead = http('Kommo · lead', KOMMO, 'GET', "={{ 'https://bmh.kommo.com/api/v4/leads/' + $json.lead_id + '?with=contacts' }}");
   const lConv = ler('Conversa até agora', 'BMH_robo_conversa', "={{ $('Sou a última?').first().json.lead_id }}");
   const CT = JSON.parse(fs.readFileSync(path.join(RAIZ, 'integracoes', 'kommo', 'ids.json'), 'utf8'));
   const ctx = code('Contexto', String.raw`
 const b = $('Sou a última?').first().json; const L = $('Kommo · lead').first().json || {};
-let conv = $('Conversa até agora').all().map((i) => i.json).filter((r) => r && r.lead_id === b.lead_id).sort((x, y) => String(x.em).localeCompare(String(y.em)));
+let conv = b.limpar ? [] : $('Conversa até agora').all().map((i) => i.json).filter((r) => r && r.lead_id === b.lead_id).sort((x, y) => String(x.em).localeCompare(String(y.em)));
 const zi = conv.map((r) => r.papel).lastIndexOf('zerado'); conv = conv.slice(zi + 1).slice(-20);
 const so = b.textos.join('\n').trim();
-if (b.limpar) return [{ json: { ...b, direto: true, output: '🧹 Memória do robô apagada. Pode começar uma conversa nova.' } }];
+if (b.puro) return [{ json: { ...b, direto: true, output: '🧹 Memória do robô apagada. Pode começar uma conversa nova.' } }];
 // mensagem sem texto (áudio, foto, arquivo, localização) não some: responde pedindo texto (lição 24)
 const jaMarcou = conv.some((r) => r.papel === 'robo' && /Sua avaliação ficou marcada/.test(String(r.texto)));
 const soAudio = b.tipos.length && b.tipos.every((t) => /voice|audio/i.test(t));
@@ -358,7 +361,7 @@ if (!txt) { resultado = 'resposta vazia'; txt = 'Só um instante, vou confirmar 
 txt = txt.replace(/\s*[—–]\s*/g, ', ').slice(0, 3500);
 const b = $('Sou a última?').first().json, c = $('Contexto').first().json;
 return [{ json: { lead_id: String(c.lead_atual || b.lead_id), lead_origem: b.lead_id, modo: b.modo, envio: b.envio, resposta: txt, ferramentas: usadas.join(','), resultado,
-  ultimo_envio_em: $now.setZone('America/Sao_Paulo').toISO(), processado_ate: b.ate, entrada: b.textos.join('\n'), limpar: !!b.limpar } }];`, { executeOnce: true });
+  ultimo_envio_em: $now.setZone('America/Sao_Paulo').toISO(), processado_ate: b.ate, entrada: b.textos.join('\n'), limpar: !!b.limpar, limpar_em: b.limpar_em || '', puro: !!b.puro } }];`, { executeOnce: true });
   const limpaQ = code('Foi /limpar?', "const c = $('Confere a resposta').first().json; return c.limpar ? [{ json: { lead_id: c.lead_origem, pausado_ate: '', motivo: '/limpar' } }] : [];", { _y: 800, executeOnce: true });
   const limpaE = gravarEstado('Tira a pausa (/limpar)', ['lead_id', 'pausado_ate', 'motivo'], { _y: 800 });
   const marca = gravarEstado('Marca o envio', ['lead_id', 'ultimo_envio_em', 'processado_ate']);
@@ -370,7 +373,10 @@ return [{ json: { lead_id: String(c.lead_atual || b.lead_id), lead_origem: b.lea
   const kBot = http('Kommo · salesbot envia', KOMMO, 'POST', 'https://bmh.kommo.com/api/v4/bots/run', "={{ $('Modo envio?').first().json.bot }}", { onError: 'stopWorkflow' });
   const reg = code('Registra', String.raw`
 const c = $('Confere a resposta').first().json; const agora = $now.setZone('America/Sao_Paulo').toISO();
-if (c.limpar) return [{ json: { lead_id: c.lead_origem, papel: 'zerado', texto: '/limpar', em: agora } }];
+const z = { json: { lead_id: c.lead_origem, papel: 'zerado', texto: '/limpar', em: c.puro ? agora : c.limpar_em } };
+if (c.puro) return [z];
+const ab = [{ json: { lead_id: c.lead_origem, papel: 'pessoa', texto: c.entrada.slice(0, 3000), em: c.processado_ate } }, { json: { lead_id: c.lead_origem, papel: 'robo', texto: c.resposta, em: agora } }];
+if (c.limpar) return [z, ...ab];
 return [{ json: { lead_id: c.lead_origem, papel: 'pessoa', texto: c.entrada.slice(0, 3000), em: c.processado_ate } }, { json: { lead_id: c.lead_origem, papel: 'robo', texto: c.resposta, em: agora } }];`, { executeOnce: true });
   const gConv = inserir('Guarda a conversa', 'BMH_robo_conversa', TABELAS.BMH_robo_conversa);
   const lg = code('Log', "const c = $('Confere a resposta').first().json; return [{ json: { lead_id: c.lead_origem, em: $now.setZone('America/Sao_Paulo').toISO(), modo: c.modo, ferramentas: c.ferramentas, resultado: c.resultado, detalhe: c.lead_id !== c.lead_origem ? 'respondeu no lead ' + c.lead_id : '' } }];", { executeOnce: true });
