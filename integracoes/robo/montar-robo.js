@@ -93,7 +93,7 @@ if (!c) return [{ json: { ok: true, aceita: 'conferir', plano, instrucao: 'Não 
 if (c.aceita === false) return [{ json: { ok: true, aceita: 'nao', plano, obs: c.obs || '', instrucao: 'O plano não é atendido' + (c.obs ? ' (' + c.obs + ')' : '') + ': na MESMA mensagem ofereça o particular (valor da ferramenta informacoes) e horários.' } }];
 if (c.aceita === 'conferir') return [{ json: { ok: true, aceita: 'conferir', plano, instrucao: 'A equipe confere este plano: diga isso e já ofereça os horários; o agendamento segue normalmente.' } }];
 return [{ json: { ok: true, aceita: 'sim', plano, so_asa_sul: !!c.so_asa_sul, obs: c.obs || '', processo: BASE.informacoes.convenio_processo,
-  instrucao: (c.so_asa_sul ? 'Este plano é atendido só na Asa Sul: ofereça só a Asa Sul e diga que em Taguatinga ele não está sendo atendido no momento. ' : '') + (c.obs ? 'Observação para usar se fizer sentido: ' + c.obs + '. ' : '') + 'Busque horários com a ferramenta horarios passando o plano.' } }];`);
+  instrucao: (c.so_asa_sul ? 'Este plano é atendido só na Asa Sul: ofereça a Asa Sul. Se a pessoa mora perto de Taguatinga ou prefere lá, ofereça também, como a recepção faz: a avaliação e a primeira sessão no particular em Taguatinga, e o resto pelo plano na Asa Sul (busque horarios com unidade taguatinga e plano particular). ' : '') + (c.obs ? 'Observação para usar se fizer sentido: ' + c.obs + '. ' : '') + 'Busque horários com a ferramenta horarios passando o plano.' } }];`);
   return { name: 'BMH · Robô · ferramenta convênio', nodes: [nota('## BMH · Robô · ferramenta convênio\nDiz se o plano é atendido, em qual unidade e o caminho. Lista em base.json (vai virar a planilha de convênios).', 520, 160), g, c], connections: liga(corrente(g.name, c.name)) };
 }
 
@@ -201,7 +201,10 @@ if (!nasc || !nasc.isValid || nasc.year < 1900 || nasc > DateTime.now()) falta.p
 const data = String(e.data || '').match(/\d{4}-\d{2}-\d{2}/)?.[0] || ''; const hora = String(e.hora_avaliacao || '').match(/\d{2}:\d{2}/)?.[0] || '';
 if (!data || !hora) falta.push('o horário escolhido (data e hora_avaliacao de uma das opções da ferramenta horarios)');
 const u = /tag/i.test(e.unidade || '') ? 'taguatinga' : 'asa_sul';
-return [{ json: { falta, lead_id: String(e.lead_id || '').replace(/\D/g, ''), nome, cpf, nascimento: nasc && nasc.isValid ? nasc.toFormat('dd/MM/yyyy') : '', data, hora, u, plano: String(e.plano || ''), conv: achaConvenio(e.plano) } }];`);
+// plano só da Asa Sul marcado em Taguatinga = avaliação e 1ª sessão no particular lá, o resto pelo plano na Asa Sul (como a recepção faz)
+const c0 = achaConvenio(e.plano); const hibrido = !!(c0 && c0.aceita === true && c0.so_asa_sul && u === 'taguatinga');
+return [{ json: { falta, lead_id: String(e.lead_id || '').replace(/\D/g, ''), nome, cpf, nascimento: nasc && nasc.isValid ? nasc.toFormat('dd/MM/yyyy') : '', data, hora, u,
+  plano: hibrido ? 'particular' : String(e.plano || ''), plano_nota: hibrido ? 'particular em Taguatinga (1ª sessão); depois ' + String(e.plano) + ' na Asa Sul' : '', conv: hibrido ? null : c0 } }];`);
   const so = code('Dados completos?', "const v = $input.first().json; return v.falta.length ? [] : [{ json: v }];");
   const sub = no('Horário ainda livre?', 'n8n-nodes-base.executeWorkflow', 1.2, { workflowId: { __rl: true, value: idHorarios, mode: 'id' }, workflowInputs: { mappingMode: 'defineBelow',
     value: { unidade: '={{ $json.u }}', dia: '={{ $json.data }}', periodo: '', plano: '={{ $json.plano }}' }, matchingColumns: [], schema: ['unidade', 'dia', 'periodo', 'plano'].map((id) => ({ id, displayName: id, required: false, defaultMatch: false, display: true, canBeUsedToMatch: true, type: 'string' })),
@@ -216,9 +219,9 @@ const fh = (t) => t.endsWith(':00') ? String(Number(t.slice(0, 2))) + 'h' : Stri
 const conv = v.conv && v.conv.aceita === true;
 const msg = 'Prontinho! Sua avaliação ficou marcada:\n📅 ' + x.toFormat("cccc, dd/MM").replace('-feira', '') + ', às ' + fh(v.hora) + ', na unidade ' + U.nome + '\n' + U.endereco + '\nEstacionamento: ' + U.estacionamento +
   '.\n\nChegue 20 minutos antes; a roupa é entregue na clínica. ' + (conv ? 'No mesmo dia a clínica pede a autorização ao seu plano.' : 'Sem contraindicação, você já faz a primeira sessão logo depois da avaliação.') +
-  '\n\n(Teste: nada foi marcado no iGut.)';
+  '\n\n' + BASE.informacoes.triagem + '\n\n(Teste: nada foi marcado no iGut.)';
 const cpfM = v.cpf.slice(0, 3) + '.***.***-' + v.cpf.slice(9);
-const texto = '🤖 Robô, ENSAIO de agendamento (nada foi marcado no iGut)\nAvaliação: ' + v.data + ' ' + v.hora + ', ' + U.nome + ' (Avaliação sem Custo)\nReserva da 1ª sessão: ' + o.hora_sessao + ', câmara ' + o.camara + ' (Reserva de Horário Avaliação)\nPaciente: ' + v.nome + ', nasc. ' + v.nascimento + ', CPF ' + cpfM + '\nPlano: ' + (v.plano || 'particular');
+const texto = '🤖 Robô, ENSAIO de agendamento (nada foi marcado no iGut)\nAvaliação: ' + v.data + ' ' + v.hora + ', ' + U.nome + ' (Avaliação sem Custo)\nReserva da 1ª sessão: ' + o.hora_sessao + ', câmara ' + o.camara + ' (Reserva de Horário Avaliação)\nPaciente: ' + v.nome + ', nasc. ' + v.nascimento + ', CPF ' + cpfM + '\nPlano: ' + (v.plano_nota || v.plano || 'particular');
 return [{ json: { ok: true, agendado: true, ensaio: true, lead_id: v.lead_id, mensagem_confirmacao: msg, nota: JSON.stringify([{ note_type: 'common', params: { text: texto } }]) } }];`);
   const tem = code('Vai anotar?', "const c = $input.first().json; return c.ok ? [{ json: c }] : [];");
   const n = http('Kommo · nota do ensaio', KOMMO, 'POST', "={{ 'https://bmh.kommo.com/api/v4/leads/' + $json.lead_id + '/notes' }}", '={{ $json.nota }}');
@@ -302,6 +305,9 @@ const unidadePipe = [14783519, 14783523].includes(L.pipeline_id) && ![142, 143].
 const notas = [];
 if (unidadePipe && (prox || Number(feitas) > 0)) notas.push('Esta pessoa é paciente EM TRATAMENTO na BMH' + (prox ? ' (próxima sessão: ' + (typeof prox === 'number' ? DateTime.fromSeconds(prox).setZone('America/Sao_Paulo').toFormat('dd/MM HH:mm') : prox) + ')' : '') + '. Pedido comercial novo você atende; o resto (remarcar, desmarcar, dúvida do tratamento) passe para a recepção.');
 else if (tags.includes('já foi paciente')) notas.push('Esta pessoa já foi paciente da BMH: não precisa explicar o tratamento do zero; pergunte o objetivo agora e siga.');
+// trava de agendamento duplicado: avaliação já marcada nesta conversa
+const marcada = conv.filter((r) => r.papel === 'robo' && /Sua avaliação ficou marcada/.test(String(r.texto))).pop();
+if (marcada) notas.push('A avaliação JÁ FOI MARCADA nesta conversa (' + String(marcada.texto).split('\n')[1] + '). Não use "agendar" de novo, a não ser que a pessoa peça claramente outro dia ou horário; se ela só reenviar dados ou confirmar, diga que já está tudo certo.');
 if (b.tipos.some((t) => t !== 'texto')) notas.push('A pessoa também mandou um anexo (' + b.tipos.filter((t) => t !== 'texto').join(', ') + ') que você não consegue ver: se for pedido médico, agradeça e diga que a equipe vê na avaliação.');
 const hist = conv.map((r) => (r.papel === 'robo' ? 'Você: ' : 'Pessoa: ') + String(r.texto).slice(0, 1200)).join('\n');
 const agora = $now.setZone('America/Sao_Paulo').setLocale('pt-BR');
