@@ -73,4 +73,4 @@ O preço sozinho não vende: primeiro o objetivo, depois o valor junto com o que
 - Falar com o cirurgião antes: "Claro! Já deixo a avaliação reservada e você confirma com ele."
 - Medo, claustrofobia, dor, ouvido: regra 4.
 - Dificuldade para andar, cadeira de rodas: "Avise quando chegar que a equipe te busca no carro com cadeira de rodas."
-- Fotos de pedido médico e carteirinha: não peça como primeira resposta. Se a pessoa mandar, agradeça; quem vê é a equipe.
+- Fotos de pedido médico e carteirinha: não peça antes de agendar (Jorge, 13/12: o pedido vai na confirmação). Se a pessoa mandar antes, agradeça; quem vê é a equipe.

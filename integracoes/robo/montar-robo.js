@@ -219,7 +219,9 @@ const fh = (t) => t.endsWith(':00') ? String(Number(t.slice(0, 2))) + 'h' : Stri
 const conv = v.conv && v.conv.aceita === true;
 const msg = 'Prontinho! Sua avaliação ficou marcada:\n📅 ' + x.toFormat("cccc, dd/MM").replace('-feira', '') + ', às ' + fh(v.hora) + ', na unidade ' + U.nome + '\n' + U.endereco + '\nEstacionamento: ' + U.estacionamento +
   '.\n\nChegue 20 minutos antes; a roupa é entregue na clínica. ' + (conv ? 'No mesmo dia a clínica pede a autorização ao seu plano.' : 'Sem contraindicação, você já faz a primeira sessão logo depois da avaliação.') +
-  '\n\n' + BASE.informacoes.triagem + '\n\n(Teste: nada foi marcado no iGut.)';
+  '\n\n' + BASE.informacoes.triagem +
+  '\n\nPara adiantar, manda por aqui a foto do pedido do seu médico, se tiver' + (conv || v.plano_nota ? ', e da carteirinha do plano (frente e verso)' : '') + '.' +
+  '\n\n(Teste: nada foi marcado no iGut.)';
 const cpfM = v.cpf.slice(0, 3) + '.***.***-' + v.cpf.slice(9);
 const texto = '🤖 Robô, ENSAIO de agendamento (nada foi marcado no iGut)\nAvaliação: ' + v.data + ' ' + v.hora + ', ' + U.nome + ' (Avaliação sem Custo)\nReserva da 1ª sessão: ' + o.hora_sessao + ', câmara ' + o.camara + ' (Reserva de Horário Avaliação)\nPaciente: ' + v.nome + ', nasc. ' + v.nascimento + ', CPF ' + cpfM + '\nPlano: ' + (v.plano_nota || v.plano || 'particular');
 return [{ json: { ok: true, agendado: true, ensaio: true, lead_id: v.lead_id, mensagem_confirmacao: msg, nota: JSON.stringify([{ note_type: 'common', params: { text: texto } }]) } }];`);
@@ -296,7 +298,10 @@ const zi = conv.map((r) => r.papel).lastIndexOf('zerado'); conv = conv.slice(zi 
 const so = b.textos.join('\n').trim();
 if (b.limpar) return [{ json: { ...b, direto: true, output: '🧹 Memória do robô apagada. Pode começar uma conversa nova.' } }];
 // mensagem sem texto (áudio, foto, arquivo, localização) não some: responde pedindo texto (lição 24)
-if (!so) return [{ json: { ...b, direto: true, output: 'Ainda não consigo ouvir áudio nem abrir arquivo por aqui. Pode me escrever em texto?' } }];
+const jaMarcou = conv.some((r) => r.papel === 'robo' && /Sua avaliação ficou marcada/.test(String(r.texto)));
+const soAudio = b.tipos.length && b.tipos.every((t) => /voice|audio/i.test(t));
+if (!so && soAudio) return [{ json: { ...b, direto: true, output: 'Ainda não consigo ouvir áudio por aqui. Pode me escrever em texto?' } }];
+if (!so) return [{ json: { ...b, direto: true, output: jaMarcou ? 'Recebi, obrigada! A equipe confere antes da sua avaliação.' : 'Recebi, obrigada! A equipe confere. Me conta por escrito como posso te ajudar?' } }];
 const tags = (L._embedded?.tags || []).map((t) => t.name);
 const campo = (id) => { const f = (L.custom_fields_values || []).find((x) => x.field_id === id); return f ? f.values?.[0]?.value : ''; };
 const PROX = ` + JSON.stringify(CT.campos_tratamento.proxima_sessao.id) + String.raw`, FEITAS = ` + JSON.stringify(CT.campos_tratamento.sessoes_feitas.id) + String.raw`;
