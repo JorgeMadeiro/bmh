@@ -83,11 +83,12 @@ async function main() {
     return;
   }
 
-  const { WP_URL, WP_USUARIO, WP_SENHA_APP } = process.env;
-  if (!WP_URL || !WP_USUARIO || !WP_SENHA_APP) { console.error('Falta WP_URL, WP_USUARIO ou WP_SENHA_APP no .env.'); process.exit(1); }
-  const base = WP_URL.replace(/\/$/, '');
+  // na VPS não há .env: WP_COFRE=http://cofre:8080/wp-bmh manda pelo cofre, que põe a senha (17/12/2026)
+  const { WP_URL, WP_USUARIO, WP_SENHA_APP, WP_COFRE } = process.env;
+  if (!WP_COFRE && (!WP_URL || !WP_USUARIO || !WP_SENHA_APP)) { console.error('Falta WP_URL, WP_USUARIO ou WP_SENHA_APP no .env (ou WP_COFRE na VPS).'); process.exit(1); }
+  const base = (WP_COFRE || WP_URL).replace(/\/$/, '');
   const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
-  const auth = { Authorization: 'Basic ' + Buffer.from(WP_USUARIO + ':' + WP_SENHA_APP).toString('base64'), 'User-Agent': UA };
+  const auth = WP_COFRE ? { 'User-Agent': UA } : { Authorization: 'Basic ' + Buffer.from(WP_USUARIO + ':' + WP_SENHA_APP).toString('base64'), 'User-Agent': UA };
   const api = async (rota, op = {}) => {
     const r = await fetch(base + '/wp-json/wp/v2/' + rota, { ...op, headers: { ...auth, ...(op.headers || {}) } });
     const j = await r.json().catch(() => ({}));
